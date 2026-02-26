@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 3: Hook Database (complete)
+**Current focus:** Phase 4: Core Writing Skill (in progress)
 
 ## Current Position
 
-Phase: 3 of 8 (Hook Database)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-26 -- Completed 03-02-PLAN.md (add-proven-hook skill + CLAUDE.md update)
+Phase: 4 of 8 (Core Writing Skill)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-26 -- Completed 04-01-PLAN.md (LinkedIn + newsletter platform formatting guides)
 
-Progress: [████░░░░░░] ~36% (9 plans of ~24+ total across 10 phases)
+Progress: [█████░░░░░] ~40% (10 plans of ~24+ total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 3min
-- Total execution time: 25min
+- Total execution time: 27min
 
 **By Phase:**
 
@@ -31,9 +31,10 @@ Progress: [████░░░░░░] ~36% (9 plans of ~24+ total across 10
 | 01.1-brand-management | 2 | 4min | 2min |
 | 02-content-library | 2 | 3min | 2min |
 | 03-hook-database | 2 | 4min | 2min |
+| 04-core-writing-skill | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01.1-02 (2min), 02-01 (2min), 02-02 (1min), 03-01 (2min), 03-02 (2min)
+- Last 5 plans: 02-01 (2min), 02-02 (1min), 03-01 (2min), 03-02 (2min), 04-01 (2min)
 - Trend: Consistent fast execution for content and skill authoring plans
 
 *Updated after each plan completion*
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [03-02]: Proven hooks use single collection file per brand (hooks.md) rather than one file per hook
 - [03-02]: Framework categories discovered dynamically via Glob (not hardcoded) -- new template files auto-appear
 - [03-02]: Collection file pattern: Write for new file, Edit to append to existing
+- [04-01]: Platform guide pattern: each platform gets its own supporting file loaded selectively by SKILL.md
+- [04-01]: Every platform guide ends with a post-generation verification checklist
 
 ### Pending Todos
 
@@ -93,6 +96,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:08Z
-Stopped at: Completed 03-02-PLAN.md (add-proven-hook skill + CLAUDE.md update) -- Phase 3 complete
-Resume file: None (phase complete, ready for Phase 4 planning)
+Last session: 2026-02-26T18:25Z
+Stopped at: Completed 04-01-PLAN.md (LinkedIn + newsletter platform formatting guides)
+Resume file: None (ready for 04-02)
