@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
 - [x] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [x] **Phase 3: Hook Database** - Hook template library and proven hooks collection
-- [ ] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
+- [x] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
 - [ ] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
 - [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
 - [ ] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
@@ -100,8 +100,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md -- LinkedIn and newsletter platform formatting guides (supporting files)
-- [ ] 04-02-PLAN.md -- Write skill SKILL.md full rewrite with 7-step workflow
+- [x] 04-01-PLAN.md -- LinkedIn and newsletter platform formatting guides (supporting files)
+- [x] 04-02-PLAN.md -- Write skill SKILL.md full rewrite with 7-step workflow
 
 ### Phase 5: Edit and Critique
 **Goal**: User can paste any draft and get actionable critique with specific rewrites, or be guided step-by-step through improving a piece
@@ -112,12 +112,11 @@ Plans:
   2. Critique includes concrete rewrite suggestions (not just diagnosis) -- the user sees specific alternative sentences
   3. Guided writing mode walks the user step-by-step through hook, body, and CTA with coaching feedback at each step
   4. Both modes reference the active brand profile to evaluate voice consistency
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
+- [ ] 05-01-PLAN.md -- Critique rubric supporting file (5-dimension evaluation framework)
+- [ ] 05-02-PLAN.md -- Edit skill SKILL.md full rewrite with dual-mode workflow (critique + guided writing)
 
 ### Phase 6: Hook Skill
 **Goal**: User can browse, search, get random hooks, and generate new hooks from a dedicated skill without entering a full writing flow
@@ -128,11 +127,10 @@ Plans:
   2. User can search hooks by keyword or topic across both templates and proven hooks
   3. User can request a random hook for inspiration (random template, random proven hook, or random from all)
   4. User can generate new hooks for a given topic using the template library as structural scaffolding
-**Plans**: TBD
+**Plans:** 1 plan
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md -- Rewrite hook SKILL.md with full 4-mode implementation (browse, search, random, generate)
 
 ### Phase 7: Knowledge Base
 **Goal**: User has course frameworks and platform playbooks stored as reference material that enriches writing and coaching skills
@@ -193,9 +191,9 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
 | 2. Content Library | 2/2 | ✓ Complete | 2026-02-26 |
 | 3. Hook Database | 2/2 | ✓ Complete | 2026-02-26 |
-| 4. Core Writing Skill | 0/2 | Not started | - |
-| 5. Edit and Critique | 0/3 | Not started | - |
-| 6. Hook Skill | 0/2 | Not started | - |
+| 4. Core Writing Skill | 2/2 | ✓ Complete | 2026-02-26 |
+| 5. Edit and Critique | 0/2 | Not started | - |
+| 6. Hook Skill | 0/1 | Not started | - |
 | 7. Knowledge Base | 0/2 | Not started | - |
 | 8. Ideation and Strategy | 0/3 | Not started | - |
 | 9. Plugin Distribution Setup | 0/? | Not started | - |
@@ -203,4 +201,4 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 7 planning complete*
+*Last updated: 2026-02-26 after Phase 4 execution complete*

@@ -21,7 +21,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Skills
 
-- [ ] **SKLL-01**: /draft:write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
+- [x] **SKLL-01**: /draft:write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
 - [ ] **SKLL-02**: /draft:hook skill -- browse, search, random, and generate hooks from the database
 - [ ] **SKLL-03**: /draft:edit skill -- paste a draft, get critique with specific improvements
 - [ ] **SKLL-04**: /draft:idea skill -- generate content ideas based on brand, content pillars, and funnel stage
@@ -41,8 +41,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Platform Output
 
-- [ ] **PLAT-01**: LinkedIn post output -- long-form posts with proper formatting
-- [ ] **PLAT-02**: Newsletter/email output -- longer form direct-to-subscriber content
+- [x] **PLAT-01**: LinkedIn post output -- long-form posts with proper formatting
+- [x] **PLAT-02**: Newsletter/email output -- longer form direct-to-subscriber content
 
 ### Coaching
 
@@ -87,19 +87,19 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BRND-01 | Phase 1.1: Brand Management | Complete |
 | BRND-02 | Phase 1.1: Brand Management | Complete |
 | BRND-03 | Phase 1.1: Brand Management | Complete |
-| SKLL-01 | Phase 4: Core Writing Skill | Pending |
+| SKLL-01 | Phase 4: Core Writing Skill | Complete |
 | SKLL-02 | Phase 6: Hook Skill | Pending |
 | SKLL-03 | Phase 5: Edit and Critique | Pending |
 | SKLL-04 | Phase 8: Ideation and Strategy | Pending |
 | SKLL-05 | Phase 8: Ideation and Strategy | Pending |
 | STOR-01 | Phase 2: Content Library | Complete |
 | STOR-02 | Phase 2: Content Library | Complete |
-| STOR-03 | Phase 3: Hook Database | Pending |
-| STOR-04 | Phase 3: Hook Database | Pending |
+| STOR-03 | Phase 3: Hook Database | Complete |
+| STOR-04 | Phase 3: Hook Database | Complete |
 | KNOW-01 | Phase 7: Knowledge Base | Pending |
 | KNOW-02 | Phase 7: Knowledge Base | Pending |
-| PLAT-01 | Phase 4: Core Writing Skill | Pending |
-| PLAT-02 | Phase 4: Core Writing Skill | Pending |
+| PLAT-01 | Phase 4: Core Writing Skill | Complete |
+| PLAT-02 | Phase 4: Core Writing Skill | Complete |
 | COCH-01 | Phase 5: Edit and Critique | Pending |
 | COCH-02 | Phase 5: Edit and Critique | Pending |
 | COCH-03 | Phase 8: Ideation and Strategy | Pending |
@@ -112,4 +112,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-26 after roadmap creation*
+*Last updated: 2026-02-26 after Phase 4 execution complete*
