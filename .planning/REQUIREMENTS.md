@@ -22,7 +22,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Skills
 
 - [x] **SKLL-01**: /draft:write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
-- [ ] **SKLL-02**: /draft:hook skill -- browse, search, random, and generate hooks from the database
+- [x] **SKLL-02**: /draft:hook skill -- browse, search, random, and generate hooks from the database
 - [x] **SKLL-03**: /draft:edit skill -- paste a draft, get critique with specific improvements
 - [ ] **SKLL-04**: /draft:idea skill -- generate content ideas based on brand, content pillars, and funnel stage
 - [ ] **SKLL-05**: /draft:idea transcript mining -- process call transcripts (sales, coaching, client calls) to extract content ideas and themes
@@ -88,7 +88,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BRND-02 | Phase 1.1: Brand Management | Complete |
 | BRND-03 | Phase 1.1: Brand Management | Complete |
 | SKLL-01 | Phase 4: Core Writing Skill | Complete |
-| SKLL-02 | Phase 6: Hook Skill | Pending |
+| SKLL-02 | Phase 6: Hook Skill | Complete |
 | SKLL-03 | Phase 5: Edit and Critique | Complete |
 | SKLL-04 | Phase 8: Ideation and Strategy | Pending |
 | SKLL-05 | Phase 8: Ideation and Strategy | Pending |
@@ -112,4 +112,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 7 execution complete*
+*Last updated: 2026-02-26 after Phase 6 execution complete*
