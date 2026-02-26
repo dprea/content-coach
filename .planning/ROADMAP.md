@@ -13,6 +13,7 @@ Redhook Content Coach is a Claude Code skill that eliminates the blank-page prob
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
+- [ ] **Phase 1.1: Brand Management** - INSERTED — /draft-new-brand, /draft-edit-brand, /draft-list-brands skills
 - [ ] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [ ] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [ ] **Phase 4: Core Writing Skill** - /draft-write skill with hook-first flow and platform output
@@ -39,6 +40,21 @@ Plans:
 - [x] 01-01-PLAN.md -- Directory structure and content schema manifest
 - [x] 01-02-PLAN.md -- CLAUDE.md routing layer, voice-guide rule, and skeleton skills
 - [x] 01-03-PLAN.md -- Brand profiles for agency, personal, and freelance-dev
+
+### Phase 1.1: Brand Management (INSERTED)
+**Goal**: User can create, edit, and list brands entirely from within Claude Code — no manual file creation needed
+**Depends on**: Phase 1
+**Requirements**: BRND-01, BRND-02, BRND-03
+**Success Criteria** (what must be TRUE):
+  1. /draft-new-brand creates a complete brand directory (profile.md with schema from manifest, subdirectories, .gitkeep files) and adds the brand to CLAUDE.md's brand list
+  2. /draft-edit-brand opens an existing brand's profile.md for interactive editing (voice, golden sentences, ICP, platform preferences)
+  3. /draft-list-brands shows all available brands with key metadata (tagline, primary platforms, placeholder vs filled status)
+  4. All three skills update the filesystem directly — changes persist and are immediately usable by other skills
+  5. Brand management works for any number of brands (not hardcoded to the initial three)
+**Plans**: TBD
+
+Plans:
+- [ ] 1.1-01: TBD
 
 ### Phase 2: Content Library
 **Goal**: User has voice calibration material stored per brand so that every skill can reference real writing examples and proven winners
@@ -150,12 +166,13 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
-Note: Phases 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes, Phases 2 and 3 could theoretically run in parallel, but sequential execution is recommended for this comprehensive depth.
+Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes, they could theoretically run in parallel, but sequential execution is recommended for comprehensive depth.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
+| 1.1 Brand Management | 0/1 | Not started | - |
 | 2. Content Library | 0/2 | Not started | - |
 | 3. Hook Database | 0/2 | Not started | - |
 | 4. Core Writing Skill | 0/3 | Not started | - |

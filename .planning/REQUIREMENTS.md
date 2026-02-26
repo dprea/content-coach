@@ -13,6 +13,12 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **FNDX-02**: CLAUDE.md routing layer (<100 lines) that sets brand context and routes to skills
 - [ ] **FNDX-03**: Brand profile for each brand (agency, personal/fractional CTO, freelance dev product) with voice, ICP, tone, golden sentences, and platform preferences
 
+### Brand Management
+
+- [ ] **BRND-01**: /draft-new-brand skill -- create new brand directory, profile with manifest schema, subdirectories, and CLAUDE.md entry
+- [ ] **BRND-02**: /draft-edit-brand skill -- interactively edit an existing brand's profile (voice, golden sentences, ICP, platform preferences)
+- [ ] **BRND-03**: /draft-list-brands skill -- list all available brands with tagline, platforms, and placeholder/filled status
+
 ### Skills
 
 - [ ] **SKLL-01**: /draft:write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
@@ -78,6 +84,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FNDX-01 | Phase 1: Foundation | Complete |
 | FNDX-02 | Phase 1: Foundation | Complete |
 | FNDX-03 | Phase 1: Foundation | Complete |
+| BRND-01 | Phase 1.1: Brand Management | Pending |
+| BRND-02 | Phase 1.1: Brand Management | Pending |
+| BRND-03 | Phase 1.1: Brand Management | Pending |
 | SKLL-01 | Phase 4: Core Writing Skill | Pending |
 | SKLL-02 | Phase 6: Hook Skill | Pending |
 | SKLL-03 | Phase 5: Edit and Critique | Pending |
@@ -97,8 +106,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COCH-04 | Phase 8: Ideation and Strategy | Pending |
 
 **Coverage:**
-- v1 requirements: 20 total
-- Mapped to phases: 20
+- v1 requirements: 23 total
+- Mapped to phases: 23
 - Unmapped: 0
 
 ---

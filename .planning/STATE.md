@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 2: Content Library (Phase 1 complete)
+**Current focus:** Phase 1.1: Brand Management (Phase 1 complete)
 
 ## Current Position
 
@@ -54,6 +54,7 @@ Recent decisions affecting current work:
 - [01-03]: Proven hooks moved to per-brand directories (content/brands/{name}/proven-hooks/) -- they are brand-specific voice artifacts, not shared content
 - [01-03]: Personal brand profile includes future split note (personal + fractional-cto) -- create new directory when ready
 - [01-03]: Brand profiles use [PLACEHOLDER: ...] markers only -- no fabricated brand content
+- [Roadmap]: Phase 1.1 inserted -- brand management skills (/draft-new-brand, /draft-edit-brand, /draft-list-brands) to make brands self-managing from within Claude Code
 
 ### Pending Todos
 
