@@ -39,8 +39,8 @@ Progress: [█████████░] ~90% (20 plans of ~22 total across 10
 | 09-plugin-distribution-setup | 3 | 4min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 06-01 (2min), 09-02 (2min), 09-01 (1min), 07-02 (1min), 05-02 (2min)
-- Trend: Consistent sub-2min execution for skill and content plans
+- Last 5 plans: 09-03 (1min), 06-01 (2min), 09-02 (2min), 09-01 (1min), 07-02 (1min)
+- Trend: Consistent sub-2min execution; Phase 9 complete
 
 *Updated after each plan completion*
 
@@ -114,12 +114,16 @@ Recent decisions affecting current work:
 - [06-01]: Two-stage random gives proven hooks 50% representation despite being outnumbered 10:1 by templates
 - [06-01]: Generate mode requires template scaffolding -- no free-form hook generation
 - [06-01]: allowed-tools restricted to [Read, Glob, Grep] -- hook skill is read-only (removed Write from stub)
+- [09-03]: README lists /draft:setup first in skills table -- entry point for new users
+- [09-03]: CHANGELOG uses Keep a Changelog format with Semantic Versioning
+- [09-03]: PLACEHOLDER markers for marketplace URL, copyright year/author, release date
 
 ### Pending Todos
 
 - User should fill in real brand content in profile.md files (system works with placeholders but quality scales with real content)
 - User must replace PLACEHOLDER values in plugin.json and marketplace.json before publishing (author, homepage, repository, owner)
 - User should fill in Content Pillars in brand profiles (3-5 core themes per brand for ideation skill)
+- User must replace PLACEHOLDER values in README.md (marketplace URL), LICENSE (year, author), and CHANGELOG.md (release date) before publishing
 
 ### Roadmap Evolution
 
@@ -133,6 +137,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:42Z
-Stopped at: Completed 09-02-PLAN.md (/draft:setup skill for plugin onboarding)
-Resume file: None (continue with 09-03-PLAN.md)
+Last session: 2026-02-26T18:45Z
+Stopped at: Completed 09-03-PLAN.md (distribution documentation: README, LICENSE, CHANGELOG) -- Phase 9 complete
+Resume file: None (continue with Phase 10)
