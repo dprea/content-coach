@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [x] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [x] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
-- [ ] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
+- [x] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
 - [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
 - [ ] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
 - [ ] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
@@ -115,8 +115,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md -- Critique rubric supporting file (5-dimension evaluation framework)
-- [ ] 05-02-PLAN.md -- Edit skill SKILL.md full rewrite with dual-mode workflow (critique + guided writing)
+- [x] 05-01-PLAN.md -- Critique rubric supporting file (5-dimension evaluation framework)
+- [x] 05-02-PLAN.md -- Edit skill SKILL.md full rewrite with dual-mode workflow (critique + guided writing)
 
 ### Phase 6: Hook Skill
 **Goal**: User can browse, search, get random hooks, and generate new hooks from a dedicated skill without entering a full writing flow
@@ -200,7 +200,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 2. Content Library | 2/2 | ✓ Complete | 2026-02-26 |
 | 3. Hook Database | 2/2 | ✓ Complete | 2026-02-26 |
 | 4. Core Writing Skill | 2/2 | ✓ Complete | 2026-02-26 |
-| 5. Edit and Critique | 0/2 | Not started | - |
+| 5. Edit and Critique | 2/2 | ✓ Complete | 2026-02-26 |
 | 6. Hook Skill | 0/1 | Not started | - |
 | 7. Knowledge Base | 0/2 | Not started | - |
 | 8. Ideation and Strategy | 0/2 | Not started | - |
@@ -209,4 +209,4 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 4 execution complete*
+*Last updated: 2026-02-26 after Phase 5 execution complete*
