@@ -15,11 +15,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Skills
 
-- [ ] **SKLL-01**: /write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
-- [ ] **SKLL-02**: /hook skill -- browse, search, random, and generate hooks from the database
-- [ ] **SKLL-03**: /edit skill -- paste a draft, get critique with specific improvements
-- [ ] **SKLL-04**: /idea skill -- generate content ideas based on brand, content pillars, and funnel stage
-- [ ] **SKLL-05**: /idea transcript mining -- process call transcripts (sales, coaching, client calls) to extract content ideas and themes
+- [ ] **SKLL-01**: /draft:write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
+- [ ] **SKLL-02**: /draft:hook skill -- browse, search, random, and generate hooks from the database
+- [ ] **SKLL-03**: /draft:edit skill -- paste a draft, get critique with specific improvements
+- [ ] **SKLL-04**: /draft:idea skill -- generate content ideas based on brand, content pillars, and funnel stage
+- [ ] **SKLL-05**: /draft:idea transcript mining -- process call transcripts (sales, coaching, client calls) to extract content ideas and themes
 
 ### Content Storage
 

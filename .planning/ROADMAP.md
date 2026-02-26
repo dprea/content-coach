@@ -15,11 +15,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
 - [ ] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [ ] **Phase 3: Hook Database** - Hook template library and proven hooks collection
-- [ ] **Phase 4: Core Writing Skill** - /write skill with hook-first flow and platform output
-- [ ] **Phase 5: Edit and Critique** - /edit skill with critique mode and guided writing
-- [ ] **Phase 6: Hook Skill** - Dedicated /hook browsing, search, and generation skill
+- [ ] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
+- [ ] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
+- [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
 - [ ] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
-- [ ] **Phase 8: Ideation and Strategy** - /idea skill, transcript mining, funnel tagging, repurposing
+- [ ] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
 
 ## Phase Details
 
@@ -69,14 +69,14 @@ Plans:
 - [ ] 03-02: TBD
 
 ### Phase 4: Core Writing Skill
-**Goal**: User can run /write and go from hook selection through full draft to platform-formatted output in a single session
+**Goal**: User can run /draft:write and go from hook selection through full draft to platform-formatted output in a single session
 **Depends on**: Phase 1, Phase 3
 **Requirements**: SKLL-01, PLAT-01, PLAT-02
 **Success Criteria** (what must be TRUE):
-  1. User can invoke /write, pick a brand, and enter a hook-first flow (pick or generate hook, draft body, polish, format)
-  2. /write produces LinkedIn-formatted output with proper line breaks, spacing, and character-count awareness
-  3. /write produces newsletter/email-formatted output suitable for direct-to-subscriber content
-  4. /write loads the target brand's profile and voice references before generating any content
+  1. User can invoke /draft:write, pick a brand, and enter a hook-first flow (pick or generate hook, draft body, polish, format)
+  2. /draft:write produces LinkedIn-formatted output with proper line breaks, spacing, and character-count awareness
+  3. /draft:write produces newsletter/email-formatted output suitable for direct-to-subscriber content
+  4. /draft:write loads the target brand's profile and voice references before generating any content
   5. Anti-template instructions are baked into the skill so output sounds like the user, not a formula
 **Plans**: TBD
 
@@ -90,7 +90,7 @@ Plans:
 **Depends on**: Phase 1
 **Requirements**: SKLL-03, COCH-01, COCH-02
 **Success Criteria** (what must be TRUE):
-  1. User can invoke /edit, paste a draft, and receive critique covering hook strength, structure, pacing, CTA, and brand voice compliance
+  1. User can invoke /draft:edit, paste a draft, and receive critique covering hook strength, structure, pacing, CTA, and brand voice compliance
   2. Critique includes concrete rewrite suggestions (not just diagnosis) -- the user sees specific alternative sentences
   3. Guided writing mode walks the user step-by-step through hook, body, and CTA with coaching feedback at each step
   4. Both modes reference the active brand profile to evaluate voice consistency
@@ -106,7 +106,7 @@ Plans:
 **Depends on**: Phase 3
 **Requirements**: SKLL-02
 **Success Criteria** (what must be TRUE):
-  1. User can invoke /hook and browse hooks by framework category (PAS, contrarian, story, etc.)
+  1. User can invoke /draft:hook and browse hooks by framework category (PAS, contrarian, story, etc.)
   2. User can search hooks by keyword or topic across both templates and proven hooks
   3. User can request a random hook for inspiration (random template, random proven hook, or random from all)
   4. User can generate new hooks for a given topic using the template library as structural scaffolding
@@ -135,11 +135,11 @@ Plans:
 **Depends on**: Phase 4, Phase 7
 **Requirements**: SKLL-04, SKLL-05, COCH-03, COCH-04
 **Success Criteria** (what must be TRUE):
-  1. User can invoke /idea and generate content ideas based on brand, content pillars, and funnel stage
-  2. User can run /idea with a pasted transcript (sales call, coaching call, client call) and get extracted content ideas and themes
+  1. User can invoke /draft:idea and generate content ideas based on brand, content pillars, and funnel stage
+  2. User can run /draft:idea with a pasted transcript (sales call, coaching call, client call) and get extracted content ideas and themes
   3. User can tag posts by TOFU/MOFU/BOFU funnel stage and see their content mix balance across brands
   4. User can take an existing piece of content and reshape it for a different platform or format
-  5. /idea draws on the knowledge base, hook database, and best-performing post archive when generating suggestions
+  5. /draft:idea draws on the knowledge base, hook database, and best-performing post archive when generating suggestions
 **Plans**: TBD
 
 Plans:

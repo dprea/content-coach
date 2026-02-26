@@ -24,7 +24,7 @@ Eliminate the friction between "I should write something" and "here's a polished
 - [ ] TOFU/MOFU/BOFU tagging — tag posts by funnel stage, track content mix balance across brands, and optimize each post for its target stage
 - [ ] Coaching modes — critique drafts (identify weaknesses, suggest improvements), guide step-by-step writing (hook > body > CTA), and suggest content direction/angles
 - [ ] Multi-platform output — write for LinkedIn (long-form posts, carousels), Twitter/X (threads, short posts), newsletter/email, and video scripts (short-form TikTok/Shorts + long-form YouTube)
-- [ ] Slash commands — `/write`, `/hook`, `/edit` and similar commands for common writing workflows
+- [ ] Slash commands — `/draft:write`, `/draft:hook`, `/draft:edit` and similar commands for common writing workflows (all skills use `draft:` prefix)
 - [ ] Conversational coaching — natural language interaction for open-ended creative work beyond structured commands
 - [ ] Writer's block assistance — help generate ideas, suggest angles, pull from hook database, and get past the blank page
 
@@ -59,6 +59,7 @@ Eliminate the friction between "I should write something" and "here's a polished
 | Local filesystem storage | Claude Code skills use filesystem for persistence; no external DB needed | — Pending |
 | Three-brand architecture with split support | Current reality is 3 brands, but personal/CTO may diverge | — Pending |
 | Hook-first content creation flow | Matches user's natural writing process — start from hook, build outward | — Pending |
+| `draft:` skill prefix | All skills use `draft:` prefix for discoverability (/draft:write, /draft:hook, etc.) | — Pending |
 
 ---
 *Last updated: 2026-02-26 after initialization*
