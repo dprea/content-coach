@@ -156,20 +156,28 @@ Plans:
   3. User can tag posts by TOFU/MOFU/BOFU funnel stage and see their content mix balance across brands
   4. User can take an existing piece of content and reshape it for a different platform or format
   5. /draft:idea draws on the knowledge base, hook database, and best-performing post archive when generating suggestions
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 08-01: TBD
-- [ ] 08-02: TBD
-- [ ] 08-03: TBD
+- [ ] 08-01-PLAN.md -- Schema extensions (Content Pillars, funnel_stage) and supporting files (funnel taxonomy, repurpose map)
+- [ ] 08-02-PLAN.md -- Idea skill SKILL.md full rewrite with 4-mode workflow (ideation, transcript mining, funnel analysis, repurposing)
 
 ### Phase 9: Plugin Distribution Setup
 **Goal**: Plugin is packaged and ready for distribution through the Claude Plugin marketplace
 **Depends on**: Phase 8
-**Plans**: TBD
+**Success Criteria** (what must be TRUE):
+  1. plugin.json contains enriched distribution metadata (version, author, license, keywords, homepage, repository)
+  2. marketplace.json provides a self-contained marketplace catalog for `/plugin marketplace add` installation
+  3. /draft:setup bootstraps the complete content directory, CLAUDE.md, and voice-guide in a fresh project
+  4. README documents the full installation flow, all 11 skills, and the content directory structure
+  5. LICENSE and CHANGELOG establish open-source terms and version history
+  6. The plugin is structurally complete for marketplace distribution (packaging only -- submission is Phase 10)
+**Plans:** 3 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 9 to break down)
+- [ ] 09-01-PLAN.md -- Plugin manifests (enriched plugin.json + marketplace.json)
+- [ ] 09-02-PLAN.md -- Setup skill (/draft:setup bootstrap workflow + CLAUDE.md update)
+- [ ] 09-03-PLAN.md -- Distribution documentation (README, LICENSE, CHANGELOG)
 
 ### Phase 10: Community Plugin Submission
 **Goal**: Plugin is submitted and listed in the Claude Community Plugin directory for other creators to discover and use
@@ -195,7 +203,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 5. Edit and Critique | 0/2 | Not started | - |
 | 6. Hook Skill | 0/1 | Not started | - |
 | 7. Knowledge Base | 0/2 | Not started | - |
-| 8. Ideation and Strategy | 0/3 | Not started | - |
+| 8. Ideation and Strategy | 0/2 | Not started | - |
 | 9. Plugin Distribution Setup | 0/? | Not started | - |
 | 10. Community Plugin Submission | 0/? | Not started | - |
 
