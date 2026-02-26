@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 1.1: Brand Management (Phase 1 complete)
+**Current focus:** Phase 1.1: Brand Management
 
 ## Current Position
 
-Phase: 1 of 8 (Foundation)
-Plan: 3 of 3 in current phase
-Status: Phase complete
-Last activity: 2026-02-26 -- Completed 01-03-PLAN.md (brand profiles)
+Phase: 1.1 of 8 (Brand Management)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-26 -- Completed 01.1-01-PLAN.md (list-brands skill + CLAUDE.md updates)
 
-Progress: [██░░░░░░░░] ~15% (3 plans of ~20 total across 8 phases)
+Progress: [██░░░░░░░░] ~18% (4 plans of ~22 total across 8 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 5min
-- Total execution time: 14min
+- Total plans completed: 4
+- Average duration: 4min
+- Total execution time: 16min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 14min | 5min |
+| 01.1-brand-management | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (10min)
-- Trend: 01-03 longer due to checkpoint pause for user review
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (10min), 01.1-01 (2min)
+- Trend: Fast plan -- two targeted edits plus one new file
 
 *Updated after each plan completion*
 
@@ -56,6 +57,9 @@ Recent decisions affecting current work:
 - [01-03]: Brand profiles use [PLACEHOLDER: ...] markers only -- no fabricated brand content
 - [Roadmap]: Phase 1.1 inserted -- brand management skills (/draft:new-brand, /draft:edit-brand, /draft:list-brands) to make brands self-managing from within Claude Code
 - [Architecture]: Converted from project-level skills (.claude/skills/) to plugin structure (.claude/plugins/draft/) -- gives /draft:X colon-namespaced commands and enables distribution to other creators
+- [01.1-01]: list-brands takes no arguments -- always lists all brands
+- [01.1-01]: Fill status uses [PLACEHOLDER: count, not section-level checks
+- [01.1-01]: Glob-based entity discovery pattern established for runtime brand detection
 
 ### Pending Todos
 
@@ -68,6 +72,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T16:49Z
-Stopped at: Completed 01-03-PLAN.md (brand profiles) -- Phase 1 complete
-Resume file: None (phase complete, ready for Phase 2 planning)
+Last session: 2026-02-26T17:27Z
+Stopped at: Completed 01.1-01-PLAN.md (list-brands skill + CLAUDE.md updates)
+Resume file: .planning/phases/01.1-brand-management/01.1-02-PLAN.md
