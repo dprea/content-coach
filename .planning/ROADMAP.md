@@ -13,7 +13,7 @@ Redhook Content Coach is a Claude Code skill that eliminates the blank-page prob
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
-- [ ] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
+- [x] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
 - [ ] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [ ] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [ ] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
@@ -54,8 +54,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01.1-01-PLAN.md -- CLAUDE.md updates (dynamic brand count, skill table) and list-brands skill
-- [ ] 01.1-02-PLAN.md -- new-brand and edit-brand skills
+- [x] 01.1-01-PLAN.md -- CLAUDE.md updates (dynamic brand count, skill table) and list-brands skill
+- [x] 01.1-02-PLAN.md -- new-brand and edit-brand skills
 
 ### Phase 2: Content Library
 **Goal**: User has voice calibration material stored per brand so that every skill can reference real writing examples and proven winners
@@ -173,7 +173,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
-| 1.1 Brand Management | 0/2 | Not started | - |
+| 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
 | 2. Content Library | 0/2 | Not started | - |
 | 3. Hook Database | 0/2 | Not started | - |
 | 4. Core Writing Skill | 0/3 | Not started | - |
@@ -184,4 +184,4 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26*
+*Last updated: 2026-02-26 after Phase 1.1 completion*
