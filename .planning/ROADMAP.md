@@ -65,11 +65,11 @@ Plans:
   1. Each brand has writing samples stored as markdown files with YAML frontmatter (platform, date, topic metadata)
   2. Each brand has a best-performing posts archive with structured annotations explaining why each post worked
   3. Skills can locate and read samples/best-posts for any brand using a consistent file path pattern
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md -- add-sample and add-best-post content ingestion skills
+- [ ] 02-02-PLAN.md -- CLAUDE.md skill table update and list-brands content count enhancement
 
 ### Phase 3: Hook Database
 **Goal**: User has a browsable, searchable hook library with both fill-in-the-blank templates and their own proven hooks ready for the writing workflow
