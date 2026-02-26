@@ -17,7 +17,8 @@ and how to extend the system with new brands or content types.
 | `content/brands/{name}/best-posts/` | Top-performing posts with annotations | One `.md` file per post |
 | `content/brands/{name}/proven-hooks/` | Brand's own proven hooks from top content | One `.md` file per hook or collection |
 | `content/hooks/templates/` | Generic fill-in-the-blank hook formulas | One `.md` file per hook category |
-| `content/frameworks/` | Generic copywriting frameworks and playbooks | Reference `.md` files |
+| `content/frameworks/formulas/` | Copywriting framework reference cards | One `.md` file per framework |
+| `content/frameworks/playbooks/` | Platform-specific playbooks | One `.md` file per platform |
 
 ## Brand Profile Schema
 
@@ -90,6 +91,36 @@ Most {professionals} think {common belief}. Here's why they're wrong:
 
 Templates are grouped by category within each file. No frontmatter required --
 the filename is the category identifier.
+
+## Framework Card Schema
+
+**File:** `content/frameworks/formulas/{framework}.md`
+
+One file per copywriting framework (e.g., `pas.md`, `aida.md`, `bab.md`). Each file is
+a distilled reference card under 20 lines with the framework's steps and usage guidance.
+No frontmatter required -- the filename is the framework identifier.
+
+**Required sections:**
+
+- **H1 heading** with framework name (e.g., `# PAS: Problem-Agitate-Solution`)
+- **Description** -- 1-3 line summary of the formula
+- **Steps** (or Checklist / The Levels / The Stages) -- numbered, actionable instructions
+- **When to Use** -- bullet list of content situations where this framework fits
+- **Pairs With** -- cross-references to relevant hook template or framework files by path
+
+## Platform Playbook Schema
+
+**File:** `content/frameworks/playbooks/{platform}.md`
+
+One file per platform (e.g., `linkedin.md`, `newsletter.md`). Each file contains
+platform-specific formatting rules, best practices, and algorithm considerations
+under 60 lines. No frontmatter required -- the filename is the platform identifier.
+
+**Required elements:**
+
+- **H1 heading** with platform name (e.g., `# LinkedIn Playbook`)
+- **Last verified** date (e.g., `**Last verified:** 2026-02`) for staleness tracking
+- **Multiple sections** covering character limits, formatting, algorithm/engagement rules, and post structure
 
 ## Proven Hook Schema
 
