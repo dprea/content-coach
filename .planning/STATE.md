@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 3: Hook Database (in progress)
+**Current focus:** Phase 3: Hook Database (complete)
 
 ## Current Position
 
 Phase: 3 of 8 (Hook Database)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-26 -- Completed 03-01-PLAN.md (hook template library)
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-26 -- Completed 03-02-PLAN.md (add-proven-hook skill + CLAUDE.md update)
 
-Progress: [████░░░░░░] ~32% (8 plans of ~24+ total across 10 phases)
+Progress: [████░░░░░░] ~36% (9 plans of ~24+ total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 3min
-- Total execution time: 23min
+- Total execution time: 25min
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [████░░░░░░] ~32% (8 plans of ~24+ total across 10
 | 01-foundation | 3 | 14min | 5min |
 | 01.1-brand-management | 2 | 4min | 2min |
 | 02-content-library | 2 | 3min | 2min |
-| 03-hook-database | 1 | 2min | 2min |
+| 03-hook-database | 2 | 4min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01.1-01 (2min), 01.1-02 (2min), 02-01 (2min), 02-02 (1min), 03-01 (2min)
+- Last 5 plans: 01.1-02 (2min), 02-01 (2min), 02-02 (1min), 03-01 (2min), 03-02 (2min)
 - Trend: Consistent fast execution for content and skill authoring plans
 
 *Updated after each plan completion*
@@ -73,6 +73,9 @@ Recent decisions affecting current work:
 - [03-01]: Hook templates are generic formulas authored by the system -- not brand-specific content
 - [03-01]: 7-8 templates per category balances variety with file size (27-30 lines each)
 - [03-01]: Placeholder names use descriptive phrases ({professionals}, {common belief}) not single letters
+- [03-02]: Proven hooks use single collection file per brand (hooks.md) rather than one file per hook
+- [03-02]: Framework categories discovered dynamically via Glob (not hardcoded) -- new template files auto-appear
+- [03-02]: Collection file pattern: Write for new file, Edit to append to existing
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:07Z
-Stopped at: Completed 03-01-PLAN.md (hook template library) -- Phase 3 plan 1 of 2 done
-Resume file: None (ready for 03-02-PLAN.md execution)
+Last session: 2026-02-26T18:08Z
+Stopped at: Completed 03-02-PLAN.md (add-proven-hook skill + CLAUDE.md update) -- Phase 3 complete
+Resume file: None (phase complete, ready for Phase 4 planning)
