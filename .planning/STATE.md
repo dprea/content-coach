@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 4: Core Writing Skill (complete)
+**Current focus:** Phase 5: Edit and Critique
 
 ## Current Position
 
-Phase: 4 of 8 (Core Writing Skill)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-26 -- Completed 04-02-PLAN.md (full /draft:write 7-step writing workflow)
+Phase: 5 of 10 (Edit and Critique)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-26 -- Completed 05-01-PLAN.md (critique rubric with 5 evaluation dimensions)
 
-Progress: [█████░░░░░] ~44% (11 plans of ~24+ total across 10 phases)
+Progress: [██████░░░░] ~48% (12 plans of ~25 total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 3min
-- Total execution time: 29min
+- Total execution time: 30min
 
 **By Phase:**
 
@@ -32,9 +32,10 @@ Progress: [█████░░░░░] ~44% (11 plans of ~24+ total across 1
 | 02-content-library | 2 | 3min | 2min |
 | 03-hook-database | 2 | 4min | 2min |
 | 04-core-writing-skill | 2 | 4min | 2min |
+| 05-edit-and-critique | 1 | 1min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (1min), 03-01 (2min), 03-02 (2min), 04-01 (2min), 04-02 (2min)
+- Last 5 plans: 03-01 (2min), 03-02 (2min), 04-01 (2min), 04-02 (2min), 05-01 (1min)
 - Trend: Consistent fast execution for content and skill authoring plans
 
 *Updated after each plan completion*
@@ -83,6 +84,8 @@ Recent decisions affecting current work:
 - [04-02]: Anti-template rules embedded in drafting step, not a separate polish pass
 - [04-02]: Platform guides loaded selectively -- only the target platform's guide is read
 - [04-02]: Drafts presented in conversation, not auto-saved -- user opts in to file saving
+- [05-01]: Inline signal format (-- separated) keeps rubric under 90 lines while preserving all evaluation criteria
+- [05-01]: AI-tell phrase list embedded directly in Dimension 4 rather than externalized -- the list is stable and short enough to inline
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:28Z
-Stopped at: Completed 04-02-PLAN.md (full /draft:write 7-step writing workflow) -- Phase 4 complete
-Resume file: None (phase complete, ready for Phase 5 planning)
+Last session: 2026-02-26T18:36Z
+Stopped at: Completed 05-01-PLAN.md (critique rubric with 5 evaluation dimensions)
+Resume file: None (continue with 05-02-PLAN.md)
