@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-26)
 ## Current Position
 
 Phase: 1 of 8 (Foundation)
-Plan: 2 of 3 in current phase
-Status: In progress
-Last activity: 2026-02-26 -- Completed 01-02-PLAN.md (CLAUDE.md routing and skills)
+Plan: 3 of 3 in current phase
+Status: Phase complete
+Last activity: 2026-02-26 -- Completed 01-03-PLAN.md (brand profiles)
 
-Progress: [██░░░░░░░░] ~10% (2 plans of ~20 total across 8 phases)
+Progress: [██░░░░░░░░] ~15% (3 plans of ~20 total across 8 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2min
-- Total execution time: 4min
+- Total plans completed: 3
+- Average duration: 5min
+- Total execution time: 14min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 2 | 4min | 2min |
+| 01-foundation | 3 | 14min | 5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min)
-- Trend: consistent
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (10min)
+- Trend: 01-03 longer due to checkpoint pause for user review
 
 *Updated after each plan completion*
 
@@ -51,10 +51,13 @@ Recent decisions affecting current work:
 - [01-02]: Voice-guide rule loads unconditionally (no paths: filter) -- brand isolation is universal
 - [01-02]: Skill names use hyphens (draft-write) not colons -- colons reserved for plugin namespacing
 - [01-02]: SKILL.md descriptions include trigger words for auto-invocation routing
+- [01-03]: Proven hooks moved to per-brand directories (content/brands/{name}/proven-hooks/) -- they are brand-specific voice artifacts, not shared content
+- [01-03]: Personal brand profile includes future split note (personal + fractional-cto) -- create new directory when ready
+- [01-03]: Brand profiles use [PLACEHOLDER: ...] markers only -- no fabricated brand content
 
 ### Pending Todos
 
-None yet.
+- User should fill in real brand content in profile.md files (system works with placeholders but quality scales with real content)
 
 ### Blockers/Concerns
 
@@ -63,6 +66,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-26T16:41Z
-Stopped at: Completed 01-02-PLAN.md (CLAUDE.md routing and skills)
-Resume file: .planning/phases/01-foundation/01-03-PLAN.md
+Last session: 2026-02-26T16:49Z
+Stopped at: Completed 01-03-PLAN.md (brand profiles) -- Phase 1 complete
+Resume file: None (phase complete, ready for Phase 2 planning)
