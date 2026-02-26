@@ -81,11 +81,11 @@ Plans:
   1. Hook template library exists with fill-in-the-blank formulas organized by framework (PAS, contrarian, story, curiosity gap, etc.)
   2. Proven hooks collection exists per brand with hooks extracted from the user's own top-performing content
   3. Hooks are stored in a format that supports browsing by category, searching by keyword, and random selection
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md -- Hook template library (8 category files with fill-in-the-blank formulas)
+- [ ] 03-02-PLAN.md -- add-proven-hook skill and CLAUDE.md skill table update
 
 ### Phase 4: Core Writing Skill
 **Goal**: User can run /draft:write and go from hook selection through full draft to platform-formatted output in a single session
