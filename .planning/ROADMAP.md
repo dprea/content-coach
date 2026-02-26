@@ -20,7 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
 - [x] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
 - [x] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
-- [ ] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
+- [x] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
 - [x] **Phase 9: Plugin Distribution Setup** - Package plugin for Claude Plugin marketplace distribution
 - [ ] **Phase 10: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
 
@@ -159,8 +159,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 08-01-PLAN.md -- Schema extensions (Content Pillars, funnel_stage) and supporting files (funnel taxonomy, repurpose map)
-- [ ] 08-02-PLAN.md -- Idea skill SKILL.md full rewrite with 4-mode workflow (ideation, transcript mining, funnel analysis, repurposing)
+- [x] 08-01-PLAN.md -- Schema extensions (Content Pillars, funnel_stage) and supporting files (funnel taxonomy, repurpose map)
+- [x] 08-02-PLAN.md -- Idea skill SKILL.md full rewrite with 4-mode workflow (ideation, transcript mining, funnel analysis, repurposing)
 
 ### Phase 9: Plugin Distribution Setup
 **Goal**: Plugin is packaged and ready for distribution through the Claude Plugin marketplace
@@ -203,10 +203,10 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 5. Edit and Critique | 2/2 | ✓ Complete | 2026-02-26 |
 | 6. Hook Skill | 1/1 | ✓ Complete | 2026-02-26 |
 | 7. Knowledge Base | 2/2 | ✓ Complete | 2026-02-26 |
-| 8. Ideation and Strategy | 0/2 | Not started | - |
+| 8. Ideation and Strategy | 2/2 | ✓ Complete | 2026-02-26 |
 | 9. Plugin Distribution Setup | 3/3 | ✓ Complete | 2026-02-26 |
 | 10. Community Plugin Submission | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 9 execution complete*
+*Last updated: 2026-02-26 after Phase 8 execution complete*
