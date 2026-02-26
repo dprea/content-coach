@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 5: Edit and Critique
+**Current focus:** Phase 9: Plugin Distribution Setup
 
 ## Current Position
 
-Phase: 5 of 10 (Edit and Critique)
-Plan: 1 of 2 in current phase
+Phase: 9 of 10 (Plugin Distribution Setup)
+Plan: 1 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-26 -- Completed 05-01-PLAN.md (critique rubric with 5 evaluation dimensions)
+Last activity: 2026-02-26 -- Completed 09-01-PLAN.md (plugin distribution metadata and marketplace catalog)
 
-Progress: [██████░░░░] ~48% (12 plans of ~25 total across 10 phases)
+Progress: [███████░░░] ~62% (13 plans of ~21 total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 3min
-- Total execution time: 30min
+- Total plans completed: 13
+- Average duration: 2min
+- Total execution time: 31min
 
 **By Phase:**
 
@@ -33,10 +33,11 @@ Progress: [██████░░░░] ~48% (12 plans of ~25 total across 10
 | 03-hook-database | 2 | 4min | 2min |
 | 04-core-writing-skill | 2 | 4min | 2min |
 | 05-edit-and-critique | 1 | 1min | 1min |
+| 09-plugin-distribution-setup | 1 | 1min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2min), 03-02 (2min), 04-01 (2min), 04-02 (2min), 05-01 (1min)
-- Trend: Consistent fast execution for content and skill authoring plans
+- Last 5 plans: 03-02 (2min), 04-01 (2min), 04-02 (2min), 05-01 (1min), 09-01 (1min)
+- Trend: Consistent sub-2min execution for metadata and config plans
 
 *Updated after each plan completion*
 
@@ -86,10 +87,15 @@ Recent decisions affecting current work:
 - [04-02]: Drafts presented in conversation, not auto-saved -- user opts in to file saving
 - [05-01]: Inline signal format (-- separated) keeps rubric under 90 lines while preserving all evaluation criteria
 - [05-01]: AI-tell phrase list embedded directly in Dimension 4 rather than externalized -- the list is stable and short enough to inline
+- [09-01]: PLACEHOLDER marker pattern used for all user-specific distribution fields (author, homepage, repository, owner)
+- [09-01]: Version 1.0.0 synchronized across plugin.json and marketplace.json -- must stay in sync for cache consistency
+- [09-01]: Category "productivity" selected for marketplace listing
+- [09-01]: MIT license for open-source distribution (most common for Claude plugins)
 
 ### Pending Todos
 
 - User should fill in real brand content in profile.md files (system works with placeholders but quality scales with real content)
+- User must replace PLACEHOLDER values in plugin.json and marketplace.json before publishing (author, homepage, repository, owner)
 
 ### Roadmap Evolution
 
@@ -103,6 +109,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:36Z
-Stopped at: Completed 05-01-PLAN.md (critique rubric with 5 evaluation dimensions)
-Resume file: None (continue with 05-02-PLAN.md)
+Last session: 2026-02-26T18:39Z
+Stopped at: Completed 09-01-PLAN.md (plugin distribution metadata and marketplace catalog)
+Resume file: None (continue with 09-02-PLAN.md)
