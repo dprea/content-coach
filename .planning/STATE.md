@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-26)
 ## Current Position
 
 Phase: 1 of 8 (Foundation)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-26 -- Completed 01-01-PLAN.md (directory structure and schema)
+Last activity: 2026-02-26 -- Completed 01-02-PLAN.md (CLAUDE.md routing and skills)
 
-Progress: [█░░░░░░░░░] ~5% (1 plan of ~20 total across 8 phases)
+Progress: [██░░░░░░░░] ~10% (2 plans of ~20 total across 8 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 2
 - Average duration: 2min
-- Total execution time: 2min
+- Total execution time: 4min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 1 | 2min | 2min |
+| 01-foundation | 2 | 4min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min)
-- Trend: baseline
+- Last 5 plans: 01-01 (2min), 01-02 (2min)
+- Trend: consistent
 
 *Updated after each plan completion*
 
@@ -47,6 +47,10 @@ Recent decisions affecting current work:
 - [01-01]: Brand directories are isolated siblings -- no shared brand-level files (voice cross-contamination defense)
 - [01-01]: Manifest is single source of truth for file schemas; skills construct paths from manifest patterns
 - [01-01]: Sample frontmatter is minimal (brand, platform, date, topic); funnel_stage deferred to Phase 8
+- [01-02]: CLAUDE.md uses path patterns (not @imports) for brand profiles -- profiles load on demand in skills
+- [01-02]: Voice-guide rule loads unconditionally (no paths: filter) -- brand isolation is universal
+- [01-02]: Skill names use hyphens (draft-write) not colons -- colons reserved for plugin namespacing
+- [01-02]: SKILL.md descriptions include trigger words for auto-invocation routing
 
 ### Pending Todos
 
@@ -59,6 +63,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-26T16:36Z
-Stopped at: Completed 01-01-PLAN.md (directory structure and schema)
-Resume file: .planning/phases/01-foundation/01-02-PLAN.md
+Last session: 2026-02-26T16:41Z
+Stopped at: Completed 01-02-PLAN.md (CLAUDE.md routing and skills)
+Resume file: .planning/phases/01-foundation/01-03-PLAN.md
