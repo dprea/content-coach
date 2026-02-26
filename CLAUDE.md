@@ -51,7 +51,7 @@ brand's profile before generating any content.
 | `content/brands/{name}/profile.md` | Brand identity, voice rules, ICP, golden sentences |
 | `content/brands/{name}/samples/` | Writing samples for voice learning |
 | `content/brands/{name}/best-posts/` | Top-performing posts with annotations |
-| `content/hooks/templates/` | Fill-in-the-blank hook formulas by category |
-| `content/hooks/proven/` | Brand-specific proven hooks extracted from best posts |
-| `content/frameworks/` | Copywriting frameworks and playbooks |
+| `content/brands/{name}/proven-hooks/` | Brand's own proven hooks from top content |
+| `content/hooks/templates/` | Generic hook formulas (reusable across brands) |
+| `content/frameworks/` | Generic copywriting frameworks and playbooks |
 | `content/manifest.md` | Schema documentation for all content file formats |

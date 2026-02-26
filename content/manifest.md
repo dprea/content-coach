@@ -12,12 +12,12 @@ and how to extend the system with new brands or content types.
 
 | Path | Purpose | Contains |
 |------|---------|----------|
-| `content/brands/{name}/` | Brand identity and content library | `profile.md`, `samples/`, `best-posts/` |
+| `content/brands/{name}/` | Brand identity and content library | `profile.md`, `samples/`, `best-posts/`, `proven-hooks/` |
 | `content/brands/{name}/samples/` | Writing samples for voice learning | One `.md` file per post |
 | `content/brands/{name}/best-posts/` | Top-performing posts with annotations | One `.md` file per post |
-| `content/hooks/templates/` | Fill-in-the-blank hook formulas | One `.md` file per hook category |
-| `content/hooks/proven/` | Brand-specific proven hooks | One `.md` file per brand |
-| `content/frameworks/` | Copywriting frameworks and playbooks | Reference `.md` files |
+| `content/brands/{name}/proven-hooks/` | Brand's own proven hooks from top content | One `.md` file per hook or collection |
+| `content/hooks/templates/` | Generic fill-in-the-blank hook formulas | One `.md` file per hook category |
+| `content/frameworks/` | Generic copywriting frameworks and playbooks | Reference `.md` files |
 
 ## Brand Profile Schema
 
@@ -93,11 +93,11 @@ the filename is the category identifier.
 
 ## Proven Hook Schema
 
-**File:** `content/hooks/proven/{brand}.md`
+**File:** `content/brands/{name}/proven-hooks/{slug}.md`
 
-One file per brand (e.g., `agency.md`, `personal.md`) containing that brand's
-top-performing hooks extracted from best posts. Each entry includes the hook text
-and a brief note on why it worked.
+Proven hooks live with their brand (not in a shared directory) because they are
+brand-specific voice artifacts. Each file contains hooks extracted from the brand's
+top-performing posts with notes on why they worked.
 
 **Required frontmatter:**
 
@@ -111,6 +111,6 @@ brand: string  # Must match directory name
 
 1. Create directory: `content/brands/{brand-name}/`
 2. Create `profile.md` following the Brand Profile Schema above
-3. Create empty subdirectories: `samples/`, `best-posts/`
+3. Create empty subdirectories: `samples/`, `best-posts/`, `proven-hooks/`
 4. Add a one-line entry to CLAUDE.md's brand list
 5. No skill files need editing -- skills read brand profiles dynamically from the path pattern
