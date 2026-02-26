@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
 - [x] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
 - [x] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
-- [ ] **Phase 3: Hook Database** - Hook template library and proven hooks collection
+- [x] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [ ] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
 - [ ] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
 - [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
@@ -84,8 +84,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md -- Hook template library (8 category files with fill-in-the-blank formulas)
-- [ ] 03-02-PLAN.md -- add-proven-hook skill and CLAUDE.md skill table update
+- [x] 03-01-PLAN.md -- Hook template library (8 category files with fill-in-the-blank formulas)
+- [x] 03-02-PLAN.md -- add-proven-hook skill and CLAUDE.md skill table update
 
 ### Phase 4: Core Writing Skill
 **Goal**: User can run /draft:write and go from hook selection through full draft to platform-formatted output in a single session
@@ -193,7 +193,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
 | 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
 | 2. Content Library | 2/2 | ✓ Complete | 2026-02-26 |
-| 3. Hook Database | 0/2 | Not started | - |
+| 3. Hook Database | 2/2 | Complete | 2026-02-26 |
 | 4. Core Writing Skill | 0/3 | Not started | - |
 | 5. Edit and Critique | 0/3 | Not started | - |
 | 6. Hook Skill | 0/2 | Not started | - |
@@ -204,4 +204,4 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 2 execution complete*
+*Last updated: 2026-02-26 after Phase 3 execution complete*
