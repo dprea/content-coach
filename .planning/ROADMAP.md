@@ -21,6 +21,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
 - [ ] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
 - [ ] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
+- [ ] **Phase 9: Plugin Distribution Setup** - Package plugin for Claude Plugin marketplace distribution
+- [ ] **Phase 10: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
 
 ## Phase Details
 
@@ -68,7 +70,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md -- add-sample and add-best-post content ingestion skills
+- [x] 02-01-PLAN.md -- add-sample and add-best-post content ingestion skills
 - [ ] 02-02-PLAN.md -- CLAUDE.md skill table update and list-brands content count enhancement
 
 ### Phase 3: Hook Database
@@ -164,24 +166,42 @@ Plans:
 - [ ] 08-02: TBD
 - [ ] 08-03: TBD
 
+### Phase 9: Plugin Distribution Setup
+**Goal**: Plugin is packaged and ready for distribution through the Claude Plugin marketplace
+**Depends on**: Phase 8
+**Plans**: TBD
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 9 to break down)
+
+### Phase 10: Community Plugin Submission
+**Goal**: Plugin is submitted and listed in the Claude Community Plugin directory for other creators to discover and use
+**Depends on**: Phase 9
+**Plans**: TBD
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 10 to break down)
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes, they could theoretically run in parallel, but sequential execution is recommended for comprehensive depth.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
 | 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
-| 2. Content Library | 0/2 | Not started | - |
+| 2. Content Library | 1/2 | In progress | - |
 | 3. Hook Database | 0/2 | Not started | - |
 | 4. Core Writing Skill | 0/3 | Not started | - |
 | 5. Edit and Critique | 0/3 | Not started | - |
 | 6. Hook Skill | 0/2 | Not started | - |
 | 7. Knowledge Base | 0/2 | Not started | - |
 | 8. Ideation and Strategy | 0/3 | Not started | - |
+| 9. Plugin Distribution Setup | 0/? | Not started | - |
+| 10. Community Plugin Submission | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 1.1 completion*
+*Last updated: 2026-02-26 after adding Phases 9-10 (plugin distribution)*
