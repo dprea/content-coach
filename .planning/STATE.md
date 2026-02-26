@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 9: Plugin Distribution Setup
+**Current focus:** Phase 8: Ideation and Strategy (complete)
 
 ## Current Position
 
-Phase: 9 of 10 (Plugin Distribution Setup)
-Plan: 3 of 3 in current phase
+Phase: 8 of 10 (Ideation and Strategy)
+Plan: 2 of 2 in current phase
 Status: Phase complete
-Last activity: 2026-02-26 -- Completed 09-03-PLAN.md (distribution documentation: README, LICENSE, CHANGELOG)
+Last activity: 2026-02-26 -- Completed 08-02-PLAN.md (idea skill 4-mode ideation workflow)
 
-Progress: [█████████░] ~90% (20 plans of ~22 total across 10 phases)
+Progress: [█████████░] ~95% (21 plans of ~22 total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 20
+- Total plans completed: 21
 - Average duration: 2min
-- Total execution time: 45min
+- Total execution time: 47min
 
 **By Phase:**
 
@@ -34,13 +34,13 @@ Progress: [█████████░] ~90% (20 plans of ~22 total across 10
 | 04-core-writing-skill | 2 | 4min | 2min |
 | 05-edit-and-critique | 2 | 3min | 2min |
 | 07-knowledge-base | 2 | 5min | 3min |
-| 08-ideation-and-strategy | 1 | 2min | 2min |
+| 08-ideation-and-strategy | 2 | 4min | 2min |
 | 06-hook-skill | 1 | 2min | 2min |
 | 09-plugin-distribution-setup | 3 | 4min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 09-03 (1min), 06-01 (2min), 09-02 (2min), 09-01 (1min), 07-02 (1min)
-- Trend: Consistent sub-2min execution; Phase 9 complete
+- Last 5 plans: 08-02 (2min), 09-03 (1min), 06-01 (2min), 09-02 (2min), 09-01 (1min)
+- Trend: Consistent 1-2min execution across skill and content plans
 
 *Updated after each plan completion*
 
@@ -117,6 +117,11 @@ Recent decisions affecting current work:
 - [09-03]: README lists /draft:setup first in skills table -- entry point for new users
 - [09-03]: CHANGELOG uses Keep a Changelog format with Semantic Versioning
 - [09-03]: PLACEHOLDER markers for marketplace URL, copyright year/author, release date
+- [08-02]: allowed-tools restricted to [Read, Glob, Grep] -- idea skill is read-only (generates ideas in conversation, not files)
+- [08-02]: 4 modes presented as numbered menu with auto-detection of user intent from initial message
+- [08-02]: Mode 1 diversity requirements enforce minimum 2 pillars, 2 stages, 2 frameworks, 2 platforms
+- [08-02]: Mode 2 preserves exact source quotes from transcript in generated ideas for traceability
+- [08-02]: Mode 4 produces full adapted drafts (not outlines) with explicit "not reformatting" instruction
 
 ### Pending Todos
 
@@ -137,6 +142,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:45Z
-Stopped at: Completed 09-03-PLAN.md (distribution documentation: README, LICENSE, CHANGELOG) -- Phase 9 complete
-Resume file: None (continue with Phase 10)
+Last session: 2026-02-26T18:47Z
+Stopped at: Completed 08-02-PLAN.md (idea skill 4-mode ideation workflow) -- Phase 8 complete
+Resume file: None
