@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 8: Ideation and Strategy
+**Current focus:** Phase 9: Plugin Distribution Setup
 
 ## Current Position
 
-Phase: 8 of 10 (Ideation and Strategy)
-Plan: 1 of 2 in current phase
+Phase: 9 of 10 (Plugin Distribution Setup)
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-26 -- Completed 08-01-PLAN.md (Content Pillars schema, funnel_stage field, funnel taxonomy, repurpose map)
+Last activity: 2026-02-26 -- Completed 09-02-PLAN.md (/draft:setup skill for plugin onboarding)
 
-Progress: [████████░░] ~81% (17 plans of ~21 total across 10 phases)
+Progress: [████████░░] ~86% (18 plans of ~21 total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
+- Total plans completed: 17
 - Average duration: 2min
-- Total execution time: 38min
+- Total execution time: 40min
 
 **By Phase:**
 
@@ -34,10 +34,11 @@ Progress: [████████░░] ~81% (17 plans of ~21 total across 10
 | 04-core-writing-skill | 2 | 4min | 2min |
 | 05-edit-and-critique | 2 | 3min | 2min |
 | 07-knowledge-base | 2 | 5min | 3min |
+| 08-ideation-and-strategy | 1 | 2min | 2min |
 | 09-plugin-distribution-setup | 1 | 1min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (1min), 09-01 (1min), 07-02 (1min), 05-02 (2min), 07-01 (4min)
+- Last 5 plans: 09-01 (1min), 07-02 (1min), 05-02 (2min), 07-01 (4min), 08-01 (2min)
 - Trend: Consistent sub-2min execution for skill and content plans
 
 *Updated after each plan completion*
@@ -102,11 +103,15 @@ Recent decisions affecting current work:
 - [07-01]: Framework cards use 4 structure heading variants: Steps (formulas), Checklist (4Cs), The Levels (awareness), The Stages (value-ladder)
 - [07-01]: All cards strictly under 20 lines -- density constraint forces actionable, non-bloated reference cards
 - [07-01]: Pairs With added to awareness card despite verbatim copy instruction -- cross-reference requirement takes precedence
+- [08-01]: Content Pillars section positioned between ICP and Platform Preferences in brand profiles
+- [08-01]: funnel_stage field is optional with backward compatibility -- existing samples without it remain valid
+- [08-01]: Funnel taxonomy and repurpose map are plain markdown reference files (no frontmatter) consumed by SKILL.md on demand
 
 ### Pending Todos
 
 - User should fill in real brand content in profile.md files (system works with placeholders but quality scales with real content)
 - User must replace PLACEHOLDER values in plugin.json and marketplace.json before publishing (author, homepage, repository, owner)
+- User should fill in Content Pillars in brand profiles (3-5 core themes per brand for ideation skill)
 
 ### Roadmap Evolution
 
@@ -116,10 +121,10 @@ Recent decisions affecting current work:
 ### Blockers/Concerns
 
 - [Research]: Course material ingestion patterns (Phase 7) may need deeper research during planning
-- [Research]: TOFU/MOFU/BOFU tracking mechanism (Phase 8) has sparse documentation at individual creator level
+- [Resolved]: TOFU/MOFU/BOFU tracking mechanism (Phase 8) -- implemented via optional funnel_stage field and funnel-taxonomy.md reference
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:40Z
-Stopped at: Completed 07-01-PLAN.md (framework card library -- 10 copywriting formula cards)
-Resume file: None
+Last session: 2026-02-26T18:41Z
+Stopped at: Completed 08-01-PLAN.md (Content Pillars schema, funnel taxonomy, repurpose map)
+Resume file: None (continue with 08-02-PLAN.md)
