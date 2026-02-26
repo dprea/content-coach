@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FNDX-01**: Content directory structure with standardized file formats (markdown + YAML frontmatter) and manifest files
-- [ ] **FNDX-02**: CLAUDE.md routing layer (<100 lines) that sets brand context and routes to skills
-- [ ] **FNDX-03**: Brand profile for each brand (agency, personal/fractional CTO, freelance dev product) with voice, ICP, tone, golden sentences, and platform preferences
+- [x] **FNDX-01**: Content directory structure with standardized file formats (markdown + YAML frontmatter) and manifest files
+- [x] **FNDX-02**: CLAUDE.md routing layer (<100 lines) that sets brand context and routes to skills
+- [x] **FNDX-03**: Brand profile for each brand (agency, personal/fractional CTO, freelance dev product) with voice, ICP, tone, golden sentences, and platform preferences
 
 ### Brand Management
 
@@ -29,8 +29,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Content Storage
 
-- [ ] **STOR-01**: Writing samples per brand stored as voice/style reference
-- [ ] **STOR-02**: Best-performing posts archive per brand with notes on why they worked
+- [x] **STOR-01**: Writing samples per brand stored as voice/style reference
+- [x] **STOR-02**: Best-performing posts archive per brand with notes on why they worked
 - [ ] **STOR-03**: Hook template library -- fill-in-the-blank formulas organized by framework (PAS, contrarian, story, etc.)
 - [ ] **STOR-04**: Proven hooks collection -- user's own top-performing hooks saved for remix
 
@@ -92,8 +92,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SKLL-03 | Phase 5: Edit and Critique | Pending |
 | SKLL-04 | Phase 8: Ideation and Strategy | Pending |
 | SKLL-05 | Phase 8: Ideation and Strategy | Pending |
-| STOR-01 | Phase 2: Content Library | Pending |
-| STOR-02 | Phase 2: Content Library | Pending |
+| STOR-01 | Phase 2: Content Library | Complete |
+| STOR-02 | Phase 2: Content Library | Complete |
 | STOR-03 | Phase 3: Hook Database | Pending |
 | STOR-04 | Phase 3: Hook Database | Pending |
 | KNOW-01 | Phase 7: Knowledge Base | Pending |
