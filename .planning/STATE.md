@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 7: Knowledge Base (complete)
+**Current focus:** Phase 8: Ideation and Strategy
 
 ## Current Position
 
-Phase: 7 of 10 (Knowledge Base)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-26 -- Completed 07-02-PLAN.md (platform playbooks and manifest schemas)
+Phase: 8 of 10 (Ideation and Strategy)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-26 -- Completed 08-01-PLAN.md (Content Pillars schema, funnel_stage field, funnel taxonomy, repurpose map)
 
-Progress: [███████░░░] ~71% (15 plans of ~21 total across 10 phases)
+Progress: [████████░░] ~81% (17 plans of ~21 total across 10 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 16
 - Average duration: 2min
-- Total execution time: 34min
+- Total execution time: 38min
 
 **By Phase:**
 
@@ -33,11 +33,11 @@ Progress: [███████░░░] ~71% (15 plans of ~21 total across 10
 | 03-hook-database | 2 | 4min | 2min |
 | 04-core-writing-skill | 2 | 4min | 2min |
 | 05-edit-and-critique | 2 | 3min | 2min |
-| 07-knowledge-base | 1 | 1min | 1min |
+| 07-knowledge-base | 2 | 5min | 3min |
 | 09-plugin-distribution-setup | 1 | 1min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (2min), 05-01 (1min), 09-01 (1min), 07-02 (1min), 05-02 (2min)
+- Last 5 plans: 05-01 (1min), 09-01 (1min), 07-02 (1min), 05-02 (2min), 07-01 (4min)
 - Trend: Consistent sub-2min execution for skill and content plans
 
 *Updated after each plan completion*
@@ -99,6 +99,9 @@ Recent decisions affecting current work:
 - [05-02]: Guided mode uses brief per-step coaching (2-3 sentences + one rewrite) with comprehensive feedback reserved for final review
 - [05-02]: Anti-ghostwriting rule constrains guided mode: coach, don't generate
 - [05-02]: Both modes share voice/rewrite rules section to avoid duplication
+- [07-01]: Framework cards use 4 structure heading variants: Steps (formulas), Checklist (4Cs), The Levels (awareness), The Stages (value-ladder)
+- [07-01]: All cards strictly under 20 lines -- density constraint forces actionable, non-bloated reference cards
+- [07-01]: Pairs With added to awareness card despite verbatim copy instruction -- cross-reference requirement takes precedence
 
 ### Pending Todos
 
@@ -117,6 +120,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:39Z
-Stopped at: Completed 07-02-PLAN.md (platform playbooks and manifest schemas)
+Last session: 2026-02-26T18:40Z
+Stopped at: Completed 07-01-PLAN.md (framework card library -- 10 copywriting formula cards)
 Resume file: None
