@@ -1,5 +1,5 @@
 ---
-name: draft-hook
+name: hook
 description: "Browse, search, or generate hooks from the hook database. Use when the user wants hook inspiration, wants to find a specific hook type, or needs to generate new hooks."
 argument-hint: "[brand]"
 allowed-tools: [Read, Write, Grep, Glob]

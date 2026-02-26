@@ -54,7 +54,8 @@ Recent decisions affecting current work:
 - [01-03]: Proven hooks moved to per-brand directories (content/brands/{name}/proven-hooks/) -- they are brand-specific voice artifacts, not shared content
 - [01-03]: Personal brand profile includes future split note (personal + fractional-cto) -- create new directory when ready
 - [01-03]: Brand profiles use [PLACEHOLDER: ...] markers only -- no fabricated brand content
-- [Roadmap]: Phase 1.1 inserted -- brand management skills (/draft-new-brand, /draft-edit-brand, /draft-list-brands) to make brands self-managing from within Claude Code
+- [Roadmap]: Phase 1.1 inserted -- brand management skills (/draft:new-brand, /draft:edit-brand, /draft:list-brands) to make brands self-managing from within Claude Code
+- [Architecture]: Converted from project-level skills (.claude/skills/) to plugin structure (.claude/plugins/draft/) -- gives /draft:X colon-namespaced commands and enables distribution to other creators
 
 ### Pending Todos
 

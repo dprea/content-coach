@@ -1,5 +1,5 @@
 ---
-name: draft-edit
+name: edit
 description: "Critique and improve a draft. Use when the user pastes existing content and wants feedback, specific rewrite suggestions, or guided step-by-step improvement."
 argument-hint: "[brand]"
 allowed-tools: [Read, Write, Grep, Glob]

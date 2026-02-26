@@ -59,7 +59,7 @@ Eliminate the friction between "I should write something" and "here's a polished
 | Local filesystem storage | Claude Code skills use filesystem for persistence; no external DB needed | — Pending |
 | Three-brand architecture with split support | Current reality is 3 brands, but personal/CTO may diverge | — Pending |
 | Hook-first content creation flow | Matches user's natural writing process — start from hook, build outward | — Pending |
-| `draft:` skill prefix | All skills use `draft:` prefix for discoverability (/draft:write, /draft:hook, etc.) | — Pending |
+| `draft` plugin structure | All skills live under .claude/plugins/draft/ — colon namespace gives /draft:write, /draft:hook, etc. | Implemented |
 
 ---
 *Last updated: 2026-02-26 after initialization*

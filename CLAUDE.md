@@ -18,10 +18,10 @@ brand's profile before generating any content.
 
 | Command | Arguments | Purpose |
 |---------|-----------|---------|
-| /draft-write | [brand] [platform] | Write content for a brand and platform |
-| /draft-hook | [brand] | Browse, search, or generate hooks |
-| /draft-edit | [brand] | Critique and improve a draft |
-| /draft-idea | [brand] | Generate content ideas and break writer's block |
+| /draft:write | [brand] [platform] | Write content for a brand and platform |
+| /draft:hook | [brand] | Browse, search, or generate hooks |
+| /draft:edit | [brand] | Critique and improve a draft |
+| /draft:idea | [brand] | Generate content ideas and break writer's block |
 
 ## Rules
 

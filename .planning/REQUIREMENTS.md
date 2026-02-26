@@ -15,9 +15,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Brand Management
 
-- [ ] **BRND-01**: /draft-new-brand skill -- create new brand directory, profile with manifest schema, subdirectories, and CLAUDE.md entry
-- [ ] **BRND-02**: /draft-edit-brand skill -- interactively edit an existing brand's profile (voice, golden sentences, ICP, platform preferences)
-- [ ] **BRND-03**: /draft-list-brands skill -- list all available brands with tagline, platforms, and placeholder/filled status
+- [ ] **BRND-01**: /draft:new-brand skill -- create new brand directory, profile with manifest schema, subdirectories, and CLAUDE.md entry
+- [ ] **BRND-02**: /draft:edit-brand skill -- interactively edit an existing brand's profile (voice, golden sentences, ICP, platform preferences)
+- [ ] **BRND-03**: /draft:list-brands skill -- list all available brands with tagline, platforms, and placeholder/filled status
 
 ### Skills
 

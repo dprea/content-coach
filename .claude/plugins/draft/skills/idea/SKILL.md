@@ -1,5 +1,5 @@
 ---
-name: draft-idea
+name: idea
 description: "Generate content ideas based on brand, content pillars, and audience. Use when the user has writer's block, wants fresh angles, or needs to mine transcripts for themes."
 argument-hint: "[brand]"
 allowed-tools: [Read, Write, Grep, Glob]
