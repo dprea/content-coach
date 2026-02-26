@@ -51,10 +51,11 @@ Plans:
   3. /draft:list-brands shows all available brands with key metadata (tagline, primary platforms, placeholder vs filled status)
   4. All three skills update the filesystem directly — changes persist and are immediately usable by other skills
   5. Brand management works for any number of brands (not hardcoded to the initial three)
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 1.1-01: TBD
+- [ ] 01.1-01-PLAN.md -- CLAUDE.md updates (dynamic brand count, skill table) and list-brands skill
+- [ ] 01.1-02-PLAN.md -- new-brand and edit-brand skills
 
 ### Phase 2: Content Library
 **Goal**: User has voice calibration material stored per brand so that every skill can reference real writing examples and proven winners
@@ -172,7 +173,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
-| 1.1 Brand Management | 0/1 | Not started | - |
+| 1.1 Brand Management | 0/2 | Not started | - |
 | 2. Content Library | 0/2 | Not started | - |
 | 3. Hook Database | 0/2 | Not started | - |
 | 4. Core Writing Skill | 0/3 | Not started | - |
