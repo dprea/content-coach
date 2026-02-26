@@ -29,10 +29,10 @@ Progress: [███░░░░░░░] ~28% (7 plans of ~24+ total across 10
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 14min | 5min |
 | 01.1-brand-management | 2 | 4min | 2min |
-| 02-content-library | 1 | 2min | 2min |
+| 02-content-library | 2 | 3min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (2min), 01-03 (10min), 01.1-01 (2min), 01.1-02 (2min), 02-01 (2min)
+- Last 5 plans: 01-03 (10min), 01.1-01 (2min), 01.1-02 (2min), 02-01 (2min), 02-02 (1min)
 - Trend: Consistent fast execution for skill authoring plans
 
 *Updated after each plan completion*
@@ -67,6 +67,8 @@ Recent decisions affecting current work:
 - [02-01]: Content-first collection order: paste content before metadata (most valuable part first)
 - [02-01]: Exact content preservation: skills explicitly prohibit modification of user-pasted content
 - [02-01]: TODO placeholder for skipped annotations: preserves file structure while allowing deferred annotation
+- [02-02]: Content counts use *.md Glob suffix to exclude .gitkeep files naturally
+- [02-02]: list-brands Status column renamed to Profile Status to distinguish from content library counts
 
 ### Pending Todos
 
@@ -85,5 +87,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-26T17:57Z
-Stopped at: Completed 02-01-PLAN.md (add-sample + add-best-post skills)
-Resume file: None (ready for 02-02-PLAN.md)
+Stopped at: Completed 02-02-PLAN.md (CLAUDE.md skill table + list-brands enhancement) -- Phase 2 complete
+Resume file: None (phase complete, ready for Phase 3 planning)

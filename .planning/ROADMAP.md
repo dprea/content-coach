@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
 - [x] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
-- [ ] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
+- [x] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [ ] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [ ] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
 - [ ] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
@@ -71,7 +71,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md -- add-sample and add-best-post content ingestion skills
-- [ ] 02-02-PLAN.md -- CLAUDE.md skill table update and list-brands content count enhancement
+- [x] 02-02-PLAN.md -- CLAUDE.md skill table update and list-brands content count enhancement
 
 ### Phase 3: Hook Database
 **Goal**: User has a browsable, searchable hook library with both fill-in-the-blank templates and their own proven hooks ready for the writing workflow
@@ -192,7 +192,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 |-------|---------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
 | 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
-| 2. Content Library | 1/2 | In progress | - |
+| 2. Content Library | 2/2 | Complete | 2026-02-26 |
 | 3. Hook Database | 0/2 | Not started | - |
 | 4. Core Writing Skill | 0/3 | Not started | - |
 | 5. Edit and Critique | 0/3 | Not started | - |
