@@ -31,8 +31,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **STOR-01**: Writing samples per brand stored as voice/style reference
 - [x] **STOR-02**: Best-performing posts archive per brand with notes on why they worked
-- [ ] **STOR-03**: Hook template library -- fill-in-the-blank formulas organized by framework (PAS, contrarian, story, etc.)
-- [ ] **STOR-04**: Proven hooks collection -- user's own top-performing hooks saved for remix
+- [x] **STOR-03**: Hook template library -- fill-in-the-blank formulas organized by framework (PAS, contrarian, story, etc.)
+- [x] **STOR-04**: Proven hooks collection -- user's own top-performing hooks saved for remix
 
 ### Knowledge
 
