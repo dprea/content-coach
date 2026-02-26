@@ -1,4 +1,22 @@
 {
   "name": "draft",
-  "description": "Content coaching plugin for multi-brand writing, editing, hooks, and ideation. Manages brand profiles, voice calibration, and hook-first writing workflows."
+  "version": "1.0.0",
+  "description": "Content coaching plugin for multi-brand writing, editing, hooks, and ideation. Manages brand profiles, voice calibration, and hook-first writing workflows.",
+  "author": {
+    "name": "[PLACEHOLDER: Your name]",
+    "url": "[PLACEHOLDER: https://github.com/YOUR-USERNAME]"
+  },
+  "homepage": "[PLACEHOLDER: https://github.com/YOUR-USERNAME/draft-plugin]",
+  "repository": "[PLACEHOLDER: https://github.com/YOUR-USERNAME/draft-plugin]",
+  "license": "MIT",
+  "keywords": [
+    "content",
+    "writing",
+    "coaching",
+    "brand",
+    "hooks",
+    "linkedin",
+    "newsletter",
+    "voice"
+  ]
 }
