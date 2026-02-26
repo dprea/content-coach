@@ -39,6 +39,7 @@ platforms:
 - **Voice** -- Tone, personality description, Dos list, Don'ts list
 - **Golden Sentences** -- 3-5 sentences that exemplify the brand voice (used as voice anchors)
 - **ICP** -- Ideal Customer Profile: role, pain points, goals
+- **Content Pillars** -- 3-5 core themes that anchor all content for this brand (used by ideation skill)
 - **Platform Preferences** -- Per-platform style, length, and content themes
 
 ## Writing Sample Schema
@@ -52,7 +53,10 @@ brand: string      # Must match directory name
 platform: string   # linkedin | twitter | newsletter
 date: YYYY-MM-DD   # Date the post was written or published
 topic: string      # Brief topic descriptor
+funnel_stage: string  # tofu | mofu | bofu (optional -- added in Phase 8)
 ```
+
+The `funnel_stage` field is optional. Existing samples without it remain valid. When present, it enables TOFU/MOFU/BOFU mix tracking via `/draft:idea`.
 
 **Body:** Full post text, exactly as written or published.
 
@@ -68,6 +72,7 @@ platform: string     # linkedin | twitter | newsletter
 date: YYYY-MM-DD     # Date published
 topic: string        # Brief topic descriptor
 metrics_note: string # Why this is "best-performing" (e.g., "2x avg engagement")
+funnel_stage: string  # tofu | mofu | bofu (optional -- added in Phase 8)
 ```
 
 **Required section:**

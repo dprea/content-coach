@@ -57,6 +57,14 @@ These sentences exemplify the brand voice. Use them as voice anchors when genera
   - [PLACEHOLDER: e.g., "Learn frameworks for common CTO challenges (hiring, architecture, vendor selection)"]
 - **Awareness level:** [PLACEHOLDER: e.g., "Problem-aware -- they know something is hard but may not know fractional CTO is an option"]
 
+## Content Pillars
+
+3-5 core themes that anchor all content for this brand. Every post should connect to at least one pillar.
+
+1. **[PLACEHOLDER: Pillar name]** -- [One-line description of what this pillar covers and why your audience cares]
+2. **[PLACEHOLDER: Pillar name]** -- [One-line description]
+3. **[PLACEHOLDER: Pillar name]** -- [One-line description]
+
 ## Platform Preferences
 
 ### LinkedIn
