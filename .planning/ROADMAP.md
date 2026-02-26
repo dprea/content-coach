@@ -142,11 +142,11 @@ Plans:
   1. Course framework library contains distilled principle cards (under 20 lines each) for copywriting formulas and content strategy frameworks
   2. Platform playbooks exist for LinkedIn and newsletter with platform-specific best practices, formatting rules, and algorithmic considerations
   3. Framework and playbook files are accessible to writing and coaching skills on demand without loading the entire library into context
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
+- [ ] 07-01-PLAN.md -- Framework card library (10 copywriting formula reference cards)
+- [ ] 07-02-PLAN.md -- Platform playbooks (LinkedIn + newsletter) and manifest schema update
 
 ### Phase 8: Ideation and Strategy
 **Goal**: User can generate content ideas from multiple sources, mine transcripts for themes, tag content by funnel stage, and repurpose across platforms
@@ -203,4 +203,4 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 3 execution complete*
+*Last updated: 2026-02-26 after Phase 7 planning complete*
