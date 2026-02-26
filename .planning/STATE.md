@@ -5,34 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 1.1: Brand Management
+**Current focus:** Phase 1.1: Brand Management (complete)
 
 ## Current Position
 
 Phase: 1.1 of 8 (Brand Management)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-26 -- Completed 01.1-01-PLAN.md (list-brands skill + CLAUDE.md updates)
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-26 -- Completed 01.1-02-PLAN.md (new-brand + edit-brand skills)
 
-Progress: [██░░░░░░░░] ~18% (4 plans of ~22 total across 8 phases)
+Progress: [██░░░░░░░░] ~23% (5 plans of ~22 total across 8 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 4min
-- Total execution time: 16min
+- Total execution time: 18min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 14min | 5min |
-| 01.1-brand-management | 1 | 2min | 2min |
+| 01.1-brand-management | 2 | 4min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (10min), 01.1-01 (2min)
-- Trend: Fast plan -- two targeted edits plus one new file
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (10min), 01.1-01 (2min), 01.1-02 (2min)
+- Trend: Consistent fast execution for skill authoring plans
 
 *Updated after each plan completion*
 
@@ -60,6 +60,9 @@ Recent decisions affecting current work:
 - [01.1-01]: list-brands takes no arguments -- always lists all brands
 - [01.1-01]: Fill status uses [PLACEHOLDER: count, not section-level checks
 - [01.1-01]: Glob-based entity discovery pattern established for runtime brand detection
+- [01.1-02]: new-brand collects only name, tagline, and platforms upfront -- defers voice content to edit-brand
+- [01.1-02]: edit-brand uses Edit tool exclusively (no Write or Bash) for surgical section replacement
+- [01.1-02]: Both new-brand and edit-brand use Glob for brand discovery -- no hardcoded brand names
 
 ### Pending Todos
 
@@ -72,6 +75,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T17:27Z
-Stopped at: Completed 01.1-01-PLAN.md (list-brands skill + CLAUDE.md updates)
-Resume file: .planning/phases/01.1-brand-management/01.1-02-PLAN.md
+Last session: 2026-02-26T17:28Z
+Stopped at: Completed 01.1-02-PLAN.md (new-brand + edit-brand skills) -- Phase 1.1 complete
+Resume file: None (phase complete, ready for Phase 2 planning)
