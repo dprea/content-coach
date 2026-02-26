@@ -36,8 +36,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Knowledge
 
-- [ ] **KNOW-01**: Course framework library -- store principles and frameworks from courses as reference cards
-- [ ] **KNOW-02**: Platform playbooks -- platform-specific best practices for LinkedIn and newsletter
+- [x] **KNOW-01**: Course framework library -- store principles and frameworks from courses as reference cards
+- [x] **KNOW-02**: Platform playbooks -- platform-specific best practices for LinkedIn and newsletter
 
 ### Platform Output
 
@@ -96,8 +96,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STOR-02 | Phase 2: Content Library | Complete |
 | STOR-03 | Phase 3: Hook Database | Complete |
 | STOR-04 | Phase 3: Hook Database | Complete |
-| KNOW-01 | Phase 7: Knowledge Base | Pending |
-| KNOW-02 | Phase 7: Knowledge Base | Pending |
+| KNOW-01 | Phase 7: Knowledge Base | Complete |
+| KNOW-02 | Phase 7: Knowledge Base | Complete |
 | PLAT-01 | Phase 4: Core Writing Skill | Complete |
 | PLAT-02 | Phase 4: Core Writing Skill | Complete |
 | COCH-01 | Phase 5: Edit and Critique | Complete |
@@ -112,4 +112,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 5 execution complete*
+*Last updated: 2026-02-26 after Phase 7 execution complete*

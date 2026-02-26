@@ -18,8 +18,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Hook Database** - Hook template library and proven hooks collection
 - [x] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
 - [x] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
-- [ ] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
-- [ ] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
+- [x] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
+- [x] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
 - [ ] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
 - [ ] **Phase 9: Plugin Distribution Setup** - Package plugin for Claude Plugin marketplace distribution
 - [ ] **Phase 10: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
@@ -130,7 +130,7 @@ Plans:
 **Plans:** 1 plan
 
 Plans:
-- [ ] 06-01-PLAN.md -- Rewrite hook SKILL.md with full 4-mode implementation (browse, search, random, generate)
+- [x] 06-01-PLAN.md -- Rewrite hook SKILL.md with full 4-mode implementation (browse, search, random, generate)
 
 ### Phase 7: Knowledge Base
 **Goal**: User has course frameworks and platform playbooks stored as reference material that enriches writing and coaching skills
@@ -143,8 +143,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 07-01-PLAN.md -- Framework card library (10 copywriting formula reference cards)
-- [ ] 07-02-PLAN.md -- Platform playbooks (LinkedIn + newsletter) and manifest schema update
+- [x] 07-01-PLAN.md -- Framework card library (10 copywriting formula reference cards)
+- [x] 07-02-PLAN.md -- Platform playbooks (LinkedIn + newsletter) and manifest schema update
 
 ### Phase 8: Ideation and Strategy
 **Goal**: User can generate content ideas from multiple sources, mine transcripts for themes, tag content by funnel stage, and repurpose across platforms
@@ -201,12 +201,12 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 3. Hook Database | 2/2 | ✓ Complete | 2026-02-26 |
 | 4. Core Writing Skill | 2/2 | ✓ Complete | 2026-02-26 |
 | 5. Edit and Critique | 2/2 | ✓ Complete | 2026-02-26 |
-| 6. Hook Skill | 0/1 | Not started | - |
-| 7. Knowledge Base | 0/2 | Not started | - |
+| 6. Hook Skill | 1/1 | ✓ Complete | 2026-02-26 |
+| 7. Knowledge Base | 2/2 | ✓ Complete | 2026-02-26 |
 | 8. Ideation and Strategy | 0/2 | Not started | - |
 | 9. Plugin Distribution Setup | 0/3 | Not started | - |
 | 10. Community Plugin Submission | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 5 execution complete*
+*Last updated: 2026-02-26 after Phase 6 execution complete*
