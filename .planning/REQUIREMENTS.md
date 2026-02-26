@@ -75,9 +75,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FNDX-01 | Phase 1: Foundation | Pending |
-| FNDX-02 | Phase 1: Foundation | Pending |
-| FNDX-03 | Phase 1: Foundation | Pending |
+| FNDX-01 | Phase 1: Foundation | Complete |
+| FNDX-02 | Phase 1: Foundation | Complete |
+| FNDX-03 | Phase 1: Foundation | Complete |
 | SKLL-01 | Phase 4: Core Writing Skill | Pending |
 | SKLL-02 | Phase 6: Hook Skill | Pending |
 | SKLL-03 | Phase 5: Edit and Critique | Pending |

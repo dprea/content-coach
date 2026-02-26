@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 1: Foundation
+**Current focus:** Phase 2: Content Library (Phase 1 complete)
 
 ## Current Position
 
