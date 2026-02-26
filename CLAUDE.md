@@ -27,6 +27,7 @@ brand's profile before generating any content.
 | /draft:list-brands | | List all brands with metadata and fill status |
 | /draft:add-sample | [brand] | Add a writing sample to a brand's voice library |
 | /draft:add-best-post | [brand] | Add a best-performing post with annotations |
+| /draft:add-proven-hook | [brand] | Add a proven hook from your top-performing content |
 
 ## Rules
 
