@@ -1,7 +1,7 @@
 # Requirements: Redhook Content Coach
 
 **Defined:** 2026-02-26
-**Core Value:** Eliminate the friction between "I should write something" and "here's a polished post" — by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
+**Core Value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
 
 ## v1 Requirements
 
@@ -15,42 +15,42 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Skills
 
-- [ ] **SKLL-01**: /write skill with hook-first flow — pick brand, pick/generate hook, draft, polish
-- [ ] **SKLL-02**: /hook skill — browse, search, random, and generate hooks from the database
-- [ ] **SKLL-03**: /edit skill — paste a draft, get critique with specific improvements
-- [ ] **SKLL-04**: /idea skill — generate content ideas based on brand, content pillars, and funnel stage
-- [ ] **SKLL-05**: /idea transcript mining — process call transcripts (sales, coaching, client calls) to extract content ideas and themes
+- [ ] **SKLL-01**: /write skill with hook-first flow -- pick brand, pick/generate hook, draft, polish
+- [ ] **SKLL-02**: /hook skill -- browse, search, random, and generate hooks from the database
+- [ ] **SKLL-03**: /edit skill -- paste a draft, get critique with specific improvements
+- [ ] **SKLL-04**: /idea skill -- generate content ideas based on brand, content pillars, and funnel stage
+- [ ] **SKLL-05**: /idea transcript mining -- process call transcripts (sales, coaching, client calls) to extract content ideas and themes
 
 ### Content Storage
 
 - [ ] **STOR-01**: Writing samples per brand stored as voice/style reference
 - [ ] **STOR-02**: Best-performing posts archive per brand with notes on why they worked
-- [ ] **STOR-03**: Hook template library — fill-in-the-blank formulas organized by framework (PAS, contrarian, story, etc.)
-- [ ] **STOR-04**: Proven hooks collection — user's own top-performing hooks saved for remix
+- [ ] **STOR-03**: Hook template library -- fill-in-the-blank formulas organized by framework (PAS, contrarian, story, etc.)
+- [ ] **STOR-04**: Proven hooks collection -- user's own top-performing hooks saved for remix
 
 ### Knowledge
 
-- [ ] **KNOW-01**: Course framework library — store principles and frameworks from courses as reference cards
-- [ ] **KNOW-02**: Platform playbooks — platform-specific best practices for LinkedIn and newsletter
+- [ ] **KNOW-01**: Course framework library -- store principles and frameworks from courses as reference cards
+- [ ] **KNOW-02**: Platform playbooks -- platform-specific best practices for LinkedIn and newsletter
 
 ### Platform Output
 
-- [ ] **PLAT-01**: LinkedIn post output — long-form posts with proper formatting
-- [ ] **PLAT-02**: Newsletter/email output — longer form direct-to-subscriber content
+- [ ] **PLAT-01**: LinkedIn post output -- long-form posts with proper formatting
+- [ ] **PLAT-02**: Newsletter/email output -- longer form direct-to-subscriber content
 
 ### Coaching
 
-- [ ] **COCH-01**: Draft critique mode — analyze draft, identify weaknesses, suggest specific improvements
-- [ ] **COCH-02**: Guided writing mode — step-by-step hook, body, CTA with coaching at each step
-- [ ] **COCH-03**: TOFU/MOFU/BOFU tagging — tag posts by funnel stage, track content mix balance, optimize for target stage
-- [ ] **COCH-04**: Content repurposing — take one piece and reshape for other platforms/formats
+- [ ] **COCH-01**: Draft critique mode -- analyze draft, identify weaknesses, suggest specific improvements
+- [ ] **COCH-02**: Guided writing mode -- step-by-step hook, body, CTA with coaching at each step
+- [ ] **COCH-03**: TOFU/MOFU/BOFU tagging -- tag posts by funnel stage, track content mix balance, optimize for target stage
+- [ ] **COCH-04**: Content repurposing -- take one piece and reshape for other platforms/formats
 
 ## v2 Requirements
 
 ### Platform Expansion
 
 - **PLAT-03**: Twitter/X posts and threads
-- **PLAT-04**: Video scripts — short-form (TikTok/Shorts) and long-form (YouTube)
+- **PLAT-04**: Video scripts -- short-form (TikTok/Shorts) and long-form (YouTube)
 
 ### Strategy
 
@@ -75,32 +75,32 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FNDX-01 | — | Pending |
-| FNDX-02 | — | Pending |
-| FNDX-03 | — | Pending |
-| SKLL-01 | — | Pending |
-| SKLL-02 | — | Pending |
-| SKLL-03 | — | Pending |
-| SKLL-04 | — | Pending |
-| SKLL-05 | — | Pending |
-| STOR-01 | — | Pending |
-| STOR-02 | — | Pending |
-| STOR-03 | — | Pending |
-| STOR-04 | — | Pending |
-| KNOW-01 | — | Pending |
-| KNOW-02 | — | Pending |
-| PLAT-01 | — | Pending |
-| PLAT-02 | — | Pending |
-| COCH-01 | — | Pending |
-| COCH-02 | — | Pending |
-| COCH-03 | — | Pending |
-| COCH-04 | — | Pending |
+| FNDX-01 | Phase 1: Foundation | Pending |
+| FNDX-02 | Phase 1: Foundation | Pending |
+| FNDX-03 | Phase 1: Foundation | Pending |
+| SKLL-01 | Phase 4: Core Writing Skill | Pending |
+| SKLL-02 | Phase 6: Hook Skill | Pending |
+| SKLL-03 | Phase 5: Edit and Critique | Pending |
+| SKLL-04 | Phase 8: Ideation and Strategy | Pending |
+| SKLL-05 | Phase 8: Ideation and Strategy | Pending |
+| STOR-01 | Phase 2: Content Library | Pending |
+| STOR-02 | Phase 2: Content Library | Pending |
+| STOR-03 | Phase 3: Hook Database | Pending |
+| STOR-04 | Phase 3: Hook Database | Pending |
+| KNOW-01 | Phase 7: Knowledge Base | Pending |
+| KNOW-02 | Phase 7: Knowledge Base | Pending |
+| PLAT-01 | Phase 4: Core Writing Skill | Pending |
+| PLAT-02 | Phase 4: Core Writing Skill | Pending |
+| COCH-01 | Phase 5: Edit and Critique | Pending |
+| COCH-02 | Phase 5: Edit and Critique | Pending |
+| COCH-03 | Phase 8: Ideation and Strategy | Pending |
+| COCH-04 | Phase 8: Ideation and Strategy | Pending |
 
 **Coverage:**
 - v1 requirements: 20 total
-- Mapped to phases: 0
-- Unmapped: 20
+- Mapped to phases: 20
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-26 after initial definition*
+*Last updated: 2026-02-26 after roadmap creation*
