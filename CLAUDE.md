@@ -25,6 +25,8 @@ brand's profile before generating any content.
 | /draft:new-brand | [brand-name] | Create a new brand with profile and directory structure |
 | /draft:edit-brand | [brand-name] | Edit an existing brand's profile (voice, ICP, golden sentences) |
 | /draft:list-brands | | List all brands with metadata and fill status |
+| /draft:add-sample | [brand] | Add a writing sample to a brand's voice library |
+| /draft:add-best-post | [brand] | Add a best-performing post with annotations |
 
 ## Rules
 
