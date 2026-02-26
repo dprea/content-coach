@@ -97,12 +97,11 @@ Plans:
   3. /draft:write produces newsletter/email-formatted output suitable for direct-to-subscriber content
   4. /draft:write loads the target brand's profile and voice references before generating any content
   5. Anti-template instructions are baked into the skill so output sounds like the user, not a formula
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md -- LinkedIn and newsletter platform formatting guides (supporting files)
+- [ ] 04-02-PLAN.md -- Write skill SKILL.md full rewrite with 7-step workflow
 
 ### Phase 5: Edit and Critique
 **Goal**: User can paste any draft and get actionable critique with specific rewrites, or be guided step-by-step through improving a piece
@@ -194,7 +193,7 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
 | 2. Content Library | 2/2 | ✓ Complete | 2026-02-26 |
 | 3. Hook Database | 2/2 | ✓ Complete | 2026-02-26 |
-| 4. Core Writing Skill | 0/3 | Not started | - |
+| 4. Core Writing Skill | 0/2 | Not started | - |
 | 5. Edit and Critique | 0/3 | Not started | - |
 | 6. Hook Skill | 0/2 | Not started | - |
 | 7. Knowledge Base | 0/2 | Not started | - |
