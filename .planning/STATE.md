@@ -5,19 +5,19 @@
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience -- Phase 12: Foundations
+**Current focus:** Milestone 2: Coaching Experience -- Phase 12 complete, ready for Phase 13
 
 ## Current Position
 
 Milestone: 2 of 3 (Coaching Experience)
-Phase: 12 of 17 (Foundations)
-Plan: 01 + 02 of 03 in Phase 12
-Status: In progress
-Last activity: 2026-02-27 -- Completed 12-01-PLAN.md (coaching reference files)
+Phase: 12 of 17 (Foundations) -- COMPLETE
+Plan: 03 of 03 in Phase 12 (all complete)
+Status: Phase 12 complete
+Last activity: 2026-02-27 -- Completed 12-03-PLAN.md (bootstrap directories)
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [##........] ~13% (2/3 plans in Phase 12, 5 phases remaining)
+- Milestone 2: [###.......] ~19% (3/3 plans in Phase 12 complete, 5 phases remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -43,6 +43,8 @@ Recent decisions affecting current work:
 - [Schema versioning]: Manifest bumped from v1 to v2 with idea/draft schemas -- v3 reserved for future extensions
 - [Bidirectional linking]: Ideas link forward to drafts (promoted_to), drafts link back to ideas (source_idea)
 - [Backward compatibility]: Old draft status 'draft' maps to 'in-progress' -- no migration required for existing files
+- [Plugin versioning]: Plugin bumped to 3.0.0 for Milestone 2 breaking schema changes (ideas bank, draft lifecycle)
+- [Upgrade pattern]: Setup Step 2.5 provides non-destructive upgrade for existing brands (mkdir -p + conditional .gitkeep)
 
 ### Pending Todos
 
@@ -63,5 +65,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 12-01-PLAN.md (coaching reference files)
+Stopped at: Completed 12-03-PLAN.md (Phase 12 complete)
 Resume file: None
