@@ -1,493 +1,672 @@
-# Architecture Research
+# Architecture Research: Milestone 2 -- Coaching Experience
 
-**Domain:** Claude Code content coaching skill
-**Researched:** 2026-02-26
+**Domain:** Claude Code content coaching plugin -- coaching-mode feature integration
+**Researched:** 2026-02-27
 **Confidence:** HIGH
+**Builds on:** Milestone 1 architecture research (2026-02-26)
 
-## System Overview
+## Executive Summary
 
-```
-+-----------------------------------------------------------------------+
-|                         CLAUDE.md (Root)                               |
-|  Brand-agnostic coaching instructions, skill routing, global rules    |
-+---------------------------+-------------------------------------------+
-                            |
-          +-----------------+-----------------+
-          |                                   |
-+---------v-----------+          +------------v-----------+
-| .claude/skills/     |          | content/               |
-| (Skill Definitions) |          | (Knowledge Base)       |
-|                     |          |                        |
-| write/   SKILL.md   |   reads  | brands/                |
-| hook/    SKILL.md   +--------->|   agency/              |
-| edit/    SKILL.md   |          |     profile.md         |
-| idea/    SKILL.md   |          |     samples/           |
-| coach/   SKILL.md   |          |     best-posts/        |
-|                     |          |   personal/            |
-+---------------------+          |     profile.md         |
-                                 |     samples/           |
-                                 |     best-posts/        |
-                                 |   freelance-dev/       |
-                                 |     profile.md         |
-                                 |     samples/           |
-                                 |     best-posts/        |
-                                 |                        |
-                                 | hooks/                 |
-                                 |   templates.md         |
-                                 |   proven/              |
-                                 |     by-brand/          |
-                                 |     universal.md       |
-                                 |                        |
-                                 | frameworks/            |
-                                 |   copywriting.md       |
-                                 |   platform-playbooks/  |
-                                 |   course-notes/        |
-                                 |                        |
-                                 | funnel/                |
-                                 |   taxonomy.md          |
-                                 +------------------------+
-```
+Milestone 2 adds coaching-mode behavior and persistent data structures to an existing 11-skill Claude Code plugin. The core architectural challenge is not building new skills from scratch -- it is reworking four existing SKILL.md files (write, edit, hook, idea) from generation-first to coaching-first, while adding three new data stores (ideas bank, saved drafts, brain dumps) and two new skill capabilities (engagement coaching, hook calibration) that must integrate seamlessly with the existing filesystem layout and skill-to-skill flow.
 
-### Design Rationale
+The architecture strategy is: **extend, don't replace**. New coaching behaviors modify existing SKILL.md workflows. New persistent data gets new directories under `content/brands/{name}/`. New standalone capabilities (brain dump parsing, engagement coaching) become supporting files or inline workflow additions rather than new top-level skills where possible.
 
-This architecture separates **behavior** (skills that define what Claude does) from **knowledge** (content files that skills read on demand). This separation is critical because:
-
-1. **Context window efficiency.** Skills use progressive disclosure -- only SKILL.md frontmatter descriptions load at startup (~100 tokens each). Full skill content and knowledge files load only when invoked. A brand profile is 200-400 lines; loading all three brands plus hooks plus frameworks at startup would waste thousands of tokens on every session, even ones that only need a quick edit.
-
-2. **Independent evolution.** Brand profiles, hook databases, and frameworks change on different cadences. The agency brand profile might update weekly while copywriting frameworks rarely change. Filesystem separation means updating a brand profile never requires touching skill definitions.
-
-3. **Claude Code's native patterns.** The official docs recommend keeping SKILL.md under 500 lines and using supporting files for reference material. The content/ directory serves as the shared supporting file library that all skills reference.
-
-## Component Responsibilities
-
-| Component | Responsibility | Typical Implementation |
-|-----------|----------------|------------------------|
-| `CLAUDE.md` | Root system prompt -- coaching persona, global rules, skill routing hints | Single markdown file at project root, under 100 lines |
-| `.claude/skills/write/` | Content creation workflow: select brand, pick hook, draft post for target platform | SKILL.md + platform-specific templates as supporting files |
-| `.claude/skills/hook/` | Hook generation and browsing: search proven hooks, generate new ones from templates | SKILL.md + references hook database in content/ |
-| `.claude/skills/edit/` | Draft critique and revision: analyze weaknesses, suggest improvements, rewrite | SKILL.md with editing rubric and style checklist |
-| `.claude/skills/idea/` | Ideation and writer's block: suggest angles, pull from frameworks, generate content calendars | SKILL.md referencing frameworks/ and hooks/ |
-| `.claude/skills/coach/` | Open-ended coaching: conversational guidance beyond structured commands | SKILL.md with coaching methodology, references all content/ |
-| `content/brands/{name}/profile.md` | Brand identity: voice, tone, ICP, positioning, do/don't rules | One file per brand, 200-400 lines |
-| `content/brands/{name}/samples/` | Writing samples that demonstrate the brand voice | 5-15 markdown files per brand, each a complete post |
-| `content/brands/{name}/best-posts/` | Top-performing posts with annotations on why they worked | Markdown files with performance notes |
-| `content/hooks/` | Hook database: templates and proven hooks | Structured markdown with categories |
-| `content/frameworks/` | Copywriting formulas, course notes, platform playbooks | Reference markdown files |
-| `content/funnel/taxonomy.md` | TOFU/MOFU/BOFU definitions, tagging rules, content mix guidance | Single reference file |
-
-## Recommended Project Structure
+## Current Architecture Snapshot
 
 ```
-redhook/content/
-|
-+-- CLAUDE.md                          # Root prompt: coaching persona + routing
-+-- .claude/
-|   +-- skills/
-|   |   +-- write/
-|   |   |   +-- SKILL.md               # Content creation workflow
-|   |   |   +-- linkedin-template.md   # LinkedIn post structure
-|   |   |   +-- twitter-template.md    # Twitter/X thread structure
-|   |   |   +-- newsletter-template.md # Newsletter structure
-|   |   |   +-- video-script-template.md # Video script structure
-|   |   |
-|   |   +-- hook/
-|   |   |   +-- SKILL.md               # Hook generation + browsing
-|   |   |
-|   |   +-- edit/
-|   |   |   +-- SKILL.md               # Draft critique + revision
-|   |   |   +-- rubric.md              # Editing criteria reference
-|   |   |
-|   |   +-- idea/
-|   |   |   +-- SKILL.md               # Ideation + writer's block
-|   |   |
-|   |   +-- coach/
-|   |       +-- SKILL.md               # Open-ended coaching
-|   |
-|   +-- settings.json                  # Permission config (optional)
-|
-+-- content/
-|   +-- brands/
-|   |   +-- agency/
-|   |   |   +-- profile.md             # Voice, ICP, tone, positioning
-|   |   |   +-- samples/
-|   |   |   |   +-- post-001.md        # Writing sample
-|   |   |   |   +-- post-002.md
-|   |   |   +-- best-posts/
-|   |   |       +-- linkedin-q4-launch.md  # Best post + why it worked
-|   |   |       +-- twitter-thread-devtools.md
-|   |   |
-|   |   +-- personal/
-|   |   |   +-- profile.md
-|   |   |   +-- samples/
-|   |   |   +-- best-posts/
-|   |   |
-|   |   +-- freelance-dev/
-|   |       +-- profile.md
-|   |       +-- samples/
-|   |       +-- best-posts/
-|   |
-|   +-- hooks/
-|   |   +-- templates.md               # Fill-in-the-blank hook templates
-|   |   +-- proven/
-|   |       +-- agency.md              # Proven hooks from agency brand
-|   |       +-- personal.md            # Proven hooks from personal brand
-|   |       +-- freelance-dev.md       # Proven hooks from freelance-dev brand
-|   |       +-- universal.md           # Platform-agnostic proven hooks
-|   |
-|   +-- frameworks/
-|   |   +-- copywriting.md             # PAS, AIDA, BAB, etc.
-|   |   +-- content-strategy.md        # Content pillars, themes
-|   |   +-- platform-playbooks/
-|   |   |   +-- linkedin.md            # LinkedIn-specific tactics
-|   |   |   +-- twitter.md             # Twitter/X-specific tactics
-|   |   |   +-- newsletter.md          # Newsletter-specific tactics
-|   |   |   +-- video.md               # Video script tactics
-|   |   +-- course-notes/
-|   |       +-- course-a-notes.md      # Raw or distilled course material
-|   |       +-- course-b-principles.md
-|   |
-|   +-- funnel/
-|       +-- taxonomy.md                # TOFU/MOFU/BOFU definitions + tagging rules
-|       +-- mix-tracker.md             # Content mix balance per brand (optional)
-|
-+-- .planning/                         # GSD project planning (not part of skill)
+.claude/plugins/coach/
+  .claude-plugin/plugin.json
+  content/                            <-- plugin-bundled read-only content
+    hooks/templates/*.md              <-- 8 hook template categories
+    frameworks/formulas/*.md          <-- 10 copywriting framework cards
+    frameworks/playbooks/*.md         <-- 2 platform playbooks
+  skills/                             <-- 11 skill directories
+    write/   SKILL.md + 2 guides     <-- REWRITE target
+    edit/    SKILL.md + 1 rubric     <-- REWRITE target
+    hook/    SKILL.md                <-- MODIFY target
+    idea/    SKILL.md + 2 refs      <-- REWRITE target
+    new-brand/    SKILL.md           <-- no change
+    edit-brand/   SKILL.md           <-- no change
+    list-brands/  SKILL.md           <-- no change
+    add-sample/   SKILL.md           <-- no change
+    add-best-post/ SKILL.md          <-- no change
+    add-proven-hook/ SKILL.md        <-- no change
+    setup/   SKILL.md                <-- MODIFY (add new dirs to bootstrap)
+
+content/                              <-- user data (project-local)
+  brands/{name}/
+    profile.md
+    samples/*.md
+    best-posts/*.md
+    proven-hooks/*.md
+  hooks/templates/*.md                <-- user extensions
+  frameworks/**/*.md                  <-- user extensions
 ```
 
-### Structure Rationale
+## Milestone 2 Architecture Changes
 
-- **`CLAUDE.md` at root:** Loaded every session. Contains only the coaching persona, global behavior rules, and brief descriptions of what each skill does. Kept under 100 lines to avoid context bloat -- the official best practices docs explicitly warn that bloated CLAUDE.md files cause Claude to ignore instructions.
+### New Directory Structure
 
-- **`.claude/skills/` with one directory per workflow:** Each skill is a self-contained directory with SKILL.md as the entrypoint. This follows Claude Code's native skill architecture. Supporting files (templates, rubrics) live alongside each SKILL.md and are referenced via relative links for progressive disclosure.
+Three new directories per brand, plus one shared directory:
 
-- **`content/` as the shared knowledge base:** All brand data, hooks, frameworks, and funnel taxonomy live here. Skills reference these files using relative paths like `../../content/brands/agency/profile.md`. This creates a clean separation -- skills define behavior, content/ stores knowledge.
+```
+content/
+  brands/{name}/
+    profile.md                        <-- existing, no change
+    samples/*.md                      <-- existing, no change
+    best-posts/*.md                   <-- existing, no change
+    proven-hooks/*.md                 <-- existing, no change
+    ideas/                            <-- NEW: ideas bank
+      {slug}.md                       <-- one file per idea stub
+    drafts/                           <-- FORMALIZE: saved drafts
+      {slug}.md                       <-- one file per WIP draft
+    brain-dumps/                      <-- NEW: brain dump raw input + splits
+      {slug}.md                       <-- one file per brain dump session
+```
 
-- **Brand directories with consistent structure:** Every brand gets the same subdirectory layout (profile.md, samples/, best-posts/). This makes it trivial to add a fourth brand later (e.g., when personal/CTO splits into two). A skill just needs to know the brand name to construct the path.
+**Rationale for per-brand placement:** Ideas, drafts, and brain dumps are brand-specific artifacts. An idea for the agency brand should never bleed into personal brand ideation. Placing them under `content/brands/{name}/` follows the established pattern where all brand-specific data lives in the brand directory. Skills already use `content/brands/{name}/` path construction, so no new path patterns are needed.
 
-- **Hooks split by brand + universal:** Hooks are searchable by brand context. When writing for the agency brand, Claude looks at agency-specific proven hooks first, then universal ones. Templates are brand-agnostic.
+**Note on drafts/:** The current write skill already has a "save draft" step at the end (Step 7) that writes to `content/brands/{name}/drafts/{slug}.md`. Milestone 2 formalizes this directory as a first-class data store with resume capability, but the path is already established.
 
-- **Frameworks as reference files:** Course notes and copywriting formulas are loaded on demand, not at startup. A user doing a quick edit does not need PAS/AIDA loaded. A user doing deep ideation does.
+### New Plugin-Bundled Content
 
-## Architectural Patterns
+```
+.claude/plugins/coach/
+  content/
+    coaching/                          <-- NEW: coaching reference material
+      engagement-checklist.md          <-- engagement coaching rubric
+      hook-calibration-guide.md        <-- controversy gauge + emotional drivers
+      writers-block-prompts.md         <-- actionable prompts for when stuck
+      brain-dump-guide.md              <-- how to parse and split brain dumps
+```
 
-### Pattern 1: Brand Context Injection
+**Rationale:** These are reference materials that coaching skills load on demand, exactly like the existing `critique-rubric.md` pattern in the edit skill. They are plugin-bundled (not user-created) because they encode coaching methodology, not user data.
 
-**What:** Every content-producing skill starts by reading the target brand's profile before generating output.
-**When to use:** Any skill that produces or evaluates brand-specific content (/write, /edit, /hook, /coach).
-**Trade-offs:** Costs ~200-400 tokens per brand profile read, but ensures voice consistency. Without this, output drifts generic.
+## Component-Level Integration Map
 
-**How it works in SKILL.md:**
+### 1. Write Skill (REWRITE)
+
+**Current state:** 7-step generation workflow. Steps 1-4 gather context, Step 5 generates a full draft, Steps 6-7 format and present. The skill writes content for the user.
+
+**Target state:** Coaching workflow where the user writes and the coach guides. The skill never generates body text unprompted.
+
+**Integration points:**
+
+| Step | Current | After Coaching Rework | Notes |
+|------|---------|----------------------|-------|
+| 1 | Resolve brand/platform | Same + check for resumable drafts | Glob `drafts/*.md` with `status: draft` |
+| 2 | Load brand context | Same | No change |
+| 3 | Hook selection | Hook coaching: user writes hook, coach evaluates + calibrates | Load `hook-calibration-guide.md` |
+| 4 | Collect topic | Brain dump intake: accept messy input, propose structure | Load `brain-dump-guide.md` if input is long/messy |
+| 5 | Draft content (AI generates) | Coach through body: user writes sections, coach gives feedback | This is the fundamental behavior change |
+| 6 | Format for platform | Same | No change |
+| 7 | Present + iterate | Present + engagement coaching + save draft | Load `engagement-checklist.md` for final review |
+| NEW | -- | Resume draft flow | Read existing draft from `drafts/`, restore context |
+| NEW | -- | Post + comment pairing | After main post, coach comment on original |
+
+**File changes:**
+- `skills/write/SKILL.md` -- full rewrite (coaching workflow replaces generation workflow)
+- No new supporting files in skill directory (coaching references are in `content/coaching/`)
+
+**Key design decision -- resume flow:** When the user invokes `/coach:write {brand}` and drafts exist, present a choice: "Resume an existing draft or start fresh?" If resuming, read the draft file, load its frontmatter context (topic, platform, status), and continue coaching from where the user left off. The draft file's body IS the user's current work.
+
+**Key design decision -- post + comment pairing:** When the user indicates they are writing in response to another post, add a coaching phase after the main post is finalized: "Now let's write a comment on the original post that drives traffic to your content." This is a natural extension of the write flow, not a separate skill.
+
+### 2. Edit Skill (REWRITE)
+
+**Current state:** Dual-mode skill (critique + guided writing). Critique mode evaluates a pasted draft. Guided mode walks through hook/body/CTA sections.
+
+**Target state:** Coaching-first edit where the coach asks questions, surfaces tensions, and pushes the author to improve rather than providing rewrites.
+
+**Integration points:**
+
+| Aspect | Current | After Coaching Rework | Notes |
+|--------|---------|----------------------|-------|
+| Critique mode | Structured feedback + rewrite suggestions | Structured feedback + questions that guide the author to their own rewrites | Rewrites become "here's one option" not the default |
+| Guided mode | Hook/body/CTA with brief coaching | Same structure but deeper coaching at each step | Add engagement coaching at CTA phase |
+| Engagement coaching | Not present | Explicit check for open loops, tension, comment drivers | Load `engagement-checklist.md` |
+| Draft source | Paste or file path only | Also load from `drafts/` directory | Glob `content/brands/{name}/drafts/*.md` |
+
+**File changes:**
+- `skills/edit/SKILL.md` -- full rewrite (coaching tone and question-first approach)
+- `skills/edit/critique-rubric.md` -- modify to add coaching question prompts alongside rewrite suggestions
+
+### 3. Hook Skill (MODIFY)
+
+**Current state:** Four-mode browser/generator (browse, search, random, generate). Read-only exploration skill.
+
+**Target state:** Same four modes plus hook calibration. When a hook is selected or generated, the coach gauges controversy level and emotional driver, then confirms alignment with author intent.
+
+**Integration points:**
+
+| Aspect | Current | After Modification | Notes |
+|--------|---------|-------------------|-------|
+| Browse/search/random | No change | No change | These modes stay read-only |
+| Generate mode | Generate 3-5 hooks | Generate + calibrate each hook | Add calibration step |
+| Hook calibration | Not present | Controversy gauge (1-5) + emotional driver identification | Load `hook-calibration-guide.md` |
+| Cross-skill flow | Suggests `/coach:write` | Same, but passes calibration context | Calibration info in hook text or user memory |
+
+**File changes:**
+- `skills/hook/SKILL.md` -- modify generate mode to add calibration step
+- No structural changes to browse/search/random modes
+
+**Hook calibration design:** After presenting generated hooks, the coach adds a calibration note for each:
+
+```
+1. **Contrarian:** "Stop measuring developer productivity by lines of code."
+   Controversy: 3/5 (challenges common practice but not deeply offensive)
+   Emotional driver: Frustration (resonates with devs who feel mismeasured)
+
+   "This is a moderate take -- it'll get head nods from ICs and pushback from
+   engineering managers. Is that the reaction you want?"
+```
+
+This is a lightweight addition to the existing generate output format.
+
+### 4. Idea Skill (REWRITE)
+
+**Current state:** Four-mode ideation (generate ideas, mine transcript, check funnel, repurpose). Generates ideas for the user.
+
+**Target state:** Coaching-first ideation where the coach helps the user discover and develop their own ideas. New modes for brain dump organization and ideas bank management.
+
+**Integration points:**
+
+| Mode | Current | After Coaching Rework | Notes |
+|------|---------|----------------------|-------|
+| Generate ideas | AI generates 5-7 ideas | Coach asks probing questions, then helps structure user's ideas | Fundamental behavior change |
+| Mine transcript | Extract themes + generate ideas | Same extraction, but coach + user develop ideas together | Extraction stays AI-driven, development becomes coaching |
+| Check funnel mix | Analysis + gap-targeted ideas | Same analysis, coaching for gap-filling | Minor change |
+| Repurpose | Generate adapted content | Coach guides the user through adaptation | Moderate change |
+| Brain dump (NEW) | Not present | User pastes messy thoughts, coach identifies topics + proposes splits | New mode |
+| Ideas bank (NEW) | Not present | Save/browse/develop idea stubs | New mode |
+| Writer's block (NEW) | Not present | Actionable prompts to spark ideas | New mode |
+
+**File changes:**
+- `skills/idea/SKILL.md` -- full rewrite (coaching approach + 3 new modes)
+- Load `writers-block-prompts.md` for writer's block mode
+- Load `brain-dump-guide.md` for brain dump mode
+
+### 5. Setup Skill (MODIFY)
+
+**Current state:** Creates `content/brands`, `content/hooks/templates`, `content/frameworks`.
+
+**Target state:** Also creates the ideas/drafts/brain-dumps directories for each existing brand.
+
+**File changes:**
+- `skills/setup/SKILL.md` -- add new directories to the creation step
+- No new supporting files
+
+### 6. New Brand Skill (MODIFY)
+
+**Current state:** Creates brand directory with `samples/`, `best-posts/`, `proven-hooks/`.
+
+**Target state:** Also creates `ideas/`, `drafts/`, `brain-dumps/` subdirectories.
+
+**File changes:**
+- `skills/new-brand/SKILL.md` -- add three mkdir commands and .gitkeep files
+
+### 7. No Changes Required
+
+These skills need no modification for Milestone 2:
+
+| Skill | Why No Change |
+|-------|---------------|
+| edit-brand | Edits profile.md, which is unchanged |
+| list-brands | Could optionally show idea/draft counts, but not required |
+| add-sample | Ingests samples, which is unchanged |
+| add-best-post | Ingests best posts, which is unchanged |
+| add-proven-hook | Ingests proven hooks, which is unchanged |
+
+**Optional enhancement for list-brands:** Add draft count and idea count columns to the brand table. This is low-effort and useful but not a coaching-mode requirement. Defer if time is tight.
+
+## New Data Schemas
+
+### Ideas Bank Schema
+
+**File:** `content/brands/{name}/ideas/{slug}.md`
 
 ```yaml
 ---
-name: write
-description: Write content for any brand and platform. Use when creating new posts,
-  threads, newsletters, or video scripts. Handles LinkedIn, Twitter/X, newsletter,
-  and video formats.
-argument-hint: [brand] [platform]
-allowed-tools: Read, Grep, Glob, Write, Edit
+brand: string        # Must match directory name
+date: YYYY-MM-DD     # Date idea was captured
+status: string       # seed | developing | ready | used
+topic: string        # Brief topic descriptor
+source: string       # Where the idea came from (brain-dump, conversation, reaction, transcript)
+platform: string     # Target platform if known (optional)
+funnel_stage: string # tofu | mofu | bofu (optional)
 ---
 
-# Content Writing Workflow
+## Idea
 
-## Step 1: Identify brand and platform
+{The core idea -- could be one sentence or several paragraphs}
 
-Parse $ARGUMENTS for brand name and target platform.
-If not provided, ask the user which brand and platform.
+## Notes
 
-Valid brands: agency, personal, freelance-dev
-Valid platforms: linkedin, twitter, newsletter, video-short, video-long
+{Any additional context, related ideas, reference material}
 
-## Step 2: Load brand context
+## Hook Candidates
 
-Read the brand profile and recent best-performing posts:
-- Brand profile: content/brands/$ARGUMENTS[0]/profile.md
-- Best posts: content/brands/$ARGUMENTS[0]/best-posts/
-  (read 2-3 most recent files for voice calibration)
-
-## Step 3: Select or generate hook
-
-Ask if the user has a hook in mind, or:
-- Browse proven hooks: content/hooks/proven/$ARGUMENTS[0].md
-- Generate from templates: content/hooks/templates.md
-- Reference copywriting frameworks: content/frameworks/copywriting.md
-
-## Step 4: Draft content
-
-Use the platform template for structure:
-- LinkedIn: [linkedin-template.md](linkedin-template.md)
-- Twitter/X: [twitter-template.md](twitter-template.md)
-- Newsletter: [newsletter-template.md](newsletter-template.md)
-- Video: [video-script-template.md](video-script-template.md)
-
-## Step 5: Apply funnel tag
-
-Reference content/funnel/taxonomy.md to tag the post as TOFU/MOFU/BOFU.
-Suggest adjustments if the content mix for this brand is skewed.
-
-## Additional resources
-
-- For editing criteria: see the /edit skill
-- For hook-specific workflows: see the /hook skill
+{Optional: hook attempts the user has brainstormed}
 ```
 
-### Pattern 2: Progressive Disclosure via Skill Supporting Files
+**Status lifecycle:**
+- `seed` -- just captured, minimal detail
+- `developing` -- user has added notes, hook candidates, or structure
+- `ready` -- enough detail to start a writing session
+- `used` -- turned into a draft (link to draft file in notes)
 
-**What:** Platform-specific templates, rubrics, and other reference material live as supporting files within skill directories. SKILL.md links to them but Claude only reads them when the specific platform/workflow is triggered.
-**When to use:** Whenever a skill serves multiple platforms or sub-workflows with distinct structural requirements.
-**Trade-offs:** Slightly more files to maintain, but keeps SKILL.md focused and under the 500-line recommendation.
+**Rationale for status field:** Enables the ideas bank to serve as a pipeline. The coach can suggest "You have 3 ready ideas -- want to pick one to write?" This creates a natural flow from ideation to writing.
 
-**Example:** The /write skill has four platform templates. When a user runs `/write personal linkedin`, Claude reads linkedin-template.md but never touches video-script-template.md. If all four templates were in SKILL.md, that file would be 300+ lines of mostly irrelevant content per invocation.
+### Saved Draft Schema
 
-### Pattern 3: Hook-First Content Creation
+**File:** `content/brands/{name}/drafts/{slug}.md`
 
-**What:** The content creation flow always passes through the hook database before drafting. Either the user brings a hook, selects from proven hooks, or generates one from templates.
-**When to use:** Every content creation session. This matches the user's stated natural workflow.
-**Trade-offs:** Adds one step to the workflow, but aligns with how the user actually works (hook-first, build outward). Skipping this step would feel unnatural.
+This schema already exists from Milestone 1's write skill (Step 7). Milestone 2 formalizes it with additional fields:
 
-**Data flow:**
+```yaml
+---
+brand: string        # Must match directory name
+platform: string     # linkedin | newsletter
+date: YYYY-MM-DD     # Date draft was started
+topic: string        # Brief topic descriptor
+status: string       # draft | review | final
+source_idea: string  # Path to idea file if originated from ideas bank (optional)
+last_coached: YYYY-MM-DD  # Date of last coaching session on this draft
+hook_calibration:    # Optional: from hook calibration
+  controversy: int   # 1-5
+  emotional_driver: string
+---
 
-```
-User invokes /write [brand] [platform]
-    |
-    v
-Read brand profile
-    |
-    v
-Hook selection (3 paths):
-    |-- User provides hook directly
-    |-- Browse content/hooks/proven/{brand}.md
-    |-- Generate from content/hooks/templates.md
-    |      (optionally using content/frameworks/copywriting.md)
-    |
-    v
-Draft using platform template
-    |
-    v
-Tag TOFU/MOFU/BOFU
-    |
-    v
-Output + offer /edit for refinement
+{The draft content -- the user's actual writing}
 ```
 
-### Pattern 4: Conversational Fallback via /coach
+**Resume protocol:** When a skill reads a draft for resumption:
+1. Read frontmatter to restore context (brand, platform, topic)
+2. Read body to see current state of the writing
+3. Load brand profile (same as starting fresh)
+4. Continue coaching from the draft's current state -- do not re-ask setup questions
 
-**What:** The /coach skill is a catch-all for open-ended creative work that does not fit structured commands. It has broad read access to the entire content/ directory.
-**When to use:** When the user wants brainstorming, strategy discussion, or creative direction rather than a specific content artifact.
-**Trade-offs:** More context consumption since the skill may need to read multiple files to give good advice. But for open-ended coaching, this is acceptable.
+### Brain Dump Schema
 
-## Data Flow
+**File:** `content/brands/{name}/brain-dumps/{slug}.md`
 
-### Content Creation Flow (Primary)
+```yaml
+---
+brand: string        # Must match directory name
+date: YYYY-MM-DD     # Date brain dump was captured
+status: string       # raw | organized | split
+topic_count: int     # Number of distinct topics identified (after organization)
+---
 
-```
-User: /write agency linkedin
-         |
-         v
-[/write SKILL.md loads]
-         |
-         v
-[Read content/brands/agency/profile.md]     ~300 tokens
-[Read content/brands/agency/best-posts/X.md] ~200 tokens
-         |
-         v
-[Hook selection]
-  |-- Browse: [Read content/hooks/proven/agency.md]     ~150 tokens
-  |-- Generate: [Read content/hooks/templates.md]        ~200 tokens
-  |             [Read content/frameworks/copywriting.md] ~300 tokens (if needed)
-         |
-         v
-[Read .claude/skills/write/linkedin-template.md]  ~100 tokens
-         |
-         v
-[Draft generated in conversation context]
-         |
-         v
-[Read content/funnel/taxonomy.md]  ~100 tokens
-         |
-         v
-[Output: tagged draft + funnel label]
+## Raw Input
+
+{The user's unstructured brain dump, preserved exactly as provided}
+
+## Topics Identified
+
+{Added by the coach during organization -- numbered list of distinct topics}
+
+### Topic 1: {Title}
+
+{Extracted content related to this topic}
+**Suggested idea:** {One-line idea that could go to the ideas bank}
+
+### Topic 2: {Title}
+
+{Extracted content related to this topic}
+**Suggested idea:** {One-line idea that could go to the ideas bank}
 ```
 
-### Editing Flow
+**Flow:** Brain dump -> coach identifies topics -> user confirms splits -> each split becomes an idea in the ideas bank (status: seed, source: brain-dump). The brain dump file persists as an archive of the raw input.
+
+## New Plugin-Bundled Content Specifications
+
+### engagement-checklist.md
+
+**Location:** `.claude/plugins/coach/content/coaching/engagement-checklist.md`
+**Loaded by:** write skill (final review), edit skill (critique + guided mode)
+**Purpose:** Checklist the coach applies to evaluate engagement potential of a draft
+
+Contents should cover:
+- Open loop detection (does the post create questions the reader wants answered?)
+- Tension check (does the post present a conflict or challenge?)
+- Comment driver evaluation (does the CTA invite specific, easy responses?)
+- Shareability assessment (would the reader share this? Why?)
+- Scroll-stopping assessment (would this stop someone mid-scroll? What makes it compelling?)
+
+**Format:** Same pattern as `critique-rubric.md` -- structured dimensions with evaluation criteria and coaching question prompts.
+
+### hook-calibration-guide.md
+
+**Location:** `.claude/plugins/coach/content/coaching/hook-calibration-guide.md`
+**Loaded by:** hook skill (generate mode), write skill (hook coaching step)
+**Purpose:** Framework for gauging hook controversy and emotional drivers
+
+Contents should cover:
+- Controversy scale (1-5) with examples at each level
+- Emotional driver taxonomy (curiosity, frustration, aspiration, fear, validation, contrarian pride)
+- Audience-reaction prediction (who agrees, who pushes back, what conversation does this start?)
+- Intent confirmation prompts ("Is this the reaction you want from your audience?")
+
+### writers-block-prompts.md
+
+**Location:** `.claude/plugins/coach/content/coaching/writers-block-prompts.md`
+**Loaded by:** idea skill (writer's block mode)
+**Purpose:** Actionable prompts that help the user find ideas through friction and observation
+
+Contents should cover:
+- Reaction prompts ("Scroll social media until you find a post you disagree with")
+- Experience prompts ("What's a conversation from this week that surprised you?")
+- Pattern prompts ("What question do your clients keep asking?")
+- Contrarian prompts ("What does everyone in your industry believe that you think is wrong?")
+- Observation prompts ("What did you see someone do this week that was either brilliant or frustrating?")
+
+**Key design:** These are prompts for the AUTHOR, not for the AI. The coach presents the prompt, the author goes and does the activity, then comes back with raw material for the coach to help develop.
+
+### brain-dump-guide.md
+
+**Location:** `.claude/plugins/coach/content/coaching/brain-dump-guide.md`
+**Loaded by:** idea skill (brain dump mode)
+**Purpose:** Instructions for how the coach processes unstructured brain dumps
+
+Contents should cover:
+- How to identify topic boundaries in messy text
+- How to propose splits without losing the author's voice
+- How to extract the seed of an idea from noise
+- When to suggest splitting vs. when to suggest focusing
+- How to route each split to the ideas bank
+
+## Data Flow Changes
+
+### Current Flow (Milestone 1)
 
 ```
-User: /edit (pastes or references draft)
-         |
-         v
-[/edit SKILL.md loads]
-         |
-         v
-[Read .claude/skills/edit/rubric.md]  ~150 tokens
-         |
-         v
-[Identify brand from draft context or ask user]
-         |
-         v
-[Read content/brands/{brand}/profile.md]  ~300 tokens
-         |
-         v
-[Critique against rubric + brand voice]
-         |
-         v
-[Output: annotated feedback + revised draft]
+User invokes skill
+  |
+  v
+Load brand context (profile.md, samples, best-posts)
+  |
+  v
+AI generates content with user's voice
+  |
+  v
+User reviews, iterates, optionally saves
 ```
 
-### Hook Browsing/Generation Flow
+### New Flow (Milestone 2)
 
 ```
-User: /hook agency
-         |
-         v
-[/hook SKILL.md loads]
-         |
-         v
-[Read content/hooks/proven/agency.md]      ~150 tokens
-[Read content/hooks/proven/universal.md]   ~150 tokens
-[Read content/hooks/templates.md]          ~200 tokens
-         |
-         v
-[Display categorized hooks + offer to generate new ones]
-         |
-         v
-[If generating: Read content/frameworks/copywriting.md]
-         |
-         v
-[Output: hook options, optionally saved back to proven/{brand}.md]
+User invokes skill
+  |
+  v
+Check for resumable state (drafts/, ideas/)
+  |               |
+  |               v (if resuming)
+  |         Load draft/idea, restore context
+  |               |
+  v               v
+Load brand context (same as before)
+  |
+  v
+Coach guides user through creating content
+  |
+  +---> User writes hook --> Coach calibrates + evaluates
+  |
+  +---> User writes body --> Coach gives engagement feedback
+  |
+  +---> User writes CTA --> Coach checks engagement drivers
+  |
+  v
+Final engagement coaching review
+  |
+  v
+Save draft (auto or on request) to drafts/
+  |
+  v (optional)
+Post + comment pairing
 ```
 
-### Brand Context Inheritance
+**Key differences:**
+1. **Resume check at start** -- skills check for existing WIP before asking setup questions
+2. **User writes, coach evaluates** -- the direction of content flow reverses
+3. **Engagement coaching layer** -- added at hook, body, and final review stages
+4. **Auto-save** -- drafts save automatically during coaching, not just at the end
+5. **Cross-artifact flow** -- ideas can become drafts, brain dumps can become ideas
+
+### Cross-Skill Data Flow
 
 ```
-content/brands/{brand}/
-    |
-    +-- profile.md          Always read first by content-producing skills
-    |                       Contains: voice, tone, ICP, positioning, constraints
-    |
-    +-- samples/            Read for voice calibration when:
-    |   +-- post-001.md       - User asks to "match my voice"
-    |   +-- post-002.md       - First session with this brand
-    |                         - Claude detects voice drift in draft
-    |
-    +-- best-posts/         Read for quality benchmarking when:
-        +-- post-a.md         - Starting any new content piece
-        +-- post-b.md         - User asks "what works for this brand?"
-                              - Annotations explain WHY each post worked
+Brain dump (idea skill)
+  |
+  v
+Ideas bank (idea skill)           <-- ideas/{slug}.md (status: seed)
+  |
+  v (user picks idea to develop)
+Ideas bank (idea skill)           <-- ideas/{slug}.md (status: ready)
+  |
+  v (user starts writing)
+Write skill                       <-- drafts/{slug}.md (status: draft)
+  |
+  v (user finishes)
+Edit skill (optional)             <-- drafts/{slug}.md (status: review)
+  |
+  v (user approves)
+Add-sample skill (optional)       <-- samples/{slug}.md
 ```
+
+This pipeline is not enforced (users can start at any point) but the data structures support it. The `source_idea` field in drafts links back to the originating idea for traceability.
+
+## Coaching Behavior Architecture
+
+### The Fundamental Shift
+
+The coaching rework is primarily a SKILL.md content change, not a structural change. The same skill directory structure, the same filesystem paths, the same progressive disclosure patterns all remain. What changes is the behavioral instructions inside SKILL.md files.
+
+**Before (generation mode):**
+```markdown
+## Step 5: Draft content
+
+Generate the full draft using the hook as the opening, the topic as the
+core message, and the brand's voice as the style guide.
+```
+
+**After (coaching mode):**
+```markdown
+## Step 5: Coach through body writing
+
+Ask the user to write the body of their post. Provide scaffolding:
+
+"Your hook promised {hook's implicit promise}. Now write the body that
+delivers on that promise. Aim for {platform-appropriate length}.
+I'll give you feedback after each section."
+
+After each section the user provides:
+1. Acknowledge what's working (specific line or phrase)
+2. Ask one question that pushes for depth or specificity
+3. If needed, suggest ONE alternative phrasing (presented as "here's
+   one option" not "here's what you should write")
+
+Do NOT write the body for the user. If they ask you to generate it,
+redirect: "I'm here to help you write this, not write it for you.
+Tell me what you want to say and I'll help you say it better."
+```
+
+**This means:** The majority of Milestone 2 work is rewriting SKILL.md behavioral instructions. The architectural changes (new directories, new schemas, new supporting files) are real but secondary in effort to the coaching content authoring.
+
+### Anti-Ghostwriting Enforcement
+
+Every coaching skill needs a consistent anti-ghostwriting boundary. This should be defined once and referenced, not duplicated across skills.
+
+**Recommendation:** Add a coaching principles section to each rewritten SKILL.md (or create a shared `coaching-principles.md` supporting file that multiple skills reference). The principles:
+
+1. Never generate body text unless the user explicitly asks for "an example to react to"
+2. When generating example text, label it clearly: "Here's one way to say this. Take what works, change what doesn't."
+3. Ask questions before offering suggestions
+4. Suggest ONE alternative, not multiple options (decision fatigue is the enemy of writing)
+5. Celebrate specific good writing ("This line works because...")
+6. If the user is stuck, offer a writer's block prompt rather than writing for them
+
+**Design decision -- shared file vs inline:** I recommend a shared `coaching-principles.md` file in `content/coaching/` that all four rewritten skills reference. This prevents drift and ensures the coaching philosophy is consistent. It is loaded once per skill invocation (one level deep from SKILL.md, following the established pattern).
+
+## Manifest Updates
+
+The `content/manifest.md` needs updates to document the new schemas:
+
+**Additions needed:**
+- Ideas Bank Schema (path pattern, frontmatter, status lifecycle)
+- Saved Draft Schema (formalized from Milestone 1's ad-hoc pattern, new fields)
+- Brain Dump Schema (path pattern, frontmatter, organization structure)
+- Coaching Content directory description
+- Updated "Adding a New Brand" checklist (3 new directories)
+
+## Build Order Recommendations
+
+The build order must respect these dependencies:
+
+1. **Coaching reference files must exist before skills can reference them.** Create `engagement-checklist.md`, `hook-calibration-guide.md`, `writers-block-prompts.md`, `brain-dump-guide.md`, and `coaching-principles.md` first.
+
+2. **New directory schemas must be defined before skills that read/write them.** Update the manifest and define ideas/drafts/brain-dumps schemas before rewriting skills.
+
+3. **Setup and new-brand must create new directories before skills populate them.** Modify setup and new-brand first so the directory structure exists.
+
+4. **Write skill depends on hook calibration and engagement coaching.** Rewrite hook skill's generate mode (adding calibration) before rewriting write skill.
+
+5. **Idea skill is the most independent.** Its new modes (brain dump, ideas bank, writer's block) have no upstream skill dependencies.
+
+6. **Edit skill benefits from engagement coaching content.** Rewrite after engagement checklist exists.
+
+**Suggested phase structure:**
+
+```
+Phase A: Foundations
+  - New data schemas (manifest update)
+  - New plugin-bundled coaching content (5 reference files)
+  - Setup + new-brand modifications (create new directories)
+
+Phase B: Idea Skill Rework
+  - Brain dump mode
+  - Ideas bank mode
+  - Writer's block mode
+  - Coaching rework of existing generate/transcript/funnel/repurpose modes
+
+Phase C: Hook Calibration
+  - Hook skill modification (add calibration to generate mode)
+
+Phase D: Write Skill Rework
+  - Resume draft flow
+  - Coaching workflow (hook coaching, body coaching, CTA coaching)
+  - Engagement coaching final review
+  - Post + comment pairing
+  - Auto-save to drafts
+
+Phase E: Edit Skill Rework
+  - Coaching-first critique mode
+  - Enhanced guided writing with engagement coaching
+  - Load from drafts directory
+```
+
+**Rationale:** Phase A must be first (foundations). Phase B can start immediately after A because the idea skill is self-contained. Phase C is small and fast but must precede D. Phase D is the largest single rework. Phase E can happen in parallel with D if needed, or after.
+
+## Context Window Budget Analysis
+
+Coaching mode potentially increases context consumption because:
+1. Longer conversations (coaching is iterative, not one-shot)
+2. More reference files loaded (engagement checklist, hook calibration, coaching principles)
+3. Resume flow loads existing draft content
+
+**Estimated token costs per coaching session (write skill):**
+
+| Load | Tokens | When |
+|------|--------|------|
+| SKILL.md | ~400 | Always |
+| Brand profile | ~300 | Always |
+| Writing samples (2) | ~400 | Always |
+| Best posts (1-2) | ~300 | Always |
+| Hook templates (2-3) | ~300 | If browsing hooks |
+| Engagement checklist | ~200 | Final review step |
+| Hook calibration guide | ~150 | Hook coaching step |
+| Coaching principles | ~100 | Always (loaded with SKILL.md) |
+| Existing draft (resume) | ~200-500 | If resuming |
+| **Total baseline** | **~1,400** | |
+| **Total with all optional** | **~2,650** | |
+
+This is within comfortable Claude Code context budgets. The main concern is not individual file loads but conversation length -- coaching sessions will be longer than generation sessions because the user is writing in the conversation. Recommend suggesting `/compact` for long coaching sessions.
+
+## Risk: SKILL.md Size
+
+The coaching rework adds behavioral complexity to each SKILL.md:
+- Write SKILL.md: currently ~215 lines, will grow with coaching workflow, resume flow, post+comment pairing
+- Edit SKILL.md: currently ~200 lines, will grow with coaching questions
+- Idea SKILL.md: currently ~256 lines, will grow significantly with 3 new modes
+
+**Mitigation:** Follow the existing progressive disclosure pattern. The write skill already uses this (linkedin-guide.md, newsletter-guide.md are separate files). For Milestone 2:
+
+- Move detailed engagement coaching instructions to `engagement-checklist.md` (already planned)
+- Move hook calibration details to `hook-calibration-guide.md` (already planned)
+- Move brain dump processing to `brain-dump-guide.md` (already planned)
+- Move writer's block prompts to `writers-block-prompts.md` (already planned)
+- Keep SKILL.md as the workflow orchestrator that references these files
+
+Target: keep each SKILL.md under 500 lines (the official best practice recommendation).
+
+## Patterns to Follow
+
+### Pattern: State Resumption via Filesystem
+
+**What:** Skills check for existing WIP files at invocation and offer to resume.
+**How:** Glob `content/brands/{name}/drafts/*.md` at skill start. If files with `status: draft` exist, present them as resume options.
+**Why it works:** This is pure filesystem state -- no memory, no database, no session tracking. The draft file IS the state. Claude reads it, understands the context, and continues coaching.
+**Trade-off:** No session transcript is preserved (the conversation history of how the draft got to its current state is lost between sessions). This is acceptable because the draft content itself is the output that matters.
+
+### Pattern: Cross-Artifact Linking
+
+**What:** Data files reference each other via path.
+**How:** The `source_idea` field in a draft links to the originating idea file. The brain dump's `## Topics Identified` section notes which ideas were created from it.
+**Why it works:** Claude can follow these links to load context when needed. A coaching session on a draft can pull in the original idea for reference.
+**Trade-off:** Links can break if files are moved or renamed. Mitigation: use Glob to verify links exist before following them.
+
+### Pattern: Coaching Reference as Supporting File
+
+**What:** Coaching methodology lives in dedicated reference files, not inline in SKILL.md.
+**How:** `engagement-checklist.md`, `hook-calibration-guide.md`, etc. are loaded on demand from `content/coaching/`.
+**Why it works:** Same progressive disclosure pattern as `critique-rubric.md` and platform guides. The coaching methodology is stable (changes rarely) while SKILL.md workflows may evolve.
+**Trade-off:** One additional file read per coaching session. Acceptable given the ~200 token cost per file.
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Monolithic CLAUDE.md
+### Anti-Pattern: Separate Coach Skill for Everything
 
-**What people do:** Put all brand profiles, hook templates, frameworks, and instructions in a single CLAUDE.md file.
-**Why it is wrong:** CLAUDE.md loads every session. A 2000-line CLAUDE.md with three brand profiles, a hook database, and copywriting formulas would consume enormous context on every interaction -- including simple ones like "fix this typo." The official docs explicitly state: "As instruction count increases, instruction-following quality decreases uniformly." More critically, with Claude Code's system prompt already containing ~50 instructions, a bloated CLAUDE.md causes Claude to ignore your actual rules.
-**Do this instead:** Keep CLAUDE.md under 100 lines. Store brand profiles, hooks, and frameworks in content/ and let skills load them on demand via progressive disclosure.
+**Temptation:** Create a new `/coach:coach` or `/coach:engage` skill for engagement coaching, a `/coach:calibrate` for hook calibration, a `/coach:braindump` for brain dumps.
+**Why wrong:** Proliferating skills fragments the user experience. The user should not need to invoke 3 skills to write one post. Engagement coaching is part of writing and editing. Hook calibration is part of hook selection. Brain dumps are a form of ideation.
+**Do instead:** Add coaching capabilities to existing skills. New modes within existing skills (like brain dump mode in the idea skill) are preferable to new top-level skills.
 
-### Anti-Pattern 2: One Mega-Skill
+### Anti-Pattern: Storing Coaching State in Memory
 
-**What people do:** Create a single /content skill that handles writing, editing, hooking, ideating, and coaching.
-**Why it is wrong:** SKILL.md loads fully when invoked. A mega-skill would be 1000+ lines, consuming context even for simple tasks. It also makes the skill description vague ("does everything content-related"), which hurts Claude's automatic invocation accuracy.
-**Do this instead:** One skill per workflow. Each skill has a focused description that Claude can match precisely. A quick edit does not load the full content creation workflow.
+**Temptation:** Use Claude's auto-memory to track "where the user left off" in a coaching session.
+**Why wrong:** Auto-memory is for preferences and patterns, not for session state. A half-written draft is not a memory -- it is an artifact. Drafts on the filesystem are inspectable, versionable, and persistent without depending on Claude's memory system.
+**Do instead:** Write WIP to `drafts/` with meaningful frontmatter. The file is the state.
 
-### Anti-Pattern 3: Hardcoded Brand Logic in Skills
+### Anti-Pattern: Overly Structured Coaching Flow
 
-**What people do:** Write brand-specific instructions directly in SKILL.md ("if agency brand, use formal tone; if personal brand, use casual tone").
-**Why it is wrong:** Adding a new brand requires editing every skill. Brand voice rules are duplicated across skills and drift out of sync. When personal/CTO splits into two brands, you rewrite multiple files.
-**Do this instead:** Skills read brand profiles from content/brands/{name}/profile.md. The profile is the single source of truth for voice and tone. Skills are brand-agnostic -- they follow the same workflow regardless of which brand is active.
+**Temptation:** Define a rigid step-by-step coaching script that must be followed in order.
+**Why wrong:** Coaching is conversational. A user might jump from body to hook, change their mind about the platform, or abandon the current approach entirely. The coaching flow should be a guide, not a script.
+**Do instead:** Define phases (hook, body, CTA, final review) as sections the coach moves through, but allow the user to navigate freely. "We were working on the body, but you want to revisit the hook? Sure, let's go back."
 
-### Anti-Pattern 4: Deeply Nested File References
+### Anti-Pattern: Generating Content "To React To"
 
-**What people do:** SKILL.md references a file that references another file that references the actual content.
-**Why it is wrong:** The official Anthropic skill authoring best practices explicitly warn: "Claude may partially read files when they are referenced from other referenced files." Claude might use `head -100` on nested references, missing critical content. Keep references one level deep from SKILL.md.
-**Do this instead:** SKILL.md directly references content/ files. No intermediate index files. If a skill needs brand profile + hook database + copywriting framework, it references all three directly.
-
-### Anti-Pattern 5: Storing State in CLAUDE.md
-
-**What people do:** Use CLAUDE.md to track things like "current brand context" or "last hook used" between sessions.
-**Why it is wrong:** CLAUDE.md is instructions, not state. Modifying it programmatically degrades its quality as an instruction file. Use Claude Code's auto-memory feature for session-to-session state, or simply ask the user at session start.
-**Do this instead:** Each session starts fresh. The user specifies their brand when invoking a skill (`/write agency linkedin`). If conversational coaching needs continuity, use auto-memory or a dedicated state file outside CLAUDE.md.
-
-## Scaling Considerations
-
-| Scale | Architecture Adjustments |
-|-------|--------------------------|
-| 3 brands (current) | Current structure handles this cleanly. Each brand is a directory. |
-| 5-7 brands (personal/CTO split + growth) | No architectural change needed. Add a directory per brand. Skills dynamically read from content/brands/{name}/. Consider a brand index file (content/brands/index.md) listing all brands with one-line descriptions for skill routing. |
-| 20+ hooks per brand | Current flat-file structure works. If hooks exceed ~500 lines per brand file, split into category files (content/hooks/proven/agency/curiosity.md, agency/contrarian.md, etc.). |
-| 50+ writing samples per brand | Add date-based subdirectories (content/brands/agency/samples/2026-q1/) or tag files with frontmatter for searchability. Claude can use Grep to find relevant samples. |
-| Multiple content formats beyond current 4 | Add template files to .claude/skills/write/ (carousel-template.md, etc.). No skill logic change needed -- just add a template and update the platform list. |
-
-### Scaling Priorities
-
-1. **First bottleneck: Hook database size.** As proven hooks accumulate, brand-specific hook files grow. Solution: split by hook category (curiosity, contrarian, story, stat, etc.) when any file exceeds ~300 lines.
-2. **Second bottleneck: Writing sample volume.** Many samples improve voice calibration but cost context tokens. Solution: curate aggressively -- keep 10-15 "gold standard" samples per brand rather than every post ever written. Archive older samples in a separate directory.
-3. **Third bottleneck: Context window per session.** A full /write workflow reads 5-8 files. This is well within Claude Code's context budget but means long coaching sessions that mix multiple brands should use `/compact` or `/clear` between brand switches.
-
-## Integration Points
-
-### External Services
-
-| Service | Integration Pattern | Notes |
-|---------|---------------------|-------|
-| None required | This is a fully local Claude Code skill | No APIs, no external DB, no network calls |
-
-The entire system runs on the local filesystem. This is a deliberate constraint of the Claude Code skill model and a strength for this use case -- all brand knowledge persists in version-controlled markdown files.
-
-### Internal Boundaries
-
-| Boundary | Communication | Notes |
-|----------|---------------|-------|
-| CLAUDE.md <-> Skills | CLAUDE.md provides global persona; skills provide workflow logic | CLAUDE.md should not duplicate skill instructions |
-| Skills <-> content/ | Skills read content/ files via filesystem paths | One-directional: skills read content, never write to it (the user adds/curates content manually or conversationally) |
-| /write <-> /hook | /write may suggest invoking /hook for hook selection | Skills can reference each other in instructions but do not programmatically chain |
-| /write <-> /edit | /write output may be passed to /edit for refinement | Sequential user workflow, not automated chaining |
-| Brand profiles <-> all skills | Every content-producing skill reads the brand profile first | Brand profile is the single source of truth for voice |
-
-## Build Order Dependencies
-
-The following build order reflects real dependencies -- components that must exist before downstream components can function.
-
-```
-Phase 1: Foundation
-  CLAUDE.md (root prompt)
-  content/brands/{name}/profile.md (at least one brand)
-
-Phase 2: Core Workflow
-  .claude/skills/write/SKILL.md + one platform template
-  content/hooks/templates.md (minimal hook templates)
-  content/funnel/taxonomy.md
-
-Phase 3: Refinement Loop
-  .claude/skills/edit/SKILL.md + rubric.md
-  .claude/skills/hook/SKILL.md
-  content/hooks/proven/{brand}.md (populate from real posts)
-
-Phase 4: Knowledge Expansion
-  content/brands/{name}/samples/ (populate with real writing)
-  content/brands/{name}/best-posts/ (populate with annotated winners)
-  content/frameworks/copywriting.md
-  content/frameworks/platform-playbooks/
-
-Phase 5: Open-Ended Coaching
-  .claude/skills/idea/SKILL.md
-  .claude/skills/coach/SKILL.md
-
-Phase 6: Remaining Brands + Polish
-  Repeat Phase 1-4 pattern for brands 2 and 3
-  content/frameworks/course-notes/ (add as acquired)
-```
-
-**Rationale:** You need a brand profile before any skill can produce voice-accurate content. You need /write before /edit (nothing to edit without drafts). Hooks and frameworks enhance output quality but are not blockers -- a minimal template set is enough to start. Coaching and ideation skills depend on the full knowledge base being populated.
+**Temptation:** When the user is stuck, generate a full draft for them to "react to" and edit.
+**Why wrong:** This is ghostwriting with extra steps. The user ends up editing AI prose rather than writing their own. The resulting content sounds like edited AI, not authentic authorial voice.
+**Do instead:** When stuck, offer a writer's block prompt or ask a specific question: "What's the one thing you want the reader to take away from this?" Then coach from their response.
 
 ## Sources
 
-- [Claude Code Skills Documentation](https://code.claude.com/docs/en/skills) -- Official docs on skill architecture, frontmatter, progressive disclosure, supporting files (HIGH confidence)
-- [Claude Code Memory Documentation](https://code.claude.com/docs/en/memory) -- Official docs on CLAUDE.md scoping, hierarchy, auto-memory, rules (HIGH confidence)
-- [Claude Code Sub-agents Documentation](https://code.claude.com/docs/en/sub-agents) -- Official docs on subagent architecture, when to use skills vs subagents (HIGH confidence)
-- [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices) -- Official guidance on CLAUDE.md sizing, context management, progressive disclosure (HIGH confidence)
-- [Anthropic Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) -- Official Anthropic guidance on SKILL.md structure, progressive disclosure patterns, file organization, token budgets (HIGH confidence)
-- [Claude Skills for Writing Voice](https://aiblewmymind.substack.com/p/claude-skills-ai-write-like-you) -- Real-world content writing skill patterns: Voice DNA, Audience Profile, Business Profile skills (MEDIUM confidence)
-- [Awesome Claude Skills - Content Writer](https://github.com/ComposioHQ/awesome-claude-skills/blob/master/content-research-writer/SKILL.md) -- Community example of content writing skill structure (LOW confidence)
+- [Claude Code Plugin Documentation](https://code.claude.com/docs/en/plugins) -- Official plugin structure, skill placement, plugin.json manifest (HIGH confidence)
+- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) -- Progressive disclosure, SKILL.md sizing, workflow patterns, anti-patterns (HIGH confidence)
+- [Existing plugin codebase](../../../.claude/plugins/coach/) -- Direct analysis of all 11 SKILL.md files, manifest, supporting files (HIGH confidence)
+- [What I Learned Building Claude Code Plugins](https://pierce-lamb.medium.com/what-i-learned-while-building-a-trilogy-of-claude-code-plugins-72121823172b) -- Filesystem as persistent state, context window as RAM metaphor (MEDIUM confidence)
+- [Planning with Files](https://github.com/OthmanAdi/planning-with-files) -- Persistent markdown planning pattern for Claude Code (MEDIUM confidence)
 
 ---
-*Architecture research for: Claude Code content coaching skill*
-*Researched: 2026-02-26*
+*Architecture research for: Milestone 2 -- Coaching Experience*
+*Researched: 2026-02-27*
+*Builds on existing plugin with 11 skills, 3 brands, established filesystem patterns*
