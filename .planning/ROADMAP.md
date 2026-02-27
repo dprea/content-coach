@@ -22,7 +22,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
 - [x] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
 - [x] **Phase 9: Plugin Distribution Setup** - Package plugin for Claude Plugin marketplace distribution
-- [ ] **Phase 10: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
+- [ ] **Phase 10: Coach Command Registration** - Fix plugin structure so commands register as /coach:command-name
+- [ ] **Phase 11: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
 
 ## Phase Details
 
@@ -179,18 +180,27 @@ Plans:
 - [x] 09-02-PLAN.md -- Setup skill (/draft:setup bootstrap workflow + CLAUDE.md update)
 - [x] 09-03-PLAN.md -- Distribution documentation (README, LICENSE, CHANGELOG)
 
-### Phase 10: Community Plugin Submission
-**Goal**: Plugin is submitted and listed in the Claude Community Plugin directory for other creators to discover and use
+### Phase 10: Coach Command Registration
+**Goal**: Fix plugin structure so all skills register and are discoverable as /coach:command-name commands
 **Depends on**: Phase 9
+**Plans**: 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md -- Plugin registration, draft-to-coach reference fixes, and git rm deleted files
+- [ ] 10-02-PLAN.md -- User verification that /coach: commands register after restart
+
+### Phase 11: Community Plugin Submission
+**Goal**: Plugin is submitted and listed in the Claude Community Plugin directory for other creators to discover and use
+**Depends on**: Phase 10
 **Plans**: TBD
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 10 to break down)
+- [ ] TBD (run /gsd:plan-phase 11 to break down)
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
+Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
 Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes, they could theoretically run in parallel, but sequential execution is recommended for comprehensive depth.
 
 | Phase | Plans Complete | Status | Completed |
@@ -205,7 +215,8 @@ Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes
 | 7. Knowledge Base | 2/2 | ✓ Complete | 2026-02-26 |
 | 8. Ideation and Strategy | 2/2 | ✓ Complete | 2026-02-26 |
 | 9. Plugin Distribution Setup | 3/3 | ✓ Complete | 2026-02-26 |
-| 10. Community Plugin Submission | 0/? | Not started | - |
+| 10. Coach Command Registration | 0/? | Not started | - |
+| 11. Community Plugin Submission | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-26*
