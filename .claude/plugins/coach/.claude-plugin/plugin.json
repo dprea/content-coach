@@ -1,0 +1,23 @@
+{
+  "name": "coach",
+  "version": "2.0.0",
+  "description": "Content coaching plugin for multi-brand writing. Manages brand profiles, voice calibration, hook-first drafting, editing, and ideation. Install once, bring your own brands.",
+  "author": {
+    "name": "Dustin Rea",
+    "url": "[PLACEHOLDER: https://github.com/YOUR-USERNAME]"
+  },
+  "homepage": "[PLACEHOLDER: https://github.com/YOUR-USERNAME/coach-plugin]",
+  "repository": "[PLACEHOLDER: https://github.com/YOUR-USERNAME/coach-plugin]",
+  "license": "MIT",
+  "keywords": [
+    "content",
+    "writing",
+    "coaching",
+    "brand",
+    "hooks",
+    "linkedin",
+    "newsletter",
+    "voice",
+    "multi-brand"
+  ]
+}
