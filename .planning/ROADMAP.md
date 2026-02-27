@@ -43,7 +43,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 12: Foundations** - Coaching reference files, schema extensions, setup/bootstrap updates, anti-AI-ism guardrails
 - [ ] **Phase 13: Idea Coaching + Ideas Bank** - /coach:idea rework to coaching-first ideation with persistent ideas bank and proactive retrieval
-- [ ] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
+- [x] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
 - [ ] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
 - [ ] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
 - [ ] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
@@ -263,7 +263,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 14-01-PLAN.md -- Rewrite hook SKILL.md with Build mode (4-phase coaching flow), calibration, and coaching-principles integration
+- [x] 14-01-PLAN.md -- Rewrite hook SKILL.md with Build mode (4-phase coaching flow), calibration, and coaching-principles integration
 
 ### Phase 15: Write Coaching + Draft Persistence
 **Goal**: User writes posts section-by-section with the coach providing phrase-level suggestions and full-post evaluation -- drafts persist across sessions so the author can write the hook today and the body tomorrow
@@ -323,7 +323,7 @@ Plans:
 |-------|---------------|--------|-----------|
 | 12. Foundations | 3/3 | Complete | 2026-02-27 |
 | 13. Idea Coaching + Ideas Bank | 1/1 | Complete | 2026-02-27 |
-| 14. Hook Calibration | 0/TBD | Not started | - |
+| 14. Hook Calibration | 1/1 | Complete | 2026-02-27 |
 | 15. Write Coaching + Draft Persistence | 0/TBD | Not started | - |
 | 16. Edit Coaching + Engagement | 0/TBD | Not started | - |
 | 17. Conversational Coaching | 0/TBD | Not started | - |
@@ -337,3 +337,4 @@ Plans:
 *Last updated: 2026-02-27*
 *Phase 12 completed: 2026-02-27*
 *Phase 13 completed: 2026-02-27*
+*Phase 14 completed: 2026-02-27*
