@@ -303,7 +303,10 @@ Plans:
   2. When a conversation produces a usable idea, the coach offers to save it to the ideas bank with appropriate tagging
   3. At natural action points ("I think I want to write about this"), the coach bridges to the appropriate structured skill (/coach:write, /coach:hook, etc.)
   4. After extended conversation without concrete output, the coach gently redirects toward saving an idea or starting a structured workflow
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 17-01-PLAN.md -- Create conversational coaching agent, plugin settings, and version bump
 
 ## Milestone 1 Progress
 
@@ -332,7 +335,7 @@ Plans:
 | 14. Hook Calibration | 1/1 | Complete | 2026-02-27 |
 | 15. Write Coaching + Draft Persistence | 1/1 | Complete | 2026-02-27 |
 | 16. Edit Coaching + Engagement | 1/1 | Complete | 2026-02-27 |
-| 17. Conversational Coaching | 0/TBD | Not started | - |
+| 17. Conversational Coaching | 0/1 | Planned | - |
 
 **Milestone 2 Total:** 6 phases, 16 requirements mapped.
 
