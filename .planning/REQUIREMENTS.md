@@ -158,29 +158,29 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FNDS-01 | TBD | Pending |
-| FNDS-02 | TBD | Pending |
-| FNDS-03 | TBD | Pending |
-| RWRK-01 | TBD | Pending |
-| RWRK-02 | TBD | Pending |
-| RWRK-03 | TBD | Pending |
-| RWRK-04 | TBD | Pending |
-| RWRK-05 | TBD | Pending |
-| PRST-01 | TBD | Pending |
-| PRST-02 | TBD | Pending |
-| PRST-03 | TBD | Pending |
-| PRST-04 | TBD | Pending |
-| ENGM-01 | TBD | Pending |
-| ENGM-02 | TBD | Pending |
-| ENGM-03 | TBD | Pending |
-| CONV-01 | TBD | Pending |
+| FNDS-01 | Phase 12: Foundations | Pending |
+| FNDS-02 | Phase 12: Foundations | Pending |
+| FNDS-03 | Phase 12: Foundations | Pending |
+| RWRK-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| RWRK-02 | Phase 16: Edit Coaching + Engagement | Pending |
+| RWRK-03 | Phase 14: Hook Calibration | Pending |
+| RWRK-04 | Phase 13: Idea Coaching + Ideas Bank | Pending |
+| RWRK-05 | Phase 12: Foundations | Pending |
+| PRST-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| PRST-02 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| PRST-03 | Phase 13: Idea Coaching + Ideas Bank | Pending |
+| PRST-04 | Phase 13: Idea Coaching + Ideas Bank | Pending |
+| ENGM-01 | Phase 16: Edit Coaching + Engagement | Pending |
+| ENGM-02 | Phase 14: Hook Calibration | Pending |
+| ENGM-03 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| CONV-01 | Phase 17: Conversational Coaching | Pending |
 
 **Coverage:**
 - Milestone 1 requirements: 23 total (all complete)
 - Milestone 2 requirements: 16 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 16
+- Mapped to phases: 16/16
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-27 after Milestone 2 requirements definition*
+*Last updated: 2026-02-27 -- Milestone 2 traceability complete*

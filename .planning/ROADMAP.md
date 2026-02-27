@@ -1,8 +1,21 @@
 # Roadmap: Redhook Content Coach
 
+## Milestones
+
+### Milestone 1: Plugin Foundation (COMPLETE)
+Built the complete plugin skeleton — brand profiles, content library, hook database, writing/editing/ideation skills, knowledge base, and distribution packaging. Delivered a working tool with 11 skills covering the full content creation workflow.
+
+### Milestone 2: Coaching Experience (CURRENT)
+Rework the core experience from "AI generates drafts" to "AI coaches the author." The coach helps you think, organize, sharpen, and iterate — but you write. New capabilities: ideas bank, saved drafts, engagement coaching, hook calibration, post + comment pairing, and conversational coaching.
+
+### Milestone 3: Community Release
+Submit the plugin to the Claude Community Plugin directory for other creators to discover and use.
+
+---
+
 ## Overview
 
-Redhook Content Coach is a Claude Code skill that eliminates the blank-page problem for a multi-brand content creator. The roadmap moves from filesystem foundation and brand identity through a hook-first writing workflow, editing and coaching loop, knowledge enrichment, and finally ideation and strategy capabilities. Each phase delivers a coherent, usable capability -- the tool gets more valuable at every boundary, starting with "Claude knows my brands" and ending with "Claude coaches my entire content strategy."
+Redhook Content Coach is a Claude Code plugin that acts as a content coach — not a ghostwriter. It knows the user's brands, voice, frameworks, and best-performing content so every session starts with full context. The coach helps authors think, organize, sharpen, and iterate on their own writing. It pushes for engagement — open loops, unresolved tension, hooks that drive comments, and CTAs that convert.
 
 ## Phases
 
@@ -12,20 +25,37 @@ Redhook Content Coach is a Claude Code skill that eliminates the blank-page prob
 
 Decimal phases appear between their surrounding integers in numeric order.
 
+### Milestone 1 (Complete)
+
 - [x] **Phase 1: Foundation** - Project skeleton, CLAUDE.md routing, and brand profiles
-- [x] **Phase 1.1: Brand Management** - INSERTED — /draft:new-brand, /draft:edit-brand, /draft:list-brands skills
+- [x] **Phase 1.1: Brand Management** - INSERTED — brand management skills
 - [x] **Phase 2: Content Library** - Writing samples and best-performing post archives per brand
 - [x] **Phase 3: Hook Database** - Hook template library and proven hooks collection
-- [x] **Phase 4: Core Writing Skill** - /draft:write skill with hook-first flow and platform output
-- [x] **Phase 5: Edit and Critique** - /draft:edit skill with critique mode and guided writing
-- [x] **Phase 6: Hook Skill** - Dedicated /draft:hook browsing, search, and generation skill
+- [x] **Phase 4: Core Writing Skill** - /write skill with hook-first flow and platform output
+- [x] **Phase 5: Edit and Critique** - /edit skill with critique mode and guided writing
+- [x] **Phase 6: Hook Skill** - Dedicated /hook browsing, search, and generation skill
 - [x] **Phase 7: Knowledge Base** - Course frameworks and platform playbooks
-- [x] **Phase 8: Ideation and Strategy** - /draft:idea skill, transcript mining, funnel tagging, repurposing
-- [x] **Phase 9: Plugin Distribution Setup** - Package plugin for Claude Plugin marketplace distribution
-- [ ] **Phase 10: Coach Command Registration** - Fix plugin structure so commands register as /coach:command-name
-- [ ] **Phase 11: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
+- [x] **Phase 8: Ideation and Strategy** - /idea skill, transcript mining, funnel tagging, repurposing
+- [x] **Phase 9: Plugin Distribution Setup** - Package plugin for marketplace distribution
+- [x] **Phase 10: Coach Command Registration** - Plugin registration and command verification
+
+### Milestone 2: Coaching Experience (Current)
+
+- [ ] **Phase 12: Foundations** - Coaching reference files, schema extensions, setup/bootstrap updates, anti-AI-ism guardrails
+- [ ] **Phase 13: Idea Coaching + Ideas Bank** - /coach:idea rework to coaching-first ideation with persistent ideas bank and proactive retrieval
+- [ ] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
+- [ ] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
+- [ ] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
+- [ ] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
+
+### Milestone 3: Community Release
+
+- [ ] **Phase TBD: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
 
 ## Phase Details
+
+<details>
+<summary>Milestone 1 (Phases 1-10) -- Complete</summary>
 
 ### Phase 1: Foundation
 **Goal**: User can invoke Claude Code in the project and it recognizes the content coaching context, knows which brands exist, and navigates a well-structured content directory
@@ -186,38 +216,111 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 10-01-PLAN.md -- Plugin registration, draft-to-coach reference fixes, and git rm deleted files
-- [ ] 10-02-PLAN.md -- User verification that /coach: commands register after restart
+- [x] 10-01-PLAN.md -- Plugin registration, draft-to-coach reference fixes, and git rm deleted files
+- [x] 10-02-PLAN.md -- User verification that commands register after restart
 
-### Phase 11: Community Plugin Submission
-**Goal**: Plugin is submitted and listed in the Claude Community Plugin directory for other creators to discover and use
+</details>
+
+### Phase 12: Foundations
+**Goal**: All coaching methodology, schemas, and bootstrap infrastructure are in place so every subsequent skill rewrite has stable reference files to load and stable schemas to read/write
 **Depends on**: Phase 10
+**Requirements**: FNDS-01, FNDS-02, FNDS-03, RWRK-05
+**Success Criteria** (what must be TRUE):
+  1. Coaching reference files exist (engagement checklist, hook calibration guide, coaching principles with anti-AI-ism pattern list) and any skill can load them on demand by path
+  2. Manifest documents ideas bank schema, extended draft schema (status, coaching history, source_idea backlink), and all new frontmatter fields
+  3. /coach:setup and /coach:new-brand create ideas/ and drafts/ directories during bootstrap, and existing brands can be upgraded without data loss
+  4. coaching-principles.md contains an extensible anti-AI-ism pattern list (em dash overuse, "it's not X, it's Y" constructions, and other telltale AI patterns) that all coaching skills reference
+  5. plugin.json version is bumped to 3.0.0
 **Plans**: TBD
 
-Plans:
-- [ ] TBD (run /gsd:plan-phase 11 to break down)
+### Phase 13: Idea Coaching + Ideas Bank
+**Goal**: User can explore and develop content ideas through coached discovery -- the coach asks questions to draw out what the author actually thinks, and ideas persist across sessions for later development
+**Depends on**: Phase 12
+**Requirements**: RWRK-04, PRST-03, PRST-04
+**Success Criteria** (what must be TRUE):
+  1. /coach:idea starts with discovery questions ("What frustrated you this week?" "What did a client say that surprised you?") instead of generating idea lists
+  2. Ideas are saved as markdown files per brand with status tracking (raw, shaped, promoted-to-draft) and the author can browse them by recency, source, or tag
+  3. Coaching skills proactively surface existing ideas at session start -- the author sees relevant past ideas before starting new work
+  4. The coaching interaction model is validated: the coach responds to what the author says, never generates ideas on the author's behalf
+**Plans**: TBD
 
-## Progress
+### Phase 14: Hook Calibration
+**Goal**: User can build hooks collaboratively with the coach -- exploring core tension and emotion, filling in structural templates, and getting calibration feedback on controversy level and emotional register
+**Depends on**: Phase 12
+**Requirements**: RWRK-03, ENGM-02
+**Success Criteria** (what must be TRUE):
+  1. /coach:hook generate mode asks about the core tension and the emotion the author wants to evoke before showing any templates
+  2. The author fills in hook templates themselves; the coach evaluates the result rather than generating completed hooks
+  3. Hook calibration provides a qualitative controversy gauge and emotional driver analysis, then confirms intent with the author ("Is this the register you want for your audience?")
+**Plans**: TBD
 
-**Execution Order:**
-Phases execute in numeric order: 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
-Note: Phases 1.1, 2, 3, 5, and 7 depend only on Phase 1. After Phase 1 completes, they could theoretically run in parallel, but sequential execution is recommended for comprehensive depth.
+### Phase 15: Write Coaching + Draft Persistence
+**Goal**: User writes posts section-by-section with the coach providing phrase-level suggestions and full-post evaluation -- drafts persist across sessions so the author can write the hook today and the body tomorrow
+**Depends on**: Phase 13, Phase 14
+**Requirements**: RWRK-01, PRST-01, PRST-02, ENGM-03
+**Success Criteria** (what must be TRUE):
+  1. /coach:write walks the author through hook, body, and CTA one section at a time -- the author writes each section, the coach evaluates and suggests phrase-level improvements
+  2. The coach asks upfront what emotion the author is going for and the goal of the post, then evaluates coherence, ICP resonance, and alignment to original idea throughout
+  3. Drafts save with lifecycle states (stub, in-progress, review, final) and an append-only coaching history log that captures session context
+  4. At session start, the coach detects in-progress drafts, offers to resume, and restores context from the coaching history without the author re-explaining anything
+  5. When writing a reaction post, the coach helps the author craft both the standalone post AND an authentic comment on the original post
+**Plans**: TBD
+
+### Phase 16: Edit Coaching + Engagement
+**Goal**: User receives question-first critique that teaches engagement techniques -- the coach asks "what were you trying to do here?" before suggesting changes, and coaches on open loops, tension, and CTAs in real time
+**Depends on**: Phase 15
+**Requirements**: RWRK-02, ENGM-01
+**Success Criteria** (what must be TRUE):
+  1. /coach:edit opens with questions about the author's intent before providing any critique -- "What is this post supposed to make the reader feel?" "What action do you want them to take?"
+  2. Critique suggests specific phrase-level alternatives only -- the coach never offers to rewrite full paragraphs or full drafts
+  3. Engagement coaching surfaces during writing and editing: the coach identifies where open loops could be stronger, where tension resolves too early, where the CTA could be more specific
+  4. The author learns engagement techniques through the coaching rather than receiving "engaging" text written for them
+**Plans**: TBD
+
+### Phase 17: Conversational Coaching
+**Goal**: User can have natural coaching conversations outside structured skills -- the coach defaults to questions, saves useful outputs to the ideas bank, and bridges to structured skills when the author is ready to act
+**Depends on**: Phase 16
+**Requirements**: CONV-01
+**Success Criteria** (what must be TRUE):
+  1. The coach defaults to asking questions in open conversation -- it never generates unsolicited content (posts, hooks, outlines)
+  2. When a conversation produces a usable idea, the coach offers to save it to the ideas bank with appropriate tagging
+  3. At natural action points ("I think I want to write about this"), the coach bridges to the appropriate structured skill (/coach:write, /coach:hook, etc.)
+  4. After extended conversation without concrete output, the coach gently redirects toward saving an idea or starting a structured workflow
+**Plans**: TBD
+
+## Milestone 1 Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
-| 1. Foundation | 3/3 | ✓ Complete | 2026-02-26 |
-| 1.1 Brand Management | 2/2 | ✓ Complete | 2026-02-26 |
-| 2. Content Library | 2/2 | ✓ Complete | 2026-02-26 |
-| 3. Hook Database | 2/2 | ✓ Complete | 2026-02-26 |
-| 4. Core Writing Skill | 2/2 | ✓ Complete | 2026-02-26 |
-| 5. Edit and Critique | 2/2 | ✓ Complete | 2026-02-26 |
-| 6. Hook Skill | 1/1 | ✓ Complete | 2026-02-26 |
-| 7. Knowledge Base | 2/2 | ✓ Complete | 2026-02-26 |
-| 8. Ideation and Strategy | 2/2 | ✓ Complete | 2026-02-26 |
-| 9. Plugin Distribution Setup | 3/3 | ✓ Complete | 2026-02-26 |
-| 10. Coach Command Registration | 0/? | Not started | - |
-| 11. Community Plugin Submission | 0/? | Not started | - |
+| 1. Foundation | 3/3 | Complete | 2026-02-26 |
+| 1.1 Brand Management | 2/2 | Complete | 2026-02-26 |
+| 2. Content Library | 2/2 | Complete | 2026-02-26 |
+| 3. Hook Database | 2/2 | Complete | 2026-02-26 |
+| 4. Core Writing Skill | 2/2 | Complete | 2026-02-26 |
+| 5. Edit and Critique | 2/2 | Complete | 2026-02-26 |
+| 6. Hook Skill | 1/1 | Complete | 2026-02-26 |
+| 7. Knowledge Base | 2/2 | Complete | 2026-02-26 |
+| 8. Ideation and Strategy | 2/2 | Complete | 2026-02-26 |
+| 9. Plugin Distribution Setup | 3/3 | Complete | 2026-02-26 |
+| 10. Coach Command Registration | 2/2 | Complete | 2026-02-27 |
+
+**Milestone 1 Total:** 27 plans across 11 phases -- all complete.
+
+## Milestone 2 Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|---------------|--------|-----------|
+| 12. Foundations | 0/TBD | Not started | - |
+| 13. Idea Coaching + Ideas Bank | 0/TBD | Not started | - |
+| 14. Hook Calibration | 0/TBD | Not started | - |
+| 15. Write Coaching + Draft Persistence | 0/TBD | Not started | - |
+| 16. Edit Coaching + Engagement | 0/TBD | Not started | - |
+| 17. Conversational Coaching | 0/TBD | Not started | - |
+
+**Milestone 2 Total:** 6 phases, 16 requirements mapped.
 
 ---
 *Roadmap created: 2026-02-26*
-*Last updated: 2026-02-26 after Phase 8 execution complete*
+*Milestone 1 completed: 2026-02-27*
+*Milestone 2 roadmap created: 2026-02-27*
+*Last updated: 2026-02-27*

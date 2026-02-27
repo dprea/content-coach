@@ -4,21 +4,21 @@
 
 See: .planning/PROJECT.md (updated 2026-02-27)
 
-**Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" — by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience — rework core skills from generation to coaching
+**Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
+**Current focus:** Milestone 2: Coaching Experience -- Phase 12: Foundations
 
 ## Current Position
 
 Milestone: 2 of 3 (Coaching Experience)
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements and roadmap
-Last activity: 2026-02-27 — Milestone 2 started, defining requirements
+Phase: 12 of 17 (Foundations)
+Plan: --
+Status: Ready to plan
+Last activity: 2026-02-27 -- Milestone 2 roadmap created (6 phases, 16 requirements)
 
 Progress:
-- Milestone 1: [██████████] 100% (27/27 plans across 11 phases) ✓
-- Milestone 2: [░░░░░░░░░░] 0% (defining requirements)
-- Milestone 3: Deferred (Community Plugin Submission — after Milestone 2)
+- Milestone 1: [##########] 100% (27/27 plans across 11 phases)
+- Milestone 2: [..........] 0% (0/TBD plans across 6 phases)
+- Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
 
@@ -28,27 +28,6 @@ Progress:
 - Completed: 2026-02-27
 - Delivered: Working plugin with 11 skills, brand management, content library, hook database, writing/editing/ideation skills, knowledge base, distribution packaging, and command registration
 
-## Vision: Milestone 2
-
-Key product insights gathered from user feedback:
-
-**Core philosophy: Coach, don't generate**
-- The tool should NOT generate posts — it should help authors tease out their own ideas
-- Push the author to make writing better, show good vs bad examples
-- Help express ideas by iterating through ways to say something
-- Outline posts collaboratively, don't hand over finished drafts
-- Gauge hook controversy level and emotional driver, confirm author intent
-- Writing stays authentic because the author wrote it
-
-**New capabilities:**
-- Ideas bank — persistent scratch pad for half-formed thoughts and stubs
-- Saved drafts — work-in-progress posts resumable across sessions
-- Brain dump organization — identify separate topics, propose splitting into distinct posts
-- Writer's block prompts — "scroll social media, find a post you disagree with" style prompts
-- Post + comment pairing — write both a post AND a comment on the inspiring post (content + distribution)
-- Engagement coaching — open loops, unresolved tension, comment-driving hooks, effective CTAs
-- Hook calibration — controversy gauge + emotional driver confirmation
-
 ## Accumulated Context
 
 ### Decisions
@@ -56,10 +35,11 @@ Key product insights gathered from user feedback:
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Milestone transition]: Milestone 1 complete — all 27 plans across 11 phases delivered
+- [Milestone transition]: Milestone 1 complete -- all 27 plans across 11 phases delivered
 - [Vision shift]: Core experience changed from "AI generates drafts" to "AI coaches the author"
-- [Namespace]: Local plugin installs don't get namespace prefix — coach: prefix comes from marketplace installation
-- [Community release]: Phase 11 (Community Plugin Submission) deferred to Milestone 3, after coaching rework
+- [Anti-AI-ism]: RWRK-05 (anti-AI-ism guardrails) is cross-cutting -- addressed in Phase 12 foundations as coaching-principles.md, enforced in every subsequent skill rewrite
+- [Retrieval with persistence]: Ideas bank retrieval ships in same phase as persistence (Phase 13), not deferred
+- [Hook before write]: Hook calibration (Phase 14) must precede write rework (Phase 15) because write references calibration behavior
 
 ### Pending Todos
 
@@ -70,15 +50,15 @@ Recent decisions affecting current work:
 ### Roadmap Evolution
 
 - Milestone 1 completed with 11 phases (1, 1.1, 2-10)
-- Milestone 2 created: Coaching Experience — rework skills + add new capabilities
-- Milestone 3 created: Community Release — deferred Phase 11 (Community Plugin Submission)
+- Milestone 2 roadmap: 6 phases (12-17), 16 requirements
+- Milestone 3: Community Release -- deferred Phase 11 (Community Plugin Submission)
 
 ### Blockers/Concerns
 
-None currently — clean milestone transition.
+None currently -- clean milestone transition.
 
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Milestone 1 complete, Milestone 2 vision gathered, ready for /gsd:new-milestone
+Stopped at: Milestone 2 roadmap created, Phase 12 ready to plan
 Resume file: None
