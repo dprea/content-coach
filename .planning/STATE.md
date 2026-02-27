@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Eliminate the friction between "I should write something" and "here's a polished post" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
-**Current focus:** Phase 9: Plugin Distribution Setup (complete)
+**Current focus:** Phase 10: Coach Command Registration (in progress)
 
 ## Current Position
 
-Phase: 9 of 10 (Plugin Distribution Setup)
-Plan: 3 of 3 in current phase
-Status: Phase complete
-Last activity: 2026-02-26 -- Completed Phase 9 execution (plugin manifests, setup skill, distribution docs)
+Phase: 10 of 11 (Coach Command Registration)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-27 -- Completed 10-01-PLAN.md (plugin registration, draft reference cleanup, git cleanup)
 
-Progress: [█████████░] ~96% (24 plans of ~25 total across 10 phases)
+Progress: [█████████░] ~96% (25 plans of ~26 total across 11 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 24
+- Total plans completed: 25
 - Average duration: 2min
-- Total execution time: 51min
+- Total execution time: 53min
 
 **By Phase:**
 
@@ -37,9 +37,10 @@ Progress: [█████████░] ~96% (24 plans of ~25 total across 10
 | 08-ideation-and-strategy | 2 | 4min | 2min |
 | 06-hook-skill | 1 | 2min | 2min |
 | 09-plugin-distribution-setup | 3 | 4min | 1min |
+| 10-coach-command-registration | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 08-02 (2min), 09-03 (1min), 06-01 (2min), 09-02 (2min), 09-01 (1min)
+- Last 5 plans: 09-03 (1min), 06-01 (2min), 09-02 (2min), 09-01 (1min), 10-01 (2min)
 - Trend: Consistent 1-2min execution across skill and content plans
 
 *Updated after each plan completion*
@@ -122,6 +123,8 @@ Recent decisions affecting current work:
 - [08-02]: Mode 1 diversity requirements enforce minimum 2 pillars, 2 stages, 2 frameworks, 2 platforms
 - [08-02]: Mode 2 preserves exact source quotes from transcript in generated ideas for traceability
 - [08-02]: Mode 4 produces full adapted drafts (not outlines) with explicit "not reformatting" instruction
+- [10-01]: enabledPlugins uses directory type with path to plugin root (MEDIUM confidence format -- Plan 02 will test with --plugin-dir fallback)
+- [10-01]: README "draft" references as gerunds/nouns (drafting, drafts, draft as piece of writing) intentionally preserved -- only plugin name/path references changed
 
 ### Pending Todos
 
@@ -133,7 +136,8 @@ Recent decisions affecting current work:
 ### Roadmap Evolution
 
 - Phase 9 added: Plugin Distribution Setup -- package plugin for Claude Plugin marketplace distribution
-- Phase 10 added: Community Plugin Submission -- submit plugin to Claude Community Plugin directory
+- Phase 10 renumbered to 11: Community Plugin Submission -- submit plugin to Claude Community Plugin directory
+- Phase 10 added: Coach Command Registration -- fix plugin structure so commands register as /coach:command-name
 
 ### Blockers/Concerns
 
@@ -142,6 +146,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-26T18:55Z
-Stopped at: Completed Phase 9 execution (plugin distribution setup) -- Phase 9 complete
-Resume file: None (ready for Phase 10 planning)
+Last session: 2026-02-27T18:01Z
+Stopped at: Completed 10-01-PLAN.md (plugin registration, draft reference cleanup, git cleanup)
+Resume file: None (ready for 10-02-PLAN.md)
