@@ -11,13 +11,13 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 
 Milestone: 2 of 3 (Coaching Experience)
 Phase: 12 of 17 (Foundations)
-Plan: 02 of 03 in Phase 12
+Plan: 01 + 02 of 03 in Phase 12
 Status: In progress
-Last activity: 2026-02-27 -- Completed 12-02-PLAN.md (manifest schema extensions)
+Last activity: 2026-02-27 -- Completed 12-01-PLAN.md (coaching reference files)
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [#.........] ~7% (1/3 plans in Phase 12, 5 phases remaining)
+- Milestone 2: [##........] ~13% (2/3 plans in Phase 12, 5 phases remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -63,5 +63,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 12-02-PLAN.md (manifest schema extensions)
+Stopped at: Completed 12-01-PLAN.md (coaching reference files)
 Resume file: None
