@@ -45,7 +45,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 13: Idea Coaching + Ideas Bank** - /coach:idea rework to coaching-first ideation with persistent ideas bank and proactive retrieval
 - [x] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
 - [x] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
-- [ ] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
+- [x] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
 - [ ] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
 
 ### Milestone 3: Community Release
@@ -289,7 +289,10 @@ Plans:
   2. Critique suggests specific phrase-level alternatives only -- the coach never offers to rewrite full paragraphs or full drafts
   3. Engagement coaching surfaces during writing and editing: the coach identifies where open loops could be stronger, where tension resolves too early, where the CTA could be more specific
   4. The author learns engagement techniques through the coaching rather than receiving "engaging" text written for them
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [x] 16-01-PLAN.md -- Rewrite edit/SKILL.md with coaching-first critique, engagement coaching integration, and draft pipeline handoff
 
 ### Phase 17: Conversational Coaching
 **Goal**: User can have natural coaching conversations outside structured skills -- the coach defaults to questions, saves useful outputs to the ideas bank, and bridges to structured skills when the author is ready to act
@@ -328,7 +331,7 @@ Plans:
 | 13. Idea Coaching + Ideas Bank | 1/1 | Complete | 2026-02-27 |
 | 14. Hook Calibration | 1/1 | Complete | 2026-02-27 |
 | 15. Write Coaching + Draft Persistence | 1/1 | Complete | 2026-02-27 |
-| 16. Edit Coaching + Engagement | 0/TBD | Not started | - |
+| 16. Edit Coaching + Engagement | 1/1 | Complete | 2026-02-27 |
 | 17. Conversational Coaching | 0/TBD | Not started | - |
 
 **Milestone 2 Total:** 6 phases, 16 requirements mapped.
@@ -342,3 +345,4 @@ Plans:
 *Phase 13 completed: 2026-02-27*
 *Phase 14 completed: 2026-02-27*
 *Phase 15 completed: 2026-02-27*
+*Phase 16 completed: 2026-02-27*

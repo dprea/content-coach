@@ -64,7 +64,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 ### Coaching Rework
 
 - [x] **RWRK-01**: /coach:write rewritten to coaching mode -- section-by-section (hook, body, CTA), author writes each section. Coach asks upfront what emotion the author is going for and the goal of the post. Coach provides phrase-level suggestions AND full-post evaluation (coherence, alignment to original idea, funnel stage fit if targeted). Coach evaluates whether content will resonate with the ICP -- the ICP is the hero, not the author; the author is the guide. Ensures the ICP is recognized and centered throughout.
-- [ ] **RWRK-02**: /coach:edit rewritten to coaching mode -- question-first critique, removes full-draft rewrite offers, suggests specific phrase-level alternatives only
+- [x] **RWRK-02**: /coach:edit rewritten to coaching mode -- question-first critique, removes full-draft rewrite offers, suggests specific phrase-level alternatives only
 - [x] **RWRK-03**: /coach:hook generate mode reworked to "build a hook together" -- ask about core tension and emotion, show structural templates, author fills in, coach evaluates
 - [x] **RWRK-04**: /coach:idea rewritten to coaching-first ideation -- discovery questions ("What frustrated you this week?") instead of AI-generated idea lists
 - [x] **RWRK-05**: Anti-AI-ism guardrails -- coach flags AI-telling patterns in author's text (em dash overuse, "it's not X, it's Y" constructions, and other trademark AI giveaways) and ensures its own suggestions/templates sound human. Applies to all coaching skills and any content the coach generates or ideates. Extensible pattern list that can grow as new AI-isms are identified.
@@ -78,7 +78,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 ### Engagement & Calibration
 
-- [ ] **ENGM-01**: Engagement coaching -- real-time coaching on open loops, unresolved tension, comment-driving hooks, and CTA specificity during writing and editing
+- [x] **ENGM-01**: Engagement coaching -- real-time coaching on open loops, unresolved tension, comment-driving hooks, and CTA specificity during writing and editing
 - [x] **ENGM-02**: Hook calibration -- qualitative controversy gauge + emotional driver analysis with author intent confirmation ("Is this the register you want?")
 - [x] **ENGM-03**: Post + comment pairing -- when writing a reaction post, coach both the standalone post AND an authentic comment on the original
 
@@ -162,7 +162,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FNDS-02 | Phase 12: Foundations | Complete |
 | FNDS-03 | Phase 12: Foundations | Complete |
 | RWRK-01 | Phase 15: Write Coaching + Draft Persistence | Complete |
-| RWRK-02 | Phase 16: Edit Coaching + Engagement | Pending |
+| RWRK-02 | Phase 16: Edit Coaching + Engagement | Complete |
 | RWRK-03 | Phase 14: Hook Calibration | Complete |
 | RWRK-04 | Phase 13: Idea Coaching + Ideas Bank | Complete |
 | RWRK-05 | Phase 12: Foundations | Complete |
@@ -170,7 +170,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRST-02 | Phase 15: Write Coaching + Draft Persistence | Complete |
 | PRST-03 | Phase 13: Idea Coaching + Ideas Bank | Complete |
 | PRST-04 | Phase 13: Idea Coaching + Ideas Bank | Complete |
-| ENGM-01 | Phase 16: Edit Coaching + Engagement | Pending |
+| ENGM-01 | Phase 16: Edit Coaching + Engagement | Complete |
 | ENGM-02 | Phase 14: Hook Calibration | Complete |
 | ENGM-03 | Phase 15: Write Coaching + Draft Persistence | Complete |
 | CONV-01 | Phase 17: Conversational Coaching | Pending |
@@ -183,4 +183,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-27 -- Phase 15 requirements complete (RWRK-01, PRST-01, PRST-02, ENGM-03)*
+*Last updated: 2026-02-27 -- Phase 16 requirements complete (RWRK-02, ENGM-01)*
