@@ -5,19 +5,19 @@
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience -- Phase 15 complete, ready for Phase 16
+**Current focus:** Milestone 2: Coaching Experience -- Phase 16 complete, ready for Phase 17
 
 ## Current Position
 
 Milestone: 2 of 3 (Coaching Experience)
-Phase: 15 of 17 (Write Coaching + Draft Persistence) -- COMPLETE
-Plan: 01 of 01 in Phase 15 (all complete)
-Status: Phase 15 complete -- verified (17/17 must-haves)
-Last activity: 2026-02-27 -- Completed Phase 15 execution and verification
+Phase: 16 of 17 (Edit Coaching + Engagement) -- COMPLETE
+Plan: 01 of 01 in Phase 16 (all complete)
+Status: Phase 16 complete -- all 25 verification checks passed
+Last activity: 2026-02-27 -- Completed 16-01-PLAN.md
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [########..] ~67% (Phase 12 + 13 + 14 + 15 complete, 2 phases remaining)
+- Milestone 2: [#########.] ~83% (Phase 12 + 13 + 14 + 15 + 16 complete, 1 phase remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -55,6 +55,11 @@ Recent decisions affecting current work:
 - [Light hook coaching in write]: Write skill provides brief calibration (controversy gauge, 2-3 sentences); deep hook work lives in dedicated /coach:hook
 - [Coaching history as summary]: 5-10 lines per session covering intent, per-section notes, and next steps -- scannable, not comprehensive
 - [Voice rules as evaluation criteria]: Same voice knowledge (golden sentences, AI-tells, sentence variation) now evaluates author's writing instead of governing content production
+- [Complete rewrite for edit]: Edit skill required full replacement -- old dual-mode with rubric verdicts could not be incrementally patched to coaching-first
+- [Single mode edit]: Mode 2 (Guided Writing) removed entirely from edit skill -- superseded by /coach:write
+- [Rubric as lens]: critique-rubric.md preserved unchanged but SKILL.md explicitly prevents following its verdict template
+- [Edit updates draft status]: Edit skill may mark pipeline drafts as 'final' to avoid forcing author back to /coach:write
+- [Edit appends coaching history]: Edit sessions logged in draft coaching history for full coaching timeline
 
 ### Pending Todos
 
@@ -75,5 +80,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Phase 15 complete -- verified and committed
+Stopped at: Phase 16 complete -- verified and committed
 Resume file: None
