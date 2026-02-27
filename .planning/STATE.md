@@ -11,13 +11,13 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 
 Milestone: 2 of 3 (Coaching Experience)
 Phase: 12 of 17 (Foundations)
-Plan: --
-Status: Ready to plan
-Last activity: 2026-02-27 -- Milestone 2 roadmap created (6 phases, 16 requirements)
+Plan: 02 of 03 in Phase 12
+Status: In progress
+Last activity: 2026-02-27 -- Completed 12-02-PLAN.md (manifest schema extensions)
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [..........] 0% (0/TBD plans across 6 phases)
+- Milestone 2: [#.........] ~7% (1/3 plans in Phase 12, 5 phases remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -40,6 +40,9 @@ Recent decisions affecting current work:
 - [Anti-AI-ism]: RWRK-05 (anti-AI-ism guardrails) is cross-cutting -- addressed in Phase 12 foundations as coaching-principles.md, enforced in every subsequent skill rewrite
 - [Retrieval with persistence]: Ideas bank retrieval ships in same phase as persistence (Phase 13), not deferred
 - [Hook before write]: Hook calibration (Phase 14) must precede write rework (Phase 15) because write references calibration behavior
+- [Schema versioning]: Manifest bumped from v1 to v2 with idea/draft schemas -- v3 reserved for future extensions
+- [Bidirectional linking]: Ideas link forward to drafts (promoted_to), drafts link back to ideas (source_idea)
+- [Backward compatibility]: Old draft status 'draft' maps to 'in-progress' -- no migration required for existing files
 
 ### Pending Todos
 
@@ -60,5 +63,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Milestone 2 roadmap created, Phase 12 ready to plan
+Stopped at: Completed 12-02-PLAN.md (manifest schema extensions)
 Resume file: None
