@@ -2,31 +2,43 @@
 
 ## What This Is
 
-A Claude Code skill that acts as a content coach, writing assistant, researcher, and editor. It knows the user's brands, voice, frameworks, and best-performing content — so every writing session starts with full context instead of a blank slate. It covers the creative and writing process only; scheduling happens elsewhere.
+A Claude Code plugin that acts as a content coach — not a ghostwriter. It knows the user's brands, voice, frameworks, and best-performing content so every session starts with full context. The coach helps authors think, organize, sharpen, and iterate on their own writing. It never generates posts; it helps the author tease out their ideas so the writing stays authentic. It pushes for engagement — open loops, unresolved tension, hooks that drive comments, and CTAs that convert. It covers the creative and writing process only; scheduling happens elsewhere.
 
 ## Core Value
 
-Eliminate the friction between "I should write something" and "here's a polished post" — by providing an AI coach that already knows your voice, your frameworks, and what works for your audience.
+Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" — by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
 
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+<!-- Shipped in Milestone 1 and confirmed working. -->
+
+- [x] Brand profile storage — brand identity, voice, ICP, tone for 3 brands with split support — *Milestone 1*
+- [x] Brand management skills — /coach:new-brand, /coach:edit-brand, /coach:list-brands — *Milestone 1*
+- [x] Writing sample library — sample posts per brand as voice/style reference — *Milestone 1*
+- [x] Best-performing post archive — top posts per brand with "why it worked" annotations — *Milestone 1*
+- [x] Hook database — fill-in-the-blank templates + proven hooks, browsable and searchable — *Milestone 1*
+- [x] Course framework library — copywriting formulas (PAS/AIDA/BAB), platform playbooks — *Milestone 1*
+- [x] TOFU/MOFU/BOFU tagging — funnel stage tagging and content mix tracking — *Milestone 1*
+- [x] Multi-platform output — LinkedIn long-form + newsletter/email formatting — *Milestone 1*
+- [x] Slash commands — /coach:write, /coach:hook, /coach:edit, /coach:idea + content management skills — *Milestone 1*
+- [x] Basic coaching modes — critique drafts, guided step-by-step writing — *Milestone 1*
+- [x] Plugin distribution setup — plugin.json, marketplace.json, README, setup skill — *Milestone 1*
 
 ### Active
 
-- [ ] Brand profile storage — persist brand identity, voice, ICP, and tone for 3 brands (agency, personal/fractional CTO, freelance dev product) with support for future splits
-- [ ] Writing sample library — store sample posts per brand as voice/style reference
-- [ ] Best-performing post archive — save top posts per brand with notes on why they worked
-- [ ] Hook database — both fill-in-the-blank templates and proven hooks from the user's own content, browsable and searchable
-- [ ] Course framework library — store principles, frameworks, and notes from courses (copywriting formulas like PAS/AIDA, content strategy, platform playbooks) in mixed formats (raw notes, summarized principles, reference docs)
-- [ ] TOFU/MOFU/BOFU tagging — tag posts by funnel stage, track content mix balance across brands, and optimize each post for its target stage
-- [ ] Coaching modes — critique drafts (identify weaknesses, suggest improvements), guide step-by-step writing (hook > body > CTA), and suggest content direction/angles
-- [ ] Multi-platform output — write for LinkedIn (long-form posts, carousels), Twitter/X (threads, short posts), newsletter/email, and video scripts (short-form TikTok/Shorts + long-form YouTube)
-- [ ] Slash commands — `/draft:write`, `/draft:hook`, `/draft:edit` and similar commands for common writing workflows (all skills use `draft:` prefix)
+<!-- Milestone 2: Coaching Experience — rework from generation to coaching -->
+
+- [ ] Coaching rework — rework /coach:write, /coach:edit, /coach:hook, /coach:idea from generation to coaching mode (help authors express their own ideas, never generate for them)
+- [ ] Engagement coaching — push for open loops, unresolved tension, comment-driving hooks, and effective CTAs
+- [ ] Hook calibration — gauge controversy level and emotional driver of a hook, confirm it matches author's intent
+- [ ] Ideas bank — persistent scratch pad for half-formed ideas, stubs, and brain dumps that the author can return to later with full coaching context
+- [ ] Saved drafts — work-in-progress posts saved and resumable across sessions
+- [ ] Brain dump organization — coach identifies separate topics in a brain dump and proposes splitting into distinct posts
+- [ ] Writer's block prompts — actionable prompts like "scroll social media until you find a post you disagree with or have an additional take on" to spark ideas from friction
+- [ ] Post + comment pairing — when writing from a reaction to another post, coach helps write both the post AND a comment on the original (content + distribution in one session)
 - [ ] Conversational coaching — natural language interaction for open-ended creative work beyond structured commands
-- [ ] Writer's block assistance — help generate ideas, suggest angles, pull from hook database, and get past the blank page
 
 ### Out of Scope
 
@@ -59,7 +71,19 @@ Eliminate the friction between "I should write something" and "here's a polished
 | Local filesystem storage | Claude Code skills use filesystem for persistence; no external DB needed | — Pending |
 | Three-brand architecture with split support | Current reality is 3 brands, but personal/CTO may diverge | — Pending |
 | Hook-first content creation flow | Matches user's natural writing process — start from hook, build outward | — Pending |
-| `draft` plugin structure | All skills live under .claude/plugins/draft/ — colon namespace gives /draft:write, /draft:hook, etc. | Implemented |
+| `draft` → `coach` rename | Renamed plugin from "draft" to "coach" — skills are /coach:write, /coach:hook, etc. | ✓ Good |
+| Coach, don't generate | Core experience shifted from AI-generates-drafts to AI-coaches-the-author | — Pending |
+
+## Current Milestone: Milestone 2 — Coaching Experience
+
+**Goal:** Rework the core experience from "AI generates drafts" to "AI coaches the author." Add new capabilities for persistent ideas, saved drafts, brain dump organization, and engagement coaching.
+
+**Target features:**
+- Rework all core skills (write, edit, hook, idea) to coaching mode
+- Engagement coaching and hook calibration
+- Ideas bank + saved drafts + brain dump organization
+- Writer's block prompts and post + comment pairing
+- Conversational coaching for open-ended creative work
 
 ---
-*Last updated: 2026-02-26 after initialization*
+*Last updated: 2026-02-27 after Milestone 2 start*
