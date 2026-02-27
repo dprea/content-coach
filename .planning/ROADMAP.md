@@ -247,7 +247,10 @@ Plans:
   2. Ideas are saved as markdown files per brand with status tracking (raw, shaped, promoted-to-draft) and the author can browse them by recency, source, or tag
   3. Coaching skills proactively surface existing ideas at session start -- the author sees relevant past ideas before starting new work
   4. The coaching interaction model is validated: the coach responds to what the author says, never generates ideas on the author's behalf
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [x] 13-01-PLAN.md -- Coaching-first idea skill rewrite with 3 modes, ideas bank CRUD, and proactive surfacing
 
 ### Phase 14: Hook Calibration
 **Goal**: User can build hooks collaboratively with the coach -- exploring core tension and emotion, filling in structural templates, and getting calibration feedback on controversy level and emotional register
@@ -316,7 +319,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 12. Foundations | 3/3 | Complete | 2026-02-27 |
-| 13. Idea Coaching + Ideas Bank | 0/TBD | Not started | - |
+| 13. Idea Coaching + Ideas Bank | 1/1 | Complete | 2026-02-27 |
 | 14. Hook Calibration | 0/TBD | Not started | - |
 | 15. Write Coaching + Draft Persistence | 0/TBD | Not started | - |
 | 16. Edit Coaching + Engagement | 0/TBD | Not started | - |
@@ -330,3 +333,4 @@ Plans:
 *Milestone 2 roadmap created: 2026-02-27*
 *Last updated: 2026-02-27*
 *Phase 12 completed: 2026-02-27*
+*Phase 13 completed: 2026-02-27*
