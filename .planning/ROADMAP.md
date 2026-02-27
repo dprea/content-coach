@@ -260,7 +260,10 @@ Plans:
   1. /coach:hook generate mode asks about the core tension and the emotion the author wants to evoke before showing any templates
   2. The author fills in hook templates themselves; the coach evaluates the result rather than generating completed hooks
   3. Hook calibration provides a qualitative controversy gauge and emotional driver analysis, then confirms intent with the author ("Is this the register you want for your audience?")
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 14-01-PLAN.md -- Rewrite hook SKILL.md with Build mode (4-phase coaching flow), calibration, and coaching-principles integration
 
 ### Phase 15: Write Coaching + Draft Persistence
 **Goal**: User writes posts section-by-section with the coach providing phrase-level suggestions and full-post evaluation -- drafts persist across sessions so the author can write the hook today and the body tomorrow
