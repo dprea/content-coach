@@ -5,19 +5,19 @@
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience -- Phase 14 complete, ready for Phase 15
+**Current focus:** Milestone 2: Coaching Experience -- Phase 15 Plan 01 complete
 
 ## Current Position
 
 Milestone: 2 of 3 (Coaching Experience)
-Phase: 14 of 17 (Hook Calibration) -- COMPLETE
-Plan: 01 of 01 in Phase 14 (all complete)
-Status: Phase 14 complete -- verified (14/14 must-haves)
-Last activity: 2026-02-27 -- Completed Phase 14 execution and verification
+Phase: 15 of 17 (Write Coaching + Draft Persistence) -- In progress
+Plan: 01 of 01 in Phase 15 (complete)
+Status: Phase 15 Plan 01 complete
+Last activity: 2026-02-27 -- Completed 15-01-PLAN.md
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [######....] ~50% (Phase 12 + 13 + 14 complete, 3 phases remaining)
+- Milestone 2: [#######...] ~67% (Phase 12 + 13 + 14 + 15-01 complete, 2 phases remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -51,6 +51,10 @@ Recent decisions affecting current work:
 - [Build over Generate]: Hook skill Generate mode renamed to Build mode -- signals collaboration, not AI generation
 - [Reflective calibration]: Calibration is reflective (not prescriptive) -- Safe is not worse than Spicy; coach reflects and confirms intent
 - [Anti-generation prohibitions]: 6 explicit NEVER statements in Build mode prevent model from completing templates on author's behalf
+- [Complete rewrite over patch]: Write skill required full replacement -- old Step 5 was generation-first, incremental patches would leave generation assumptions throughout
+- [Light hook coaching in write]: Write skill provides brief calibration (controversy gauge, 2-3 sentences); deep hook work lives in dedicated /coach:hook
+- [Coaching history as summary]: 5-10 lines per session covering intent, per-section notes, and next steps -- scannable, not comprehensive
+- [Voice rules as evaluation criteria]: Same voice knowledge (golden sentences, AI-tells, sentence variation) now evaluates author's writing instead of governing content production
 
 ### Pending Todos
 
@@ -71,5 +75,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Phase 14 complete -- verified and committed
+Stopped at: Completed 15-01-PLAN.md
 Resume file: None
