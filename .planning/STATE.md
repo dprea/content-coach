@@ -5,19 +5,19 @@
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience -- Phase 12 complete, ready for Phase 13
+**Current focus:** Milestone 2: Coaching Experience -- Phase 13 in progress (Plan 01 complete)
 
 ## Current Position
 
 Milestone: 2 of 3 (Coaching Experience)
-Phase: 12 of 17 (Foundations) -- COMPLETE
-Plan: 03 of 03 in Phase 12 (all complete)
-Status: Phase 12 complete
-Last activity: 2026-02-27 -- Completed 12-03-PLAN.md (bootstrap directories)
+Phase: 13 of 17 (Idea Coaching + Ideas Bank) -- In progress
+Plan: 01 of 01 in Phase 13 (complete)
+Status: Phase 13 Plan 01 complete
+Last activity: 2026-02-27 -- Completed 13-01-PLAN.md (coaching-first idea skill rewrite)
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [###.......] ~19% (3/3 plans in Phase 12 complete, 5 phases remaining)
+- Milestone 2: [####......] ~25% (3/3 Phase 12 + 1/1 Phase 13 Plan 01 complete, 4 phases remaining)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -45,6 +45,9 @@ Recent decisions affecting current work:
 - [Backward compatibility]: Old draft status 'draft' maps to 'in-progress' -- no migration required for existing files
 - [Plugin versioning]: Plugin bumped to 3.0.0 for Milestone 2 breaking schema changes (ideas bank, draft lifecycle)
 - [Upgrade pattern]: Setup Step 2.5 provides non-destructive upgrade for existing brands (mkdir -p + conditional .gitkeep)
+- [Mode removal]: Old idea Modes 3 (funnel mix) and 4 (repurpose content) removed from idea skill -- neither fits coaching-first ideation scope. Supporting files remain on disk.
+- [Coaching-first discovery]: Idea skill uses Phase A/B/C/D discovery flow with explicit anti-generation prohibitions to override model defaults
+- [Proactive surfacing]: Ideas bank surfaced at session start (count + 2-3 most recent) before mode selection
 
 ### Pending Todos
 
@@ -65,5 +68,5 @@ None currently -- clean milestone transition.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 12-03-PLAN.md (Phase 12 complete)
+Stopped at: Completed 13-01-PLAN.md (coaching-first idea skill rewrite)
 Resume file: None
