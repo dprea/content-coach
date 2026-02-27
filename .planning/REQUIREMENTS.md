@@ -63,7 +63,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 ### Coaching Rework
 
-- [ ] **RWRK-01**: /coach:write rewritten to coaching mode -- section-by-section (hook, body, CTA), author writes each section. Coach asks upfront what emotion the author is going for and the goal of the post. Coach provides phrase-level suggestions AND full-post evaluation (coherence, alignment to original idea, funnel stage fit if targeted). Coach evaluates whether content will resonate with the ICP -- the ICP is the hero, not the author; the author is the guide. Ensures the ICP is recognized and centered throughout.
+- [x] **RWRK-01**: /coach:write rewritten to coaching mode -- section-by-section (hook, body, CTA), author writes each section. Coach asks upfront what emotion the author is going for and the goal of the post. Coach provides phrase-level suggestions AND full-post evaluation (coherence, alignment to original idea, funnel stage fit if targeted). Coach evaluates whether content will resonate with the ICP -- the ICP is the hero, not the author; the author is the guide. Ensures the ICP is recognized and centered throughout.
 - [ ] **RWRK-02**: /coach:edit rewritten to coaching mode -- question-first critique, removes full-draft rewrite offers, suggests specific phrase-level alternatives only
 - [x] **RWRK-03**: /coach:hook generate mode reworked to "build a hook together" -- ask about core tension and emotion, show structural templates, author fills in, coach evaluates
 - [x] **RWRK-04**: /coach:idea rewritten to coaching-first ideation -- discovery questions ("What frustrated you this week?") instead of AI-generated idea lists
@@ -71,8 +71,8 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 ### Persistence
 
-- [ ] **PRST-01**: Saved drafts with lifecycle states (stub, in-progress, review, final) and coaching history append-only log for session context
-- [ ] **PRST-02**: Draft session resumption -- detect in-progress drafts at session start, offer to resume, restore context from coaching history
+- [x] **PRST-01**: Saved drafts with lifecycle states (stub, in-progress, review, final) and coaching history append-only log for session context
+- [x] **PRST-02**: Draft session resumption -- detect in-progress drafts at session start, offer to resume, restore context from coaching history
 - [x] **PRST-03**: Ideas bank -- per-brand ideas stored as markdown with status tracking (raw, shaped, promoted-to-draft) and source tagging
 - [x] **PRST-04**: Ideas bank retrieval -- proactive surfacing of existing ideas at session start in coaching skills, browsable by recency/source/tag
 
@@ -80,7 +80,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 - [ ] **ENGM-01**: Engagement coaching -- real-time coaching on open loops, unresolved tension, comment-driving hooks, and CTA specificity during writing and editing
 - [x] **ENGM-02**: Hook calibration -- qualitative controversy gauge + emotional driver analysis with author intent confirmation ("Is this the register you want?")
-- [ ] **ENGM-03**: Post + comment pairing -- when writing a reaction post, coach both the standalone post AND an authentic comment on the original
+- [x] **ENGM-03**: Post + comment pairing -- when writing a reaction post, coach both the standalone post AND an authentic comment on the original
 
 ### Conversational
 
@@ -161,18 +161,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FNDS-01 | Phase 12: Foundations | Complete |
 | FNDS-02 | Phase 12: Foundations | Complete |
 | FNDS-03 | Phase 12: Foundations | Complete |
-| RWRK-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| RWRK-01 | Phase 15: Write Coaching + Draft Persistence | Complete |
 | RWRK-02 | Phase 16: Edit Coaching + Engagement | Pending |
 | RWRK-03 | Phase 14: Hook Calibration | Complete |
 | RWRK-04 | Phase 13: Idea Coaching + Ideas Bank | Complete |
 | RWRK-05 | Phase 12: Foundations | Complete |
-| PRST-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
-| PRST-02 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| PRST-01 | Phase 15: Write Coaching + Draft Persistence | Complete |
+| PRST-02 | Phase 15: Write Coaching + Draft Persistence | Complete |
 | PRST-03 | Phase 13: Idea Coaching + Ideas Bank | Complete |
 | PRST-04 | Phase 13: Idea Coaching + Ideas Bank | Complete |
 | ENGM-01 | Phase 16: Edit Coaching + Engagement | Pending |
 | ENGM-02 | Phase 14: Hook Calibration | Complete |
-| ENGM-03 | Phase 15: Write Coaching + Draft Persistence | Pending |
+| ENGM-03 | Phase 15: Write Coaching + Draft Persistence | Complete |
 | CONV-01 | Phase 17: Conversational Coaching | Pending |
 
 **Coverage:**
@@ -183,4 +183,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-27 -- Phase 14 requirements complete (RWRK-03, ENGM-02)*
+*Last updated: 2026-02-27 -- Phase 15 requirements complete (RWRK-01, PRST-01, PRST-02, ENGM-03)*

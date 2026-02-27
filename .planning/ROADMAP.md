@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 12: Foundations** - Coaching reference files, schema extensions, setup/bootstrap updates, anti-AI-ism guardrails
 - [ ] **Phase 13: Idea Coaching + Ideas Bank** - /coach:idea rework to coaching-first ideation with persistent ideas bank and proactive retrieval
 - [x] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
-- [ ] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
+- [x] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
 - [ ] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
 - [ ] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
 
@@ -275,7 +275,10 @@ Plans:
   3. Drafts save with lifecycle states (stub, in-progress, review, final) and an append-only coaching history log that captures session context
   4. At session start, the coach detects in-progress drafts, offers to resume, and restores context from the coaching history without the author re-explaining anything
   5. When writing a reaction post, the coach helps the author craft both the standalone post AND an authentic comment on the original post
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [x] 15-01-PLAN.md -- Rewrite write SKILL.md with coaching-first section-by-section flow, draft persistence, session resumption, and reaction post mode
 
 ### Phase 16: Edit Coaching + Engagement
 **Goal**: User receives question-first critique that teaches engagement techniques -- the coach asks "what were you trying to do here?" before suggesting changes, and coaches on open loops, tension, and CTAs in real time
@@ -324,7 +327,7 @@ Plans:
 | 12. Foundations | 3/3 | Complete | 2026-02-27 |
 | 13. Idea Coaching + Ideas Bank | 1/1 | Complete | 2026-02-27 |
 | 14. Hook Calibration | 1/1 | Complete | 2026-02-27 |
-| 15. Write Coaching + Draft Persistence | 0/TBD | Not started | - |
+| 15. Write Coaching + Draft Persistence | 1/1 | Complete | 2026-02-27 |
 | 16. Edit Coaching + Engagement | 0/TBD | Not started | - |
 | 17. Conversational Coaching | 0/TBD | Not started | - |
 
@@ -338,3 +341,4 @@ Plans:
 *Phase 12 completed: 2026-02-27*
 *Phase 13 completed: 2026-02-27*
 *Phase 14 completed: 2026-02-27*
+*Phase 15 completed: 2026-02-27*
