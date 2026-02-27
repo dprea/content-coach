@@ -41,7 +41,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 ### Milestone 2: Coaching Experience (Current)
 
-- [ ] **Phase 12: Foundations** - Coaching reference files, schema extensions, setup/bootstrap updates, anti-AI-ism guardrails
+- [x] **Phase 12: Foundations** - Coaching reference files, schema extensions, setup/bootstrap updates, anti-AI-ism guardrails
 - [ ] **Phase 13: Idea Coaching + Ideas Bank** - /coach:idea rework to coaching-first ideation with persistent ideas bank and proactive retrieval
 - [ ] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
 - [ ] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
@@ -231,7 +231,12 @@ Plans:
   3. /coach:setup and /coach:new-brand create ideas/ and drafts/ directories during bootstrap, and existing brands can be upgraded without data loss
   4. coaching-principles.md contains an extensible anti-AI-ism pattern list (em dash overuse, "it's not X, it's Y" constructions, and other telltale AI patterns) that all coaching skills reference
   5. plugin.json version is bumped to 3.0.0
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [x] 12-01-PLAN.md -- Coaching reference files (coaching-principles.md, engagement-checklist.md, hook-calibration.md)
+- [x] 12-02-PLAN.md -- Schema extensions and manifest update (ideas bank schema, extended draft schema, version bump to 2)
+- [x] 12-03-PLAN.md -- Setup/new-brand skill updates (ideas/ and drafts/ directories) and plugin.json version bump to 3.0.0
 
 ### Phase 13: Idea Coaching + Ideas Bank
 **Goal**: User can explore and develop content ideas through coached discovery -- the coach asks questions to draw out what the author actually thinks, and ideas persist across sessions for later development
@@ -310,7 +315,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
-| 12. Foundations | 0/TBD | Not started | - |
+| 12. Foundations | 3/3 | Complete | 2026-02-27 |
 | 13. Idea Coaching + Ideas Bank | 0/TBD | Not started | - |
 | 14. Hook Calibration | 0/TBD | Not started | - |
 | 15. Write Coaching + Draft Persistence | 0/TBD | Not started | - |
@@ -324,3 +329,4 @@ Plans:
 *Milestone 1 completed: 2026-02-27*
 *Milestone 2 roadmap created: 2026-02-27*
 *Last updated: 2026-02-27*
+*Phase 12 completed: 2026-02-27*

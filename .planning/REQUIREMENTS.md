@@ -57,9 +57,9 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 ### Foundations
 
-- [ ] **FNDS-01**: Coaching reference files -- engagement checklist, hook calibration guide, and shared coaching principles loaded on demand by skills
-- [ ] **FNDS-02**: Schema extensions -- ideas bank schema, extended draft schema (status, coaching history, source_idea backlink), manifest updates
-- [ ] **FNDS-03**: Setup and new-brand skill updates -- create ideas/ and drafts/ directories during bootstrap; plugin.json version bump to 3.0.0
+- [x] **FNDS-01**: Coaching reference files -- engagement checklist, hook calibration guide, and shared coaching principles loaded on demand by skills
+- [x] **FNDS-02**: Schema extensions -- ideas bank schema, extended draft schema (status, coaching history, source_idea backlink), manifest updates
+- [x] **FNDS-03**: Setup and new-brand skill updates -- create ideas/ and drafts/ directories during bootstrap; plugin.json version bump to 3.0.0
 
 ### Coaching Rework
 
@@ -67,7 +67,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 - [ ] **RWRK-02**: /coach:edit rewritten to coaching mode -- question-first critique, removes full-draft rewrite offers, suggests specific phrase-level alternatives only
 - [ ] **RWRK-03**: /coach:hook generate mode reworked to "build a hook together" -- ask about core tension and emotion, show structural templates, author fills in, coach evaluates
 - [ ] **RWRK-04**: /coach:idea rewritten to coaching-first ideation -- discovery questions ("What frustrated you this week?") instead of AI-generated idea lists
-- [ ] **RWRK-05**: Anti-AI-ism guardrails -- coach flags AI-telling patterns in author's text (em dash overuse, "it's not X, it's Y" constructions, and other trademark AI giveaways) and ensures its own suggestions/templates sound human. Applies to all coaching skills and any content the coach generates or ideates. Extensible pattern list that can grow as new AI-isms are identified.
+- [x] **RWRK-05**: Anti-AI-ism guardrails -- coach flags AI-telling patterns in author's text (em dash overuse, "it's not X, it's Y" constructions, and other trademark AI giveaways) and ensures its own suggestions/templates sound human. Applies to all coaching skills and any content the coach generates or ideates. Extensible pattern list that can grow as new AI-isms are identified.
 
 ### Persistence
 
@@ -158,14 +158,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FNDS-01 | Phase 12: Foundations | Pending |
-| FNDS-02 | Phase 12: Foundations | Pending |
-| FNDS-03 | Phase 12: Foundations | Pending |
+| FNDS-01 | Phase 12: Foundations | Complete |
+| FNDS-02 | Phase 12: Foundations | Complete |
+| FNDS-03 | Phase 12: Foundations | Complete |
 | RWRK-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
 | RWRK-02 | Phase 16: Edit Coaching + Engagement | Pending |
 | RWRK-03 | Phase 14: Hook Calibration | Pending |
 | RWRK-04 | Phase 13: Idea Coaching + Ideas Bank | Pending |
-| RWRK-05 | Phase 12: Foundations | Pending |
+| RWRK-05 | Phase 12: Foundations | Complete |
 | PRST-01 | Phase 15: Write Coaching + Draft Persistence | Pending |
 | PRST-02 | Phase 15: Write Coaching + Draft Persistence | Pending |
 | PRST-03 | Phase 13: Idea Coaching + Ideas Bank | Pending |
