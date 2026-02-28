@@ -1,6 +1,6 @@
 {
   "name": "coach",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts. Install once, bring your own brands.",
   "author": {
     "name": "Dustin Rea"
