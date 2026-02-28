@@ -79,6 +79,7 @@ When you recognize a strong signal:
   title: "{working title -- brief, from the author's words}"
   status: raw
   source: conversation
+  source_detail: "coaching conversation {YYYY-MM-DD}"
   created: {YYYY-MM-DD}
   updated: {YYYY-MM-DD}
   tags: [{relevant tags from the conversation}]

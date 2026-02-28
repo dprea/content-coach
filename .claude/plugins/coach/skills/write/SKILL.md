@@ -229,7 +229,7 @@ Suggest 1-2 phrase-level improvements for the weakest part. Do NOT critique ever
 ## Step 6: CTA coaching
 
 **Pre-coaching context:**
-- Load the appropriate platform guide: Read [linkedin-guide.md](linkedin-guide.md) for LinkedIn, [newsletter-guide.md](newsletter-guide.md) for newsletter
+- Load the appropriate platform guide: Read `.claude/plugins/coach/skills/write/linkedin-guide.md` for LinkedIn, `.claude/plugins/coach/skills/write/newsletter-guide.md` for newsletter
 - Provide platform-appropriate CTA guidance: "LinkedIn CTAs that drive comments are usually a specific question. Newsletter CTAs work best as a clear single action."
 
 "Write your CTA -- how do you want the reader to respond?"
@@ -258,7 +258,7 @@ This is the comprehensive evaluation step. Per-section coaching (Steps 4-6) was 
 
 **1. Assemble the complete piece:**
 - Combine Hook + Body + CTA into the full post
-- Format for platform: load the appropriate guide ([linkedin-guide.md](linkedin-guide.md) or [newsletter-guide.md](newsletter-guide.md)) and apply formatting rules
+- Format for platform: load the appropriate guide (`.claude/plugins/coach/skills/write/linkedin-guide.md` or `.claude/plugins/coach/skills/write/newsletter-guide.md`) and apply formatting rules
 - Verify platform constraints: LinkedIn hook under 210 chars, total under 3,000 chars; Newsletter 600-1,200 words, generate subject line
 
 **2. Load evaluation frameworks:**
