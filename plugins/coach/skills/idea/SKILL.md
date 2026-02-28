@@ -11,7 +11,7 @@ Explore content ideas through coached discovery, mine transcripts for content-ri
 
 ## Step 0: Load coaching principles
 
-Read `.claude/plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
+Read `plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
 
 Key rules to internalize:
 - Default to questions before suggestions

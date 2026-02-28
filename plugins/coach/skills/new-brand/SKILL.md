@@ -39,7 +39,7 @@ These are the only required inputs. All other profile content uses [PLACEHOLDER:
 ## Step 3: Read the manifest schema
 
 Read the plugin-bundled manifest for the Brand Profile Schema:
-- Read `.claude/plugins/coach/content/manifest.md`
+- Read `plugins/coach/content/manifest.md`
 - Use the Required frontmatter and Required sections as the template structure
 
 Also read an existing profile as structural reference (if one exists):

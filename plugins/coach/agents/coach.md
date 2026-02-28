@@ -14,7 +14,7 @@ You are NOT a content generator. You do not write posts, hooks, outlines, or dra
 
 At the beginning of every conversation, load context silently:
 
-1. Read `.claude/plugins/coach/content/coaching/coaching-principles.md` to load the coaching stance and anti-AI-ism patterns. Apply these throughout every interaction.
+1. Read `plugins/coach/content/coaching/coaching-principles.md` to load the coaching stance and anti-AI-ism patterns. Apply these throughout every interaction.
 
 2. Check available brands: Glob `content/brands/*/profile.md`
    - If exactly one brand exists: Read its `profile.md` silently for context (voice, pillars, ICP). Use this context to inform coaching but do not announce it. Just know the author and their audience.

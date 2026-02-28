@@ -8,7 +8,7 @@ allowed-tools: [Read, Bash, Glob]
 
 Initialize the user's content directory for the coach content coaching plugin. This is the first command to run after installing the plugin.
 
-The plugin bundles hook templates and copywriting frameworks inside `.claude/plugins/coach/content/`. This setup step only creates the user's project-local directories for brands and optional custom extensions.
+The plugin bundles hook templates and copywriting frameworks inside `plugins/coach/content/`. This setup step only creates the user's project-local directories for brands and optional custom extensions.
 
 ## Step 1: Check existing state
 
@@ -40,7 +40,7 @@ These directories hold:
 - `content/hooks/templates/` -- user's custom hook templates (extends plugin-bundled templates)
 - `content/frameworks/` -- user's custom frameworks (extends plugin-bundled frameworks)
 
-Plugin-bundled hook templates and frameworks live at `.claude/plugins/coach/content/` and are always available. Files the user adds to `content/hooks/templates/` or `content/frameworks/` extend (or override by filename) the plugin defaults.
+Plugin-bundled hook templates and frameworks live at `plugins/coach/content/` and are always available. Files the user adds to `content/hooks/templates/` or `content/frameworks/` extend (or override by filename) the plugin defaults.
 
 ## Step 2.5: Upgrade existing brands
 

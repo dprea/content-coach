@@ -12,7 +12,7 @@ Browse, search, get random hooks, or build hooks collaboratively with the coach.
 This is a read-only exploration and coaching skill. It does NOT save hooks or start writing flows -- it suggests `/coach:add-proven-hook` and `/coach:write` as next steps.
 
 **Data sources (dual-search -- plugin-bundled + user extensions):**
-- Hook templates (plugin-bundled): `.claude/plugins/coach/content/hooks/templates/*.md` -- generic fill-in-the-blank formulas organized by framework category (one file per category)
+- Hook templates (plugin-bundled): `plugins/coach/content/hooks/templates/*.md` -- generic fill-in-the-blank formulas organized by framework category (one file per category)
 - Hook templates (user extensions): `content/hooks/templates/*.md` -- user's custom templates that extend or override plugin defaults (same filename = override)
 - Proven hooks: `content/brands/{name}/proven-hooks/*.md` -- brand-specific hooks from top-performing content, each with source metadata and "why it worked" annotation
 - Brand profiles: `content/brands/{name}/profile.md` -- voice context for Build mode (golden sentences, tone, vocabulary)
@@ -21,7 +21,7 @@ This is a read-only exploration and coaching skill. It does NOT save hooks or st
 
 ## Step 0: Load coaching principles
 
-Read `.claude/plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
+Read `plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
 
 Key rules to internalize:
 - Default to questions before suggestions
@@ -69,7 +69,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 ## Browse Mode
 
 **1. List categories (dual-search):**
-- Glob both `.claude/plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
+- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
 - Merge results: user file wins on same filename, unique files from both sources included
 - For each file: Read the first 10 lines to extract the H1 title and introductory paragraph (first sentence only)
 - Present as a numbered list: category name + one-line description
@@ -107,7 +107,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 **1. Get the keyword** from the user's message or ask for one.
 
 **2. Search hook templates (dual-search):**
-- Grep the keyword (case-insensitive) across both `.claude/plugins/coach/content/hooks/templates/` and `content/hooks/templates/` (all files)
+- Grep the keyword (case-insensitive) across both `plugins/coach/content/hooks/templates/` and `content/hooks/templates/` (all files)
 - Merge results: if a user file overrides a plugin file (same filename), only search the user file
 - For each match: note which category file it came from
 - Group matches by category
@@ -122,7 +122,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 
 **5. If zero literal matches across both sources:**
 - Do NOT just say "no results"
-- Read the first 10 lines of each template file (Glob both `.claude/plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge, then Read)
+- Read the first 10 lines of each template file (Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge, then Read)
 - Suggest 2-3 categories that are conceptually relevant to the search topic
 - Example: searching "hiring" might not match literally, but pain-point and social-proof categories are relevant to hiring content
 - Offer: "No exact matches for '{keyword}'. These categories might be relevant: **{Category A}** ({why relevant}), **{Category B}** ({why relevant}). Want to browse one?"
@@ -139,7 +139,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 ## Random Mode
 
 **1. Determine source availability:**
-- Templates: always available -- Glob both `.claude/plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge (user overrides plugin on same filename)
+- Templates: always available -- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge (user overrides plugin on same filename)
 - Proven hooks: only if brand provided -- Glob `content/brands/$ARGUMENTS[0]/proven-hooks/*.md`
 
 **2. Two-stage random selection (CRITICAL for fair representation):**
@@ -179,7 +179,7 @@ Accept 1-2 answers before proceeding. Do NOT require answers to both questions. 
 
 **2. Load hook-calibration.md** (if not already loaded):
 
-Read `.claude/plugins/coach/content/coaching/hook-calibration.md`
+Read `plugins/coach/content/coaching/hook-calibration.md`
 
 **3. Evaluate the hook on two dimensions:**
 
@@ -266,7 +266,7 @@ CRITICAL: No templates shown until the author has articulated their intent.
 - If no brand: proceed without voice context, and suggest re-running with a brand for voice-customized coaching
 
 **2. Discover templates (dual-search -- MUST preserve this pattern):**
-- Glob both `.claude/plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
+- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
 - Merge results: user file wins on same filename, unique files from both sources included
 - Read the first 10 lines of each category file to get intro paragraphs
 
@@ -332,9 +332,9 @@ Calibration is NOT optional in Build mode. It is the core value proposition. Eve
 
 **1. Load hook-calibration.md** (if not already loaded):
 
-Read `.claude/plugins/coach/content/coaching/hook-calibration.md`
+Read `plugins/coach/content/coaching/hook-calibration.md`
 
-Also reference `.claude/plugins/coach/content/coaching/engagement-checklist.md` for open loop and tension evaluation criteria when relevant to the hook being calibrated.
+Also reference `plugins/coach/content/coaching/engagement-checklist.md` for open loop and tension evaluation criteria when relevant to the hook being calibrated.
 
 **2. Evaluate the author's hook on two dimensions:**
 
@@ -405,7 +405,7 @@ When a brand has no proven hooks (common for new brands):
 - Do NOT require a brand argument for template-only operations (browse templates, search templates, random template). Brand is optional.
 - Do NOT add "save this hook" logic. Saving is `/coach:add-proven-hook`'s job. Suggest it, do not duplicate it.
 - Do NOT include "now write a post with this hook" workflow. Writing is `/coach:write`'s job. Suggest it, do not start it.
-- Do NOT hardcode category names. Always discover categories via dual-search Glob (`.claude/plugins/coach/content/hooks/templates/*.md` + `content/hooks/templates/*.md`). New template files must auto-appear.
+- Do NOT hardcode category names. Always discover categories via dual-search Glob (`plugins/coach/content/hooks/templates/*.md` + `content/hooks/templates/*.md`). New template files must auto-appear.
 - Do NOT hardcode brand names. Always discover brands via Glob `content/brands/*/profile.md`.
 - Do NOT show the mode selection menu if the user has already stated their intent. Reread their message before presenting options.
 - Do NOT read all proven hook files to count or summarize them during Step 1. Only access proven hooks when a specific mode needs them.

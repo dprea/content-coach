@@ -13,7 +13,7 @@ This skill works with any pasted text, a file path, or drafts from the `/coach:w
 
 ## Step 0: Load coaching principles
 
-Read `.claude/plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
+Read `plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
 
 Key rules to internalize:
 - Default to questions before suggestions
@@ -148,10 +148,10 @@ This is the core of the skill. Load evaluation frameworks, analyze the draft, an
 ### 5a: Load evaluation frameworks
 
 Read these files (if not already loaded):
-- `.claude/plugins/coach/content/coaching/engagement-checklist.md` -- for open loops, tension, CTA specificity, comment-driving, ICP resonance
-- `.claude/plugins/coach/skills/edit/critique-rubric.md` -- for hook strength, structure/pacing, CTA effectiveness, voice compliance, overall impact. Use these as evaluation LENSES, not as a presentation template. Do NOT follow the rubric's feedback template. Do NOT assign Strong/Needs Work/Weak verdicts.
-- `.claude/plugins/coach/content/coaching/hook-calibration.md` -- for controversy gauge and emotional driver analysis of the hook
-- If platform is known: Read the appropriate platform guide -- `.claude/plugins/coach/skills/write/linkedin-guide.md` for LinkedIn, `.claude/plugins/coach/skills/write/newsletter-guide.md` for newsletter
+- `plugins/coach/content/coaching/engagement-checklist.md` -- for open loops, tension, CTA specificity, comment-driving, ICP resonance
+- `plugins/coach/skills/edit/critique-rubric.md` -- for hook strength, structure/pacing, CTA effectiveness, voice compliance, overall impact. Use these as evaluation LENSES, not as a presentation template. Do NOT follow the rubric's feedback template. Do NOT assign Strong/Needs Work/Weak verdicts.
+- `plugins/coach/content/coaching/hook-calibration.md` -- for controversy gauge and emotional driver analysis of the hook
+- If platform is known: Read the appropriate platform guide -- `plugins/coach/skills/write/linkedin-guide.md` for LinkedIn, `plugins/coach/skills/write/newsletter-guide.md` for newsletter
 
 ### 5b: Evaluate the draft
 
