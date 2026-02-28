@@ -1,375 +1,366 @@
-# Milestone 2 Pitfalls: Coaching Rework
+# Milestone 3 Pitfalls: Plugin Distribution
 
-**Domain:** Reworking Claude Code content plugin from generation to coaching mode
+**Domain:** Preparing a Claude Code plugin for public GitHub distribution
 **Researched:** 2026-02-27
-**Confidence:** HIGH (verified against existing codebase + official Claude Code docs) / MEDIUM (ecosystem patterns from multiple sources)
+**Confidence:** HIGH (verified against official Claude Code plugin docs + codebase audit) / MEDIUM (community patterns from multiple GitHub issues)
 
-**Scope:** This document covers pitfalls specific to Milestone 2. Milestone 1 pitfalls (context window saturation, brand voice cross-contamination, CLAUDE.md bloat, template-dependent output, filesystem schema lock-in) are documented in the original PITFALLS.md from 2026-02-26 and remain valid. This document assumes those mitigations are already in place.
+**Scope:** This document covers pitfalls specific to Milestone 3 (public distribution). Milestone 1 pitfalls (context window saturation, brand voice cross-contamination, CLAUDE.md bloat, template-dependent output, filesystem schema lock-in) and Milestone 2 pitfalls (coach that secretly generates, engagement evaluation drift, idea bank scope creep) remain valid but are not repeated here. This document focuses on what goes wrong when taking a working internal plugin and shipping it to strangers.
 
 ---
 
 ## Critical Pitfalls
 
-Mistakes that cause rewrites, break existing functionality, or undermine the core coaching philosophy.
+Mistakes that prevent installation, break the user's first experience, or erode trust before the plugin gets a fair evaluation.
 
-### Pitfall 1: The Coach That Secretly Generates
+### Pitfall 1: Version Drift Between marketplace.json and plugin.json
 
 **What goes wrong:**
-The skill instructions say "coach, don't generate" but the actual behavior is generation with extra steps. The coach asks one question ("What's your topic?") then produces a full draft. Or it offers "suggestions" that are complete paragraphs the user copies verbatim. The user experience is identical to generation mode -- the only difference is a few prompts before the AI writes everything.
+The version in `marketplace.json` says `2.0.0` but `plugin.json` says `3.1.0`. Claude Code uses the `plugin.json` version as the authority (it "wins silently" per official docs). This means the marketplace advertises one version while the plugin installs another. Users who check versions see a mismatch and lose trust. Worse, Claude Code's update detection uses the version to determine cache paths -- if the marketplace version and the installed version disagree, update behavior becomes unpredictable.
+
+This is already present in the current codebase: `marketplace.json` declares version `2.0.0` while `plugin.json` declares `3.1.0`.
 
 **Why it happens:**
-LLMs default to generating text. That is what they are trained to do. When a skill says "help the user write" and the user says "I want to write about hiring," the model's strongest instinct is to write about hiring. Coaching requires the model to resist its primary behavior -- asking questions, reflecting back ideas, offering alternatives -- instead of doing the thing it is most capable of doing. Without extremely explicit anti-generation guardrails, the model drifts back to generation within 2-3 turns of conversation.
-
-The existing `/coach:write` skill has a 7-step generation workflow (hook selection, body drafting, voice polishing, platform formatting). Rewriting the instructions is not enough. The workflow shape itself must change from "steps that produce a draft" to "steps that help the author produce a draft."
+During development, plugin.json gets bumped with each feature change, but marketplace.json is updated less frequently -- it feels like "distribution metadata" rather than "plugin metadata." The official docs warn about this: "When possible, avoid setting the version in both places. The plugin manifest always wins silently, which can cause the marketplace version to be ignored."
 
 **How to avoid:**
-- Define an explicit behavioral contract in each skill: "You MUST NOT write sentences the author did not write or approve. Your output is questions, reflections, examples of what good looks like, and targeted suggestions for specific phrases the author has already written."
-- Structure the coaching flow around the author's text, not the AI's text. Every step should begin with the author writing something, and the coach responding to what was written.
-- Include concrete anti-generation examples in the skill instructions: "BAD: Here's a draft for you... GOOD: Your second paragraph says X -- what if you tried leading with the specific number instead of the general claim?"
-- Test by running the skill and counting who wrote more words -- the coach or the author. If the coach wrote more, the skill is generating, not coaching.
-- The `/coach:edit` skill's "anti-ghostwriting rule" (line 184-189) is a good seed pattern but needs to be the dominant instruction, not a subsection.
+- For relative-path plugins (which this is -- `"source": "./coach"`), set the version ONLY in `marketplace.json`, not in `plugin.json`. The official docs recommend this exact approach: "For relative-path plugins, set the version in the marketplace entry."
+- Alternatively, if keeping version in both places, add a pre-commit check or pre-release checklist item that verifies both files show the same version.
+- Document in CONTRIBUTING.md or a release checklist: "When bumping version, update BOTH marketplace.json and plugin.json."
 
 **Warning signs:**
-- Users copy-paste the coach's "suggestions" as-is without modification
-- The coach produces paragraphs rather than questions or targeted phrase-level feedback
-- Session transcripts show the coach writing 3x more text than the user
-- The user never types original sentences -- only approves/rejects AI output
+- `marketplace.json` version and `plugin.json` version disagree (grep for `"version"` in both files)
+- CHANGELOG.md entries that don't correspond to either version number
+- Users reporting "I installed 2.0.0 but it says 3.1.0"
 
-**Phase to address:**
-The very first phase of Milestone 2. This is the foundational behavior change. Every subsequent feature (engagement coaching, hook calibration, brain dump parsing) depends on the coaching interaction model being correct. If this is wrong, everything built on top is wrong.
+**Phase to address:** Metadata Cleanup (first phase -- this blocks all testing)
 
 ---
 
-### Pitfall 2: Breaking Working Skills During Rework
+### Pitfall 2: PLACEHOLDER Text Ships to Production
 
 **What goes wrong:**
-The 11 existing skills work. Reworking `/coach:write`, `/coach:edit`, `/coach:hook`, and `/coach:idea` for coaching mode introduces regressions: skills that used to load brand context correctly now fail, cross-skill references break (e.g., `/coach:write` suggesting `/coach:add-sample` at the end), or the skill-to-skill handoff flow degrades. The new coaching logic consumes more context tokens, pushing out brand voice and hook database content that previously fit. Users lose trust because features they relied on stop working.
+Users clone the repo and see `[PLACEHOLDER: OWNER/coach-plugin]` in the README Quick Start section. They don't know what to replace it with. The LICENSE says `[PLACEHOLDER: year] [PLACEHOLDER: author name]`, which makes the legal status ambiguous. The CHANGELOG says `[PLACEHOLDER: release date YYYY-MM-DD]` for v1.0.0, which signals the project isn't actually released.
+
+Current count of PLACEHOLDER instances in distribution files:
+- `README.md`: 3 occurrences (lines 9, 24, 112) -- all for GitHub repo URL
+- `LICENSE`: 2 occurrences (line 3) -- year and author name
+- `CHANGELOG.md`: 1 occurrence (line 26) -- v1.0.0 release date
 
 **Why it happens:**
-The existing skills have interconnected behaviors: `/coach:write` references hook templates, loads brand profiles, suggests `/coach:edit` and `/coach:add-sample` as next steps. `/coach:idea` generates ideas that feed into `/coach:write`. Each skill loads supporting files (linkedin-guide.md, critique-rubric.md, funnel-taxonomy.md) at specific workflow steps. Rewriting the core workflow in these skills can silently break any of these connections.
-
-Additionally, coaching mode skills tend to be longer and more complex than generation mode skills because they need to specify interaction patterns, not just output formats. The official recommendation is to keep SKILL.md under 500 lines. The current `/coach:write` is 217 lines; adding coaching interaction patterns, anti-generation rules, brain dump parsing, and engagement coaching could easily double or triple this.
+PLACEHOLDERs are a good development practice -- they mark decisions that haven't been made yet. The problem is when the transition from "development" to "distribution" doesn't include a sweep for PLACEHOLDERs. Authors know what the placeholders should be (they use the plugin daily) so they stop noticing them.
 
 **How to avoid:**
-- Document every cross-skill reference before starting rewrites. Map which skills reference which other skills, which supporting files they load, and which next-step suggestions they offer.
-- Rewrite one skill at a time. Complete the rewrite, test it in isolation, test its cross-skill references, then move to the next.
-- Preserve the existing skill structure (step numbering, supporting file references) as much as possible. Change what happens within steps, not the step structure itself.
-- Keep a copy of the pre-rework SKILL.md files. If a regression appears, diff the old and new versions to find what changed.
-- After each skill rewrite, run through the full user journey: invoke the skill, complete a coaching session, verify next-step suggestions work, verify brand context loads correctly, verify supporting files are referenced correctly.
+- Run `grep -r "PLACEHOLDER" .` before every release. Zero results is the only passing condition.
+- Replace all PLACEHOLDERs in the first distribution phase, before any other documentation work.
+- For the LICENSE: `Copyright (c) 2026 Dustin Rea` (use actual year and name from plugin.json author field).
+- For the README: Replace with the actual GitHub org/repo once it's created.
+- For the CHANGELOG: Use the actual date when v1.0.0 shipped, or the date of the first public commit.
 
 **Warning signs:**
-- A skill that previously loaded brand context now skips it or errors
-- Cross-skill suggestions at the end of a session point to skills that no longer exist or have changed names
-- SKILL.md files exceed 500 lines after adding coaching logic
-- `/context` shows warnings about excluded skills due to description budget overflow
+- `grep -ri "placeholder\|TODO\|FIXME\|TBD\|XXX" *.md LICENSE` returns any results
+- README Quick Start instructions cannot be followed verbatim by a stranger
+- LICENSE file has template markers
 
-**Phase to address:**
-Every phase that rewrites an existing skill. This is not a one-phase concern -- it is a discipline that applies throughout Milestone 2. Consider a dedicated verification step after each skill rewrite.
+**Phase to address:** Metadata Cleanup (first phase -- legal and identity files)
 
 ---
 
-### Pitfall 3: Coaching Becomes Interrogation
+### Pitfall 3: No .gitignore Exposes Internal and User Files
 
 **What goes wrong:**
-The coach asks too many questions before the author can start writing. "What's your topic? Who is your audience? What funnel stage? What platform? What hook framework? What's the controversy level? What emotional driver?" The author came in wanting to write a post about a bad hiring experience, and the coach has asked 8 questions before any writing happens. The user abandons the tool and writes their post directly.
+The repository currently has NO `.gitignore` file. When users clone and start using the plugin, their brand profiles, writing samples, drafts, and ideas will show up as untracked files. If they commit carelessly, they publish their private content. If the original author pushes without a `.gitignore`, `.DS_Store`, `.planning/`, and other development artifacts ship with the plugin.
+
+For a plugin that stores personal brand voice data, writing samples, and drafts in a `content/` directory, this is a privacy and usability issue, not just a housekeeping one.
 
 **Why it happens:**
-Coaching tools over-index on "understanding the user's intent" before providing any value. Each new Milestone 2 feature (engagement coaching, hook calibration, brain dump parsing) adds its own upfront questions. The existing skills already ask for brand and platform. Stacking coaching questions on top of configuration questions creates an interrogation.
-
-The user's stated workflow is hook-first: start from a hook or idea and build outward. Coaching should follow this natural process, not front-load a requirements-gathering phase.
+The repo started as a personal project where the author IS the only user. A `.gitignore` wasn't needed because the author knew what to commit. Distribution changes the audience: strangers need guardrails.
 
 **How to avoid:**
-- The coach should do useful work within the first 1-2 exchanges. If the user says "I want to write about a bad hiring experience," the coach's first response should be a coaching response ("What specifically went wrong? Was it a process failure or a people failure? That distinction shapes the hook.") -- not a configuration question.
-- Move all configuration to progressive disclosure: default to last-used brand and platform, infer funnel stage from the topic, defer hook calibration until a hook actually exists to calibrate.
-- Engagement coaching, hook calibration, and brain dump parsing should activate based on context, not upfront selection. If the user dumps multiple topics, the coach recognizes it and offers to split. If the user shares a hook, the coach evaluates its controversy level. The user never "selects engagement coaching mode."
-- Cap the pre-writing question count at 2 maximum (brand if ambiguous, one clarifying question about the idea).
+- Create a `.gitignore` that excludes at minimum:
+  - `.DS_Store` and OS files
+  - `.planning/` (internal development artifacts)
+  - `content/brands/` (user-specific data -- should NOT be in the plugin distribution repo)
+  - Any editor/IDE files
+- Decide the distribution boundary: what ships with the plugin vs. what users create. The plugin ships `.claude/plugins/coach/` (code) but NOT `content/brands/` (data).
+- Consider whether the distribution repo should be a separate repo from the author's working project, or if `.gitignore` is sufficient to separate concerns.
 
 **Warning signs:**
-- Users type "just let me write" or skip prompts
-- The average number of turns before the user writes original text exceeds 4
-- Users start providing minimal single-word answers to coach questions
-- Adoption drops after the coaching rework
+- No `.gitignore` in root (current state)
+- `git status` shows `.DS_Store` as untracked (current state)
+- `.planning/` directory would ship with clone
+- User data directories are tracked in the distribution repo
 
-**Phase to address:**
-The phase that reworks each core skill. The interaction design must be validated for each skill individually. Also relevant to brain dump parsing (which must avoid "tell me more about each topic" loops).
+**Phase to address:** Metadata Cleanup (first phase -- must exist before first public push)
 
 ---
 
-### Pitfall 4: Ideas Bank and Drafts Become a Graveyard
+### Pitfall 4: Plugin Name Collides with Marketplace Name
 
 **What goes wrong:**
-The ideas bank and saved drafts features are built but no retrieval or resurfacing mechanism exists. Users dump ideas into `content/brands/{name}/ideas/` and save drafts to `content/brands/{name}/drafts/`, but these files are never presented again. The coach never says "You have 3 unfinished drafts for this brand" or "Here's an idea you saved last week that relates to what you're talking about." The filesystem fills with abandoned stubs that add context overhead without providing value.
+If the `name` field in `plugin.json` matches the marketplace name in `marketplace.json`, installation fails on Linux systems with a cryptic `EXDEV: cross-device link not permitted` error. This happens because Claude Code stages files at `cache/<plugin-name>` then moves them to `cache/<marketplace>/<plugin>/<version>`. When the names match, the destination becomes nested inside the staging directory, triggering a cross-filesystem rename that fails on Linux tmpfs.
+
+Currently: `plugin.json` name is `"coach"` and `marketplace.json` name is `"content-coach"`. These are different, so this pitfall is NOT currently triggered. But it is a landmine for the future if either name changes.
 
 **Why it happens:**
-Building "save" is much easier than building "resurface." Saving an idea is a Write operation. Resurfacing relevant ideas requires: reading the ideas directory, evaluating relevance to the current conversation, deciding when to surface them without being annoying, and presenting them in a useful format. Most implementations build the save path and defer the retrieval path indefinitely.
-
-Additionally, Claude Code sessions are stateless between sessions. The coach does not automatically know what ideas or drafts exist unless the skill explicitly reads the filesystem at the start of a session. Without proactive retrieval in the skill instructions, saved content is invisible.
+This is a documented Claude Code bug (GitHub issue #24389). There is no validation or helpful error message -- it silently fails. Plugin authors who test only on macOS (where tmp and home are on the same filesystem) never encounter it.
 
 **How to avoid:**
-- Build retrieval and resurfacing at the same time as persistence. If a phase adds "save ideas," that same phase must add "surface relevant ideas when starting a new coaching session."
-- Add a session-start step to coaching skills: "Before starting, check for existing ideas and drafts for this brand. If any exist, summarize them briefly: 'You have N ideas and M drafts saved. Want to work on one of those, or start fresh?'"
-- Implement a lightweight index or summary mechanism. Rather than reading every idea file on every session start, maintain a `_index.md` file in each ideas/drafts directory that lists titles and dates. The coach reads the index (small), not every idea file (potentially large).
-- Define lifecycle states for ideas and drafts: `stub` (raw idea), `developing` (actively being coached), `ready` (ready for publishing), `published` (done). Surface `stub` and `developing` items; archive `published` ones.
+- Verify that `plugin.json` `name` and `marketplace.json` `name` are different strings. They are currently (`coach` vs `content-coach`) -- do not change them to match.
+- Add this as a release checklist item: "Confirm plugin name !== marketplace name."
+- Test installation on Linux (or at least document this known platform issue).
 
 **Warning signs:**
-- Ideas directory grows but ideas are never referenced in coaching sessions
-- Users forget what ideas they saved
-- `/coach:idea` generates new ideas without checking if related ideas already exist
-- Draft files accumulate with `status: draft` frontmatter and never progress
+- `plugin.json` `name` field equals `marketplace.json` `name` field
+- Installation reports succeed on macOS but fail on Linux
+- Users report EXDEV errors
 
-**Phase to address:**
-The phase that implements ideas bank and saved drafts. Retrieval must be in the same phase as persistence -- not a "future enhancement."
+**Phase to address:** Validation (verify during end-to-end testing phase)
 
 ---
 
-### Pitfall 5: Brain Dump Parsing Produces Wrong Splits
+### Pitfall 5: README Describes Install Flow That Doesn't Work
 
 **What goes wrong:**
-The coach parses a brain dump and splits it into separate post topics, but the splits are wrong. Related ideas get separated into different posts, or distinct ideas get merged into one. The user spends more time correcting the coach's splits than they would have spent organizing manually. Worse, the user accepts bad splits, writes separate posts, and realizes mid-draft that two posts should have been one.
+The Quick Start section instructs users to run `/plugin marketplace add [PLACEHOLDER: OWNER/coach-plugin]` followed by `/plugin install coach@content-coach`. But this flow has never been tested end-to-end from a fresh clone. Possible failures include:
+- The marketplace.json path structure is wrong for GitHub-hosted distribution
+- The `source: "./coach"` relative path doesn't resolve after GitHub clone
+- The plugin directory structure doesn't match what Claude Code expects after caching
+- Permissions or file references break when the plugin is copied to `~/.claude/plugins/cache/`
+
+A README that shows an install flow nobody has actually run is worse than no README -- it wastes the user's first impression on an error they can't diagnose.
 
 **Why it happens:**
-Brain dumps are inherently ambiguous. When a user writes "I spent 3 hours interviewing someone who didn't know basic SQL and then my manager told me we need to lower the hiring bar because we're behind on headcount," there are at least three possible post topics: the interview experience, the SQL skills gap, the tension between quality and speed. An LLM will split these based on surface-level topic boundaries, but the user may see them as a single narrative.
-
-The fundamental challenge: topic splitting requires understanding the user's intent, not just the text's semantics. The same brain dump from two different authors might split differently based on their content strategy, audience, and personal perspective.
+The author develops and tests the plugin locally (it's already in their `.claude/plugins/`). They never go through the actual install-from-GitHub flow because the plugin is already installed. The README describes the intended flow, not the verified flow.
 
 **How to avoid:**
-- Never auto-split. Present the proposed splits to the user and ask for confirmation: "I see three possible posts here: (1) The interview story, (2) The SQL skills gap, (3) Quality vs speed tension. Does that match what you're thinking, or should some of these stay together?"
-- Allow the user to re-merge proposed splits or split further. The coach's initial parse is a suggestion, not a decision.
-- Anchor splits to the brand's content pillars when available. If the user has defined content pillars in their profile, use those as splitting guides: "This brain dump touches your 'hiring' and 'engineering culture' pillars -- want to split along those lines?"
-- Keep the original brain dump intact. Save it as a single file with proposed splits as annotations (headers, comments), not as pre-separated files. The user can split into separate files when they choose to develop a specific post.
+- Before publishing: clone the repo to a fresh directory (or a different machine), follow the README instructions step by step, and verify every command works.
+- Test both flows: `marketplace add` from GitHub URL, AND local testing from a clone.
+- Document the exact marketplace add command with the real GitHub URL (not a placeholder).
+- Run `claude plugin validate .` from the repo root to catch structural issues.
+- After install, verify all 11 skills are available and load correctly.
 
 **Warning signs:**
-- User frequently merges topics the coach split apart
-- User says "no, those are the same post" repeatedly
-- Brain dump files are saved as pre-split individual topics without user confirmation
-- The coach cannot explain why it chose to split at a particular boundary
+- README Quick Start has never been executed by anyone except the author
+- Install commands contain placeholders
+- No record of end-to-end install testing
+- `claude plugin validate .` has never been run against the repo
 
-**Phase to address:**
-The phase that implements brain dump organization. This needs careful UX design, not just NLP parsing. The interaction pattern matters more than the splitting algorithm.
+**Phase to address:** Validation (dedicated end-to-end testing phase after all cleanup is done)
 
 ---
 
 ## Moderate Pitfalls
 
-Mistakes that cause delays, rework, or technical debt.
+Mistakes that cause confusion or erode confidence but don't prevent installation.
 
-### Pitfall 6: Engagement Coaching Triggers LinkedIn's Algorithm Penalties
+### Pitfall 6: CHANGELOG Tells a Confusing Version Story
 
 **What goes wrong:**
-The engagement coaching pushes for techniques that LinkedIn's 2026 algorithm actively penalizes. Open loops, controversy hooks, and comment-driving CTAs were effective in 2024-2025 but LinkedIn's "authenticity update" (March 2025) and subsequent Depth Score algorithm (2026) now penalize engagement bait by up to 60%. The coach teaches tactics that hurt the user's reach.
+The CHANGELOG shows v1.0.0 (with a placeholder date) and v2.0.0 (2026-02-27), but plugin.json says v3.1.0. There are no entries for v3.0.0 or v3.1.0. Users who check the CHANGELOG see a project that apparently hasn't been updated since v2.0.0, even though the plugin reports itself as v3.1.0. This creates a "is this maintained?" signal that discourages adoption.
 
 **Why it happens:**
-Engagement coaching based on pre-2025 content marketing best practices is outdated. The pattern of "create open loops to drive comments" and "use controversy to spark engagement" maps directly to what LinkedIn now classifies as engagement bait via their NLP filter. Phrases like "Comment if you agree," artificially unresolved tension designed to provoke comments, and hooks calibrated for maximum controversy are exactly what the algorithm suppresses.
-
-The user's stated goal -- "push for engagement, open loops, unresolved tension, hooks that drive comments" -- is partially misaligned with current platform dynamics. The coach needs to distinguish between authentic engagement drivers (genuine expertise, specific stories, vulnerable takes) and manipulative engagement bait (manufactured controversy, artificial open loops, forced CTAs).
+Version bumps happened in plugin.json during development, but the CHANGELOG wasn't updated to match. The CHANGELOG was treated as a formal document that only gets updated at "real" milestones, while plugin.json version was bumped more casually.
 
 **How to avoid:**
-- Distinguish between types of engagement coaching. "Authentic engagement" (genuine stories, specific expertise, real vulnerability) still works. "Manufactured engagement" (artificial controversy, engagement bait CTAs, rage-bait hooks) is now penalized.
-- Build engagement coaching around LinkedIn's current Depth Score signals: comment length, conversation threading, time spent reading, saves, and shares. These reward substance over bait.
-- Hook calibration should include a "platform risk" dimension: "This hook is high-controversy. On LinkedIn, this style is currently being flagged as engagement bait. Consider leading with the specific example instead of the provocative claim."
-- Update the LinkedIn playbook (`content/frameworks/playbooks/linkedin.md`) to reflect 2026 algorithm reality. The current playbook's "Last verified" date should be checked and updated.
-- Include a "staleness warning" in engagement coaching: engagement best practices change faster than any other content dimension. Flag coaching advice with dates.
+- Decide on the release version for public distribution (probably v3.1.0 since that's what the plugin currently says, or start fresh at v1.0.0 for the public release).
+- Write CHANGELOG entries for every version the public will see. If consolidating, clearly mark it: "## [3.1.0] - 2026-XX-XX (Initial Public Release)" with all features listed.
+- Going forward: CHANGELOG entry is a required step for every version bump. No version in plugin.json without a corresponding CHANGELOG section.
 
 **Warning signs:**
-- User's reach drops after following engagement coaching advice
-- Coach suggests CTAs that match LinkedIn's known engagement bait patterns ("Comment YES if...")
-- Hook calibration always pushes toward higher controversy without platform-specific caveats
-- Engagement coaching advice is identical regardless of platform (LinkedIn vs newsletter)
+- Version numbers in CHANGELOG don't reach the current plugin.json version
+- Gaps in version sequence without explanation
+- Placeholder dates in any CHANGELOG entry
 
-**Phase to address:**
-The phase that implements engagement coaching and hook calibration. Must include current platform algorithm research, not just generic engagement principles.
+**Phase to address:** Documentation (after metadata cleanup, before validation)
 
 ---
 
-### Pitfall 7: Conversational Coaching Becomes Unbounded Chat
+### Pitfall 7: README Describes the Plugin but Not the User's Journey
 
 **What goes wrong:**
-The conversational coaching feature ("natural language interaction for open-ended creative work") has no structure, so sessions drift. The user and coach chat aimlessly about content ideas without producing anything concrete. After 30 minutes, the user has consumed most of their context window and has nothing to show for it. The session ends with "that was interesting but I didn't get a post out of it."
+The README lists 11 skills, explains the storage model, describes dual-search, and documents the directory structure. What it doesn't do: tell a first-time user what this plugin actually does for them, what the experience feels like, or what to do after `setup` and `new-brand`. The README is a reference manual for someone who already decided to use the plugin, not a pitch for someone evaluating it.
+
+Specific gaps:
+- No "What is this?" section that explains the value proposition in user terms (not technical terms)
+- No example session showing what a coaching interaction looks like
+- No "What you'll need" prerequisites section (do they need Claude Code installed? What version?)
+- No "After setup" guide showing the typical workflow progression: setup, new-brand, add samples, write
+- The development section says "Run any skill directly" but doesn't explain what that means or looks like
 
 **Why it happens:**
-Conversational coaching is the hardest mode to design because it lacks the structure of the other skills. `/coach:write` has steps. `/coach:edit` has a rubric. `/coach:idea` has modes. Conversational coaching is intentionally open-ended, which means the AI's tendency to be agreeable and follow the user's conversational direction goes unchecked. Without guardrails, the conversation meanders.
-
-Context window consumption is a real concern. Claude Code sessions have finite context. Long, unstructured conversations consume tokens rapidly. The existing skills use progressive loading and on-demand file reads specifically to preserve context budget. An unbounded conversation undermines this.
+The author knows what the plugin does because they built it. The README was written from inside-out (here's what exists) rather than outside-in (here's what you get). This is the most common README failure in open source: comprehensive technical documentation that leaves newcomers stranded.
 
 **How to avoid:**
-- Conversational coaching needs invisible structure. The coach should have a mental model of where the conversation is going even if the user does not. After every 3-5 exchanges, the coach should silently check: "Have we produced something concrete (an idea, a hook, a draft section)? If not, nudge toward production."
-- Set a soft time limit in the skill instructions: "After 10 exchanges without producing concrete output (a saved idea, a hook, a draft paragraph), gently redirect: 'We've explored a lot of ground. What's the one idea here you want to capture right now?'"
-- Provide lightweight scaffolding the user can ignore: "I'm hearing three threads: X, Y, Z. Want to pull on one of those?"
-- Save intermediate outputs to the filesystem during conversation. If the user says something interesting, the coach should ask to save it to the ideas bank rather than letting it exist only in conversation context.
+- Add a "What is Coach?" section at the very top that describes the user benefit in one paragraph, before any code or commands.
+- Add a "Prerequisites" section: Claude Code version, terminal requirements, etc.
+- Add a "Your First Session" guide that walks through: install, setup, new-brand, add a sample, write first post. This can be a separate GETTING-STARTED.md linked from the README.
+- Include one concrete example of what a coaching interaction looks like (input/output snippet).
+- Move technical details (dual-search, storage model) below the getting-started content, or into a separate ARCHITECTURE.md for contributors.
 
 **Warning signs:**
-- Sessions last 20+ exchanges without producing any saved output
-- Context window fills during conversational coaching and auto-compaction triggers
-- User reports "good conversation but nothing actionable"
-- Coach agrees with everything the user says without challenging or redirecting
+- A first-time user can't answer "what does this do for me?" from the first screen of the README
+- The README has no section for prerequisites or requirements
+- There's no example of actual plugin usage (not just command names)
+- Skills table lists commands but doesn't show what happens when you run them
 
-**Phase to address:**
-The phase that implements conversational coaching. This is likely the last feature to build because it depends on the ideas bank (for saving conversational output) and the coaching interaction model (for the underlying behavior).
+**Phase to address:** Documentation (dedicated documentation rewrite phase)
 
 ---
 
-### Pitfall 8: Post + Comment Pairing Creates Inauthentic Engagement
+### Pitfall 8: README Language Misrepresents the Plugin's Behavior
 
 **What goes wrong:**
-The post + comment pairing feature (write a post AND a comment on the original inspiring post in one session) produces comments that feel manufactured. The comment reads like a strategic play rather than a genuine reaction because it was composed alongside the post as part of a "content + distribution" workflow. The author's comment on the inspiring post sounds like a trailer for their own post rather than a genuine contribution to the conversation.
+The README uses "generation" language in several places (`"hook selection or generation"`, `"generating a replacement"`, `"generate hooks"`, `"generate content ideas"`), but the plugin was reworked in Milestone 2 to be a coaching tool, not a generation tool. Users who read "generate" expect the plugin to write content for them. When the coaching workflow asks them to write and then provides feedback, they feel the plugin is broken or underpowered.
+
+This expectation mismatch is the single fastest path to a negative first impression.
 
 **Why it happens:**
-When you compose a comment with the explicit goal of distributing your own post, the comment optimizes for self-promotion rather than genuine engagement. This is exactly what LinkedIn's 2026 algorithm detects and penalizes. The "coordinated activity" detection that killed engagement pods also flags patterns where a user consistently comments on posts and then publishes related content within a short window.
-
-The coaching workflow compounds this: if the coach helps draft both the comment and the post, the language and framing will be suspiciously aligned. A genuine comment reacts to someone else's ideas; a manufactured comment sets up your own.
+The README was written during or shortly after Milestone 1 (which was generation-focused). Milestone 2 reworked the skills to be coaching-oriented, but the README wasn't fully updated to reflect the philosophical shift. Some generation language is accurate (hook generation is still a feature), but the overall framing should emphasize coaching.
 
 **How to avoid:**
-- Sequence the workflow correctly. The comment should come first, as a genuine reaction to the inspiring post. The user's own post comes second, as a natural expansion of the reaction. The coach should treat these as separate writing exercises with different goals.
-- Coach the comment as a genuine contribution, not distribution. "What do you actually think about this post? What would you add?" not "How can you comment in a way that drives traffic to your own post?"
-- Do not link the comment and post explicitly. The comment should stand on its own. The post should stand on its own. The user's audience will connect them organically.
-- Consider splitting this into two separate sessions rather than one "pairing" session. The cognitive frame of "I'm writing a comment AND a post" corrupts the comment.
+- Audit every sentence in the README for generation-vs-coaching alignment.
+- Replace "generate" with coaching-appropriate language where the plugin actually coaches: "develop ideas" instead of "generate ideas", "craft hooks with you" instead of "generate hooks".
+- Keep "generate" only where the plugin genuinely generates (if hook generation is still a pure generation step, that's fine to say).
+- The README opening paragraph is good ("acts as a content coach") -- ensure the rest of the file follows through on that framing.
 
 **Warning signs:**
-- Comments read like teasers ("I wrote about this in detail here...")
-- Comment and post use identical phrasing or frameworks
-- The coach drafts the comment rather than coaching the user through it
-- The user treats comments as a distribution channel rather than a conversation
+- `grep -i "generat" README.md` returns results that describe coaching features
+- Skills table descriptions use generation verbs for coaching behaviors
+- Users report "I expected it to write for me"
 
-**Phase to address:**
-The phase that implements post + comment pairing. The interaction design must prioritize comment authenticity over distribution efficiency.
+**Phase to address:** Documentation (README rewrite must align with v2.0 coaching identity)
 
 ---
 
-### Pitfall 9: Context Window Pressure from New Features
+### Pitfall 9: Distribution Repo Ships Development Artifacts
 
 **What goes wrong:**
-Milestone 1 carefully managed context through progressive loading and on-demand file reads. Milestone 2 adds multiple new persistent data sources: ideas bank files, saved draft files, brain dump content, engagement coaching rules, hook calibration logic, and conversational coaching state. Each coaching skill now needs to check for existing ideas, existing drafts, the brain dump backlog, AND the original brand context + hooks + samples. The cumulative context load exceeds what Milestone 1 budgeted for.
+Users clone the repo and find `.planning/` with dozens of phase plans, research documents, summaries, and debug logs. They also find `.claude/settings.local.json` with the author's personal permission settings. These artifacts signal "this is someone's working directory" rather than "this is a polished tool." They also clutter the file tree and confuse users who think these files are part of the plugin.
 
 **Why it happens:**
-Each new feature seems lightweight in isolation. "Check for existing ideas" is one Glob + a few Read operations. "Check for existing drafts" is another Glob + Read. "Load engagement coaching rules" is one supporting file. But when a coaching session needs all of these plus the brand profile, writing samples, hook templates, and platform guide, the total exceeds what fits comfortably in a coaching conversation.
-
-The coaching interaction model itself consumes more context than generation mode because the conversation is longer (multiple back-and-forth exchanges vs one generation step) and the coach's responses include reasoning about the user's writing (which is verbose).
+The development repo and the distribution repo are currently the same repo. All the GSD planning files, phase artifacts, and debug logs are mixed in with the distributable plugin code. This is fine during development but inappropriate for distribution.
 
 **How to avoid:**
-- Apply the same progressive loading discipline from Milestone 1 to all new data sources. The ideas bank index (not full ideas), the drafts index (not full drafts), and engagement rules should load on-demand, not at session start.
-- Design an explicit context budget for coaching sessions. Example: brand profile (always loaded), 1-2 writing samples (loaded on demand), ideas index (loaded on demand), engagement rules (loaded only if the user's draft triggers engagement coaching), hook calibration (loaded only when evaluating a specific hook).
-- Use the `_index.md` pattern for new directories: a lightweight index file that lists titles, dates, and one-line summaries. The coach reads the index and only loads full files when the user selects one.
-- Keep coaching supporting files (engagement rules, hook calibration rubric) under 50 lines each. Distill principles, do not document exhaustively.
+- Option A (recommended): Use `.gitignore` to exclude `.planning/`, `.claude/settings.local.json`, and any other development-only files from the distribution.
+- Option B: Create a separate distribution repo that contains only the distributable files (plugin code, README, LICENSE, CHANGELOG, marketplace.json).
+- Option C: Use a release branch that strips development artifacts.
+- Regardless of approach, audit `git ls-files` before the first public push to verify only distribution-appropriate files are included.
 
 **Warning signs:**
-- `/context` shows warnings about excluded skills after adding new ones
-- Auto-compaction triggers during coaching sessions that previously fit in context
-- The coach "forgets" brand voice mid-session (compaction dropped the voice anchors)
-- Sessions feel slow because Claude is reading many files at startup
+- `.planning/` directory is tracked in git
+- `git ls-files` shows files a user would never need (phase plans, research, debug logs)
+- `.claude/settings.local.json` with author's personal permissions is tracked
+- Users open issues asking "what is .planning/ for?"
 
-**Phase to address:**
-Every phase of Milestone 2. Each phase must validate its context footprint against the total budget. The final phase should do an end-to-end context audit.
+**Phase to address:** Metadata Cleanup (decide distribution boundary before first push)
 
 ---
 
-### Pitfall 10: Skill Proliferation and Discovery Overhead
+### Pitfall 10: No Prerequisites or Compatibility Information
 
 **What goes wrong:**
-Milestone 2 adds new capabilities that need skill access points: ideas bank management, draft management, brain dump parsing, engagement coaching, hook calibration, post + comment pairing, writer's block prompts, and conversational coaching. If each becomes its own skill, the plugin goes from 11 skills to 18-20+. The skill description budget (2% of context window, ~16K characters) fills up. Claude starts excluding skills from context, making some undiscoverable.
+Users try to install the plugin on an older version of Claude Code that doesn't support the marketplace system, or on a Claude Code version where plugin APIs have changed. The README doesn't specify what Claude Code version is required. Since the Claude Code plugin ecosystem is young and evolving rapidly, version compatibility is not something users can assume.
 
 **Why it happens:**
-The natural approach is "new feature = new skill." But the official docs warn: "If you have many skills, they may exceed the character budget. Run `/context` to check for a warning about excluded skills." Each skill needs a description that stays in context so Claude knows when to invoke it. With 20 skills, even short descriptions (100 chars each) consume 2,000 characters of the budget, and realistic descriptions are longer.
+The author always has the latest Claude Code version. They don't think about compatibility because their environment always works.
 
 **How to avoid:**
-- Extend existing skills rather than creating new ones. Ideas bank and saved drafts can be modes within `/coach:idea` or a new `/coach:workspace` skill, not separate skills. Brain dump parsing can be a mode within `/coach:idea`. Engagement coaching and hook calibration can be capabilities within `/coach:edit` and `/coach:hook`.
-- Use the `disable-model-invocation: true` frontmatter for any skills that are only useful when manually invoked, removing them from the auto-discovery budget entirely.
-- Review the total description footprint after adding each new capability. Run `/context` and verify no skills are excluded.
-- Consider consolidating management skills. Currently there are separate skills for add-sample, add-best-post, add-proven-hook, new-brand, edit-brand, list-brands. Some of these could be consolidated into fewer skills with mode selection.
+- Add a "Requirements" section to the README specifying the minimum Claude Code version.
+- Test on the oldest Claude Code version you want to support.
+- If the plugin uses features specific to recent Claude Code versions (marketplace system, agent support, settings.json), document those requirements.
+- Consider adding a version check in the setup skill that warns if the Claude Code version is too old (if such detection is possible).
 
 **Warning signs:**
-- `/context` reports excluded skills
-- Users cannot find new features because Claude does not suggest them
-- The skill list in `/help` is overwhelming
-- Multiple skills have overlapping descriptions (Claude picks the wrong one)
+- README has no mention of Claude Code version requirements
+- Plugin uses features (agents, settings.json, marketplace install) without documenting when those were introduced
+- Users report install failures on older Claude Code versions
 
-**Phase to address:**
-Must be considered in the roadmap phase structure itself. The roadmap should specify which existing skills absorb new capabilities vs which become new skills, keeping the total skill count manageable.
+**Phase to address:** Documentation (add to README and getting-started guide)
 
 ---
 
 ## Minor Pitfalls
 
-Mistakes that cause annoyance but are recoverable.
+Mistakes that cause friction but are quickly resolved.
 
-### Pitfall 11: Writer's Block Prompts That Feel Generic
-
-**What goes wrong:**
-Writer's block prompts ("scroll social media until you find a post you disagree with") are hardcoded and quickly become stale. After the third time seeing the same prompts, the user ignores them. The prompts are not personalized to the brand, the user's content pillars, or their recent writing activity.
-
-**How to avoid:**
-- Store prompts in a supporting file that can be expanded over time, not hardcoded in skill instructions.
-- Personalize prompts using brand context: "Check your {brand} ICP's biggest pain point. What did you learn about it this week?"
-- Rotate prompts -- never show the same one twice in a row. Track which prompts were shown (simple file with last-shown dates).
-- Include prompts that reference the user's own content: "Reread your best-performing post about {topic}. What has changed since you wrote it?"
-
-**Phase to address:** The phase implementing writer's block prompts.
-
----
-
-### Pitfall 12: Hook Calibration Without Calibration Data
+### Pitfall 11: The "10 Frameworks" Count Is Fragile
 
 **What goes wrong:**
-Hook calibration (gauging controversy level and emotional driver) is built as a feature but has no ground truth to calibrate against. The coach says "this hook is a 7/10 on the controversy scale" but that number means nothing without data on how the user's audience actually responds to different controversy levels. The calibration is the AI's opinion, not a calibrated measurement.
+The README says "10 copywriting frameworks" and lists them by name. If a framework is added or removed during a future update, the README count becomes wrong. Users who count and find a mismatch lose confidence in the documentation's accuracy.
+
+**Why it happens:**
+Hard-coded counts in documentation always drift from reality over time. Every content addition requires updating every place that references a count.
 
 **How to avoid:**
-- Frame calibration as qualitative, not quantitative. "This hook is confrontational -- it directly challenges a widely-held belief. Are you comfortable with pushback in the comments?" is more useful than "controversy level: 7/10."
-- Use the user's best-performing posts as calibration anchors. "Your top-performing post for {brand} opened with a contrarian hook at about this level. This one is more provocative. Is that intentional?"
-- Ask the user to rate a few of their own hooks during onboarding to establish a personal baseline. Store this in the brand profile.
-- Do not present calibration as a measurement. Present it as a coaching question: "How much heat do you want from this one?"
+- Either remove specific counts from the README (say "copywriting frameworks" instead of "10 copywriting frameworks") or establish a release checklist that verifies counts match actual file counts.
+- A quick verification: `ls .claude/plugins/coach/content/frameworks/formulas/ | wc -l` should match the stated count.
 
-**Phase to address:** The phase implementing hook calibration.
+**Warning signs:**
+- Counts in README don't match `ls` output for the referenced directories
+- New templates/frameworks are added without updating README
+
+**Phase to address:** Documentation (verify during README rewrite)
 
 ---
 
-### Pitfall 13: Saved Drafts Schema Incompatible with Existing Drafts Directory
+### Pitfall 12: Missing CONTRIBUTING.md for Open Source
 
 **What goes wrong:**
-The current `/coach:write` skill (line 201-217) already saves drafts to `content/brands/{name}/drafts/{slug}.md` with a basic frontmatter schema (`brand`, `platform`, `date`, `topic`, `status: draft`). The Milestone 2 saved drafts feature needs richer metadata: coaching state, last coaching step, related ideas, engagement coaching notes. If the new schema is incompatible with existing draft files, old drafts become unreadable by the new system, or the new system cannot distinguish between Milestone 1 drafts (generated) and Milestone 2 drafts (coached).
+Someone wants to contribute (fix a bug, add a framework, improve a skill) but there's no guidance on how to do it. They don't know: Can they add skills? How should they test? What's the PR process? What file structure to follow? Without contribution guidelines, well-intentioned PRs break the plugin's structure.
+
+**Why it happens:**
+For a solo project, contribution guidelines feel premature. But the act of publishing on GitHub is an implicit invitation to contribute.
 
 **How to avoid:**
-- Extend the existing draft schema additively. New fields (`coaching_step`, `related_ideas`, `engagement_notes`) are optional. Old drafts missing these fields are treated as "uncoached" drafts -- fully valid, just without coaching metadata.
-- Add a `source` field to distinguish provenance: `source: generated` (Milestone 1) vs `source: coached` (Milestone 2). Old files without this field default to `generated`.
-- Update the manifest (`content/manifest.md`) with the extended draft schema before implementing any draft management features.
-- Do not rename or move the existing drafts directory. The path `content/brands/{name}/drafts/` is already established.
+- Create a basic CONTRIBUTING.md covering: how to test locally, plugin directory structure, how to add a skill, how to add a framework/template, PR requirements.
+- Keep it short -- even 20 lines is better than nothing.
+- Link from README: "See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines."
 
-**Phase to address:** The first phase that touches draft persistence. Schema extension must happen before any draft management logic.
+**Warning signs:**
+- No CONTRIBUTING.md file exists
+- README Development section is sparse (current: 4 lines)
+- PRs arrive that break directory conventions
 
----
-
-## Integration Regression Checklist
-
-When rewriting any existing skill, verify these connections still work:
-
-| Connection | How to Test |
-|-----------|-------------|
-| Brand profile loading | Invoke skill with brand argument. Verify profile loads and voice is applied. |
-| Writing samples loading | Invoke skill for a brand with samples. Verify samples are read and referenced. |
-| Best-performing posts loading | Invoke skill for brand with best-posts. Verify they influence output. |
-| Hook template dual-search | Verify both `.claude/plugins/coach/content/hooks/templates/` AND `content/hooks/templates/` are searched, with user files winning on conflict. |
-| Framework dual-search | Same as hooks but for `content/frameworks/`. |
-| Placeholder detection | Invoke skill for a brand with `[PLACEHOLDER:` markers. Verify warning is shown but skill continues. |
-| Cross-skill suggestions | Complete a coaching session. Verify suggested next skills exist and have correct syntax (`/coach:skill-name`). |
-| Platform formatting | If the skill produces formatted output, verify platform-specific guides are loaded correctly. |
-| Voice isolation rules | Verify the skill includes "never mix voices" and suggests `/clear` for brand switching. |
-| Graceful degradation | Invoke skill for a brand with no samples, no proven hooks, no best-posts. Verify skill works with reduced context. |
+**Phase to address:** Documentation (create during documentation phase, low priority)
 
 ---
 
-## Phase-Specific Risk Map
+## Technical Debt Patterns
 
-| Feature Area | Primary Pitfall | Secondary Pitfall | Risk Level |
-|-------------|----------------|-------------------|------------|
-| Coaching rework (write, edit, hook, idea) | #1 (Coach that generates) + #2 (Breaking working skills) | #3 (Interrogation) | HIGH |
-| Ideas bank + saved drafts | #4 (Graveyard without retrieval) | #13 (Schema incompatibility) | MEDIUM |
-| Brain dump parsing | #5 (Wrong splits) | #3 (Interrogation) | MEDIUM |
-| Engagement coaching | #6 (Algorithm penalties) | #9 (Context pressure) | MEDIUM |
-| Hook calibration | #12 (No calibration data) | #6 (Algorithm penalties) | LOW |
-| Post + comment pairing | #8 (Inauthentic engagement) | #6 (Algorithm penalties) | MEDIUM |
-| Writer's block prompts | #11 (Generic prompts) | -- | LOW |
-| Conversational coaching | #7 (Unbounded chat) | #9 (Context pressure) | HIGH |
-| All new features (aggregate) | #10 (Skill proliferation) | #9 (Context pressure) | MEDIUM |
+Shortcuts that seem reasonable but create long-term problems.
 
----
+| Shortcut | Immediate Benefit | Long-term Cost | When Acceptable |
+|----------|-------------------|----------------|-----------------|
+| Version only in plugin.json, not in marketplace.json | One fewer file to update | Users see wrong version in marketplace listing; update detection may misbehave | Never for relative-path plugins (official docs say to set version in marketplace.json only) |
+| Skipping end-to-end install test | Saves 30 minutes per release | First user to install hits the bug you would have caught; trust is lost permanently | Never for initial public release |
+| Hard-coding counts in README | Easy to write, feels comprehensive | Counts drift, documentation becomes unreliable | Acceptable if you verify counts in a release checklist |
+| Keeping .planning/ in distribution | No work required | Signals "unpolished internal project" to every visitor | Never for public distribution |
+| No .gitignore | One fewer file to maintain | User data (brands, samples) may leak into version control; OS files clutter the repo | Never for a repo that stores user-generated content |
+
+## UX Pitfalls
+
+Common user experience mistakes specific to plugin distribution.
+
+| Pitfall | User Impact | Better Approach |
+|---------|-------------|-----------------|
+| Quick Start requires a placeholder replacement before it works | User cannot follow instructions; 50%+ will give up immediately | Ship with the actual GitHub URL or remove the install section until the URL exists |
+| README leads with technical architecture (storage model, dual-search) | User doesn't know what the plugin does or why they should care | Lead with value proposition and usage example; move architecture to a later section or separate doc |
+| No example of what a coaching session looks like | User installs but doesn't understand what "coaching" means in practice | Include a 5-10 line example showing a typical exchange |
+| Development section says "Run any skill directly" | New users don't know what this means or how to do it | Show the actual command: "After cloning, open the directory in Claude Code and run `/coach:setup`" |
+| CHANGELOG stops at v2.0.0 but plugin is v3.1.0 | User thinks the project is abandoned or poorly maintained | Keep CHANGELOG current with every version bump |
+
+## "Looks Done But Isn't" Checklist
+
+Things that appear complete but are missing critical pieces.
+
+- [ ] **README Quick Start:** Appears complete but contains 3 PLACEHOLDERs that make it non-functional -- verify by running each command verbatim
+- [ ] **LICENSE file:** Appears to be MIT but has template markers instead of actual year/author -- verify by reading the copyright line
+- [ ] **CHANGELOG:** Appears to follow Keep a Changelog format but has a placeholder date and is missing 2 version entries -- verify by comparing versions to plugin.json
+- [ ] **marketplace.json:** Appears valid but version (2.0.0) doesn't match plugin.json (3.1.0) -- verify by diffing version fields
+- [ ] **Skills table in README:** Appears to list all skills (11 rows) -- verify by diffing against `ls skills/` output
+- [ ] **Install flow:** Appears documented but has never been tested end-to-end from a fresh clone -- verify by actually doing it
+- [ ] **.gitignore:** Appears unnecessary (no sensitive files committed) but absence means user content directories have no protection -- verify by checking `git status` for OS artifacts
+- [ ] **Plugin directory structure:** Appears correct for local use but may not survive the clone-to-cache pipeline Claude Code uses for installed plugins -- verify by installing from a remote marketplace
 
 ## Recovery Strategies
 
@@ -377,37 +368,55 @@ When pitfalls occur despite prevention, how to recover.
 
 | Pitfall | Recovery Cost | Recovery Steps |
 |---------|---------------|----------------|
-| #1 Coach that generates | MEDIUM | Rewrite skill instructions with stronger anti-generation guardrails. Does not require schema changes, only SKILL.md rewrites. |
-| #2 Breaking working skills | LOW-MEDIUM | Diff against pre-rework SKILL.md. Restore broken connections. Test cross-skill references. |
-| #3 Interrogation | LOW | Remove upfront questions, add progressive disclosure. SKILL.md edit only. |
-| #4 Ideas graveyard | MEDIUM | Build retrieval logic after the fact. Add session-start idea/draft checks to coaching skills. |
-| #5 Wrong brain dump splits | LOW | Change to "propose, don't auto-split" pattern. SKILL.md edit only. |
-| #6 Algorithm penalties | MEDIUM | Update engagement coaching rules and LinkedIn playbook. Requires research into current algorithm. |
-| #7 Unbounded chat | LOW | Add soft structure and redirect triggers to conversational coaching skill. |
-| #8 Inauthentic comments | LOW | Resequence workflow: comment-first, post-second, as separate exercises. |
-| #9 Context pressure | MEDIUM | Audit context usage. Add indexes. Move to on-demand loading. May require refactoring multiple skills. |
-| #10 Skill proliferation | HIGH | Consolidating skills after they are built requires migrating user mental models and any documentation. Better to prevent than recover. |
-| #11 Generic prompts | LOW | Add personalization and rotation. Supporting file edit only. |
-| #12 No calibration data | LOW | Reframe from quantitative to qualitative. SKILL.md edit only. |
-| #13 Schema incompatibility | MEDIUM | Write a migration to backfill new fields on existing drafts. Tedious but mechanical. |
+| Version mismatch | LOW | Update both files to the same version, push, tell users to run `/plugin marketplace update` |
+| PLACEHOLDER in production | LOW | Replace values, push. Users who already cloned will see fix on next pull. |
+| Missing .gitignore | LOW | Add .gitignore, but existing clones may already have user data committed. Add instructions for cleanup. |
+| Install flow broken | MEDIUM | Fix the structural issue, push, update README. But users who already tried and failed may not come back. |
+| README sets wrong expectations | MEDIUM | Rewrite README, but users who already installed expecting generation won't re-read it. May need in-plugin messaging. |
+| Development artifacts in distribution | LOW | Add to .gitignore, remove from tracking. But git history retains them forever unless you rewrite history (don't). |
+| Name collision breaks Linux install | HIGH | Requires renaming either the plugin or marketplace, which breaks existing installations. Prevent, don't recover. |
 
----
+## Pitfall-to-Phase Mapping
+
+How roadmap phases should address these pitfalls.
+
+| Pitfall | Prevention Phase | Verification |
+|---------|------------------|--------------|
+| P1: Version drift | Metadata Cleanup | `grep "version" marketplace.json plugin.json` shows same value (or version only in marketplace.json) |
+| P2: PLACEHOLDER text | Metadata Cleanup | `grep -r "PLACEHOLDER" . --include="*.md" --include="LICENSE"` returns zero results |
+| P3: No .gitignore | Metadata Cleanup | `.gitignore` exists, `git status` shows no OS artifacts or planning files |
+| P4: Name collision | Validation | `plugin.json` name !== `marketplace.json` name (currently safe: coach !== content-coach) |
+| P5: Untested install flow | Validation | End-to-end install test passes from a fresh clone on a different machine/directory |
+| P6: CHANGELOG gaps | Documentation | CHANGELOG versions match plugin.json; no placeholder dates; entries exist for all versions |
+| P7: No user journey | Documentation | README has "What is this?", prerequisites, and getting-started content before technical details |
+| P8: Generation language | Documentation | `grep -i "generat" README.md` returns only results where generation is the actual behavior |
+| P9: Dev artifacts in dist | Metadata Cleanup | `git ls-files` shows no .planning/, no settings.local.json, no debug files |
+| P10: No prerequisites | Documentation | README has "Requirements" section listing Claude Code version |
+| P11: Fragile counts | Documentation | Counts in README match `ls` output for referenced directories |
+| P12: No CONTRIBUTING.md | Documentation | CONTRIBUTING.md exists with basic guidelines (can be minimal) |
+
+## Phase Ordering Rationale
+
+The pitfalls above cluster into three natural phases:
+
+**Phase 1: Metadata Cleanup** (P1, P2, P3, P9)
+Fix the files that are objectively broken -- version mismatches, placeholders, missing .gitignore, development artifacts in distribution. These are prerequisites for everything else. No point rewriting the README if the LICENSE still says PLACEHOLDER.
+
+**Phase 2: Documentation** (P6, P7, P8, P10, P11, P12)
+Rewrite the user-facing documentation to be accurate, complete, and newcomer-friendly. This depends on Phase 1 being done (you need the correct version number, the real GitHub URL, etc. before writing documentation around them).
+
+**Phase 3: Validation** (P4, P5)
+End-to-end testing of the install flow and verification of all previous fixes. This must be last because it tests everything that was fixed in Phases 1 and 2. Validation that happens before all fixes are in place will need to be re-run.
 
 ## Sources
 
-- [Claude Code Skills - Official Documentation](https://code.claude.com/docs/en/skills) -- HIGH confidence. Skill architecture, context budget (2% of context window), progressive disclosure, supporting files, and 500-line SKILL.md recommendation.
-- [Claude Code Plugins Reference - Official Documentation](https://code.claude.com/docs/en/plugins-reference) -- HIGH confidence. Plugin component architecture, SessionStart hook, path traversal limitations.
-- [Create Plugins - Claude Code Official Docs](https://code.claude.com/docs/en/plugins) -- HIGH confidence. Plugin development patterns, skill structure, frontmatter reference.
-- [LinkedIn's 2026 Algorithm: The Engagement Bait Era Is Finally Over](https://future.forem.com/synergistdigitalmedia/linkedins-2026-algorithm-the-engagement-bait-era-is-finally-over-68) -- MEDIUM confidence. LinkedIn Depth Score, engagement bait penalties (up to 60%), NLP filter detection of manufactured engagement.
-- [LinkedIn Algorithm 2026: How to Boost Reach & Engagement](https://blog.linkboost.co/linkedin-algorithm-2026-guide/) -- MEDIUM confidence. Current LinkedIn engagement patterns, comment quality standards.
-- [LinkedIn Content Strategy 2025-2026: What Actually Works](https://postiv.ai/blog/linkedin-content-strategy-2025) -- MEDIUM confidence. Data from 2M+ posts on what drives real engagement vs bait.
-- [The End of LinkedIn's Engagement Bait Era: Why Authenticity Finally Wins in 2026](https://expertlinked.in/posts/2026-02-10-linkedin-authenticity-algorithm-shift/) -- MEDIUM confidence. LinkedIn VP briefing on engagement bait prevalence and algorithm response.
-- [What I Learned While Building a Trilogy of Claude Code Plugins](https://pierce-lamb.medium.com/what-i-learned-while-building-a-trilogy-of-claude-code-plugins-72121823172b) -- MEDIUM confidence (could not access full article due to 403, findings via search summary). Filesystem state management, session recovery, context window management for long-horizon plugin tasks.
-- [Common AI Writing Mistakes and How to Avoid Them](https://www.yomu.ai/resources/common-ai-writing-mistakes-and-how-to-avoid-them) -- LOW confidence. General AI writing anti-patterns (voice loss, repetitive phrasing).
-- [Best Practices When Using AI Writing Tools in 2026](https://aijourn.com/best-practices-when-using-ai-writing-tools-in-2026/) -- MEDIUM confidence. Human-AI collaboration patterns, coaching vs replacement dynamic.
-- Existing codebase analysis: `/coach:write` SKILL.md (217 lines), `/coach:edit` SKILL.md (200 lines), `/coach:idea` SKILL.md (256 lines), `/coach:hook` SKILL.md (219 lines) -- HIGH confidence. Direct inspection of current skill architecture, cross-skill references, and context loading patterns.
+- [Create and distribute a plugin marketplace - Claude Code Docs](https://code.claude.com/docs/en/plugin-marketplaces) -- Official docs on marketplace.json schema, plugin sources, version resolution, troubleshooting
+- [Plugin.json name collision with marketplace name - GitHub Issue #24389](https://github.com/anthropics/claude-code/issues/24389) -- Documented name collision bug on Linux
+- [Official marketplace plugins fail validation - GitHub Issue #26555](https://github.com/anthropics/claude-code/issues/26555) -- Metadata field leakage from marketplace.json to cached plugin.json
+- [Claude Code Plugin Template](https://github.com/ivan-magda/claude-code-plugin-template) -- Community template showing recommended structure and CI/CD validation
+- [README Checklist](https://github.com/ddbeck/readme-checklist/blob/main/checklist.md) -- Checklist for writing READMEs that serve first-time users
+- Codebase audit: README.md, LICENSE, CHANGELOG.md, marketplace.json, plugin.json (all read directly from the repository at `/Users/drea/repos/redhook/content/`)
 
 ---
-*Pitfalls research for: Milestone 2 Coaching Experience rework*
+*Pitfalls research for: Claude Code plugin distribution (Milestone 3)*
 *Researched: 2026-02-27*
-*Supersedes: PITFALLS.md from 2026-02-26 (Milestone 1) for Milestone 2-specific concerns only*

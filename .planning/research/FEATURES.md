@@ -1,612 +1,546 @@
-# Feature Research: Milestone 2 -- Coaching Experience
+# Feature Research: Public Distribution Documentation
 
-**Domain:** AI Content Coaching UX (Coach vs Generate paradigm shift)
+**Domain:** Claude Code plugin documentation and onboarding for public GitHub distribution
 **Researched:** 2026-02-27
-**Milestone:** 2 -- Coaching Experience
-**Confidence:** MEDIUM-HIGH (coaching patterns well-documented across education/writing AI; ideas bank and brain dump patterns validated across second-brain ecosystem; hook calibration is novel and lower-confidence)
+**Confidence:** HIGH (Claude Code plugin system is well-documented; README best practices are mature and well-sourced; open-source onboarding patterns are established)
 
 ---
 
-## The Core Distinction: Coaching vs Generation
+## Context
 
-This is the philosophical foundation for the entire milestone. Every feature decision flows from this.
+The Coach plugin (v3.1.0) has 11 skills, 1 conversational coaching agent, and a sophisticated coaching-first content creation workflow. It is being prepared for public distribution via a GitHub-hosted plugin marketplace. The current README is 121 lines and has several documented gaps: placeholder URLs, stale skill descriptions, missing skills, no walkthrough of the coaching experience, and no visual elements.
 
-### What Coaching Means (Concrete, Not Abstract)
-
-Based on the Socratic AI framework (Jay Dixit / socraticai.co) and patterns across AI writing coaches, coaching means:
-
-**The coach asks, the author answers.** The AI's primary output is questions, not prose. "What's the core tension in this idea?" not "Here's a paragraph about your idea."
-
-**The coach shows, the author chooses.** When the AI does produce text, it's always presented as options or suggestions alongside explanation of why each works. "Here are three ways to open this -- the first uses a contrarian hook because your audience expects X, the second leads with a story because your best posts use narrative. Which direction feels right?"
-
-**The coach challenges, the author defends.** The AI applies "productive struggle" -- it pushes back on weak choices. "This hook names the pain point but doesn't create an open loop. Your reader has no reason to click 'see more.' Can you add an element of surprise or unresolved tension?"
-
-**The coach remembers, the author grows.** Context persistence means the coach can say "Last time you wrote about hiring, your contrarian hook outperformed the story hook. Want to try contrarian again or experiment with something different?"
-
-### What Generation Looks Like (What to Eliminate)
-
-The existing Milestone 1 skills have generation patterns that need reworking:
-
-| Current Behavior | Coaching Replacement |
-|------------------|---------------------|
-| `/coach:write` Step 5 generates a full draft | Coach walks through each section: "Write your hook. Now write the first paragraph. Now close it." with feedback at each step. |
-| `/coach:hook` generate mode produces 3-5 finished hooks | Coach asks "What's the core tension?" then shows 2-3 structural templates with explanation: "Fill this in with your idea" |
-| `/coach:idea` Mode 1 generates 5-7 complete ideas with hooks | Coach asks "What kept you up last night? What did a client say that stuck? What do you disagree with?" then helps the author shape raw answers into ideas |
-| `/coach:edit` Step 4a offers "revised version of the full draft" | Coach provides rewrite SUGGESTIONS for specific weak sections only. Never rewrites the whole piece. |
-
-### The Boundary Rule
-
-**The coach can produce text in exactly these situations:**
-1. Rewrite suggestions for specific sections (not full drafts) -- always alongside "why this works better"
-2. Structural templates with placeholders for the author to fill ("Try this structure: [your contrarian claim]. Most people think [common belief]. But [your evidence].")
-3. Questions, prompts, and challenges (the primary output mode)
-4. Examples from the author's own best-performing content ("Your best hook on this topic was: [quote]. What made that work?")
-
-**The coach never produces:**
-1. Full drafts or complete posts
-2. Multiple paragraphs of original prose on the author's behalf
-3. "Finished" anything -- output is always collaborative and in-progress
-
-**Confidence:** HIGH -- This pattern is validated by Socratic AI, educational AI tutoring (Khanmigo), and the project's own stated philosophy.
+This research answers: what documentation and onboarding features does a public Claude Code plugin need to be credible, installable, and understandable to a first-time user?
 
 ---
 
-## Table Stakes
+## Table Stakes (Users Expect These)
 
-Features users expect from a coaching experience. Missing these makes the tool feel like a downgraded version of Milestone 1 rather than an upgrade.
+Features users assume exist. Missing these means the plugin feels amateur or untrustworthy, and potential users bounce before trying it.
 
-### TS-1: Coaching Rework of Existing Skills
+### TS-1: Working Installation Commands
 
-**What:** Transform /coach:write, /coach:edit, /coach:hook, /coach:idea from generation mode to coaching mode per the boundary rules above.
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| Marketplace add command | `[PLACEHOLDER: OWNER/coach-plugin]` | Actual GitHub `owner/repo` path |
+| Plugin install command | `coach@content-coach` | Verified working command |
+| Version in marketplace.json | `2.0.0` (behind plugin.json `3.1.0`) | Matching current version |
+| Prerequisites stated | None listed | Claude Code version requirement (>=1.0.33), no other deps |
 
-**Why Expected:** This is the entire point of Milestone 2. If the skills still generate, the milestone failed.
+**Why Expected:** The official Claude Code plugin docs show installation as a 2-command process. If either command is broken or contains a placeholder, the user's first experience is failure. Every well-regarded plugin README on awesome-claude-code-plugins leads with copy-pasteable install commands.
 
-**Complexity:** HIGH -- This is not additive; it's a rewrite of all four core skill SKILL.md files plus changes to the critique rubric.
+**Complexity:** LOW -- This is fixing known values, not building anything.
 
-**Dependencies:** All existing Milestone 1 skills, critique-rubric.md, hook templates, framework cards.
+**Confidence:** HIGH -- Official plugin docs at code.claude.com/docs/en/plugins confirm the exact install flow.
 
-**How It Should Work:**
+---
 
-For `/coach:write`:
-- Step 3 (hook): Instead of generating hooks, ask "What's your opening thought?" Then show 1-2 structural patterns from the hook library with an explanation of why each fits. The author writes their hook, the coach evaluates it.
-- Step 5 (draft): Eliminate full draft generation. Replace with iterative section-by-section coaching: hook, body paragraphs (one at a time), CTA. Coach provides brief feedback after each section.
-- Step 7 (iterate): Keep iteration but remove "see a revised version of the full draft." Coach suggests specific rewrites only.
+### TS-2: Accurate Skills Table (Command Reference)
 
-For `/coach:edit`:
-- Critique mode: Keep the rubric evaluation. Remove the "full revised draft" offer. Coach provides targeted rewrite suggestions per dimension only.
-- Guided mode: Already partially coaching-oriented. Strengthen it by removing any remaining generation patterns. Coach should never write a section for the author -- only suggest structure and provide feedback on what the author writes.
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| Skill count | 10 listed | 11 (missing `/coach:add-proven-hook`) |
+| Descriptions | Stale -- use "generate" language | Reflect v2.0+ coaching paradigm |
+| Namespace | Shows `/coach:` prefix | Correct -- matches plugin name |
+| Arguments | Listed | Correct -- verified against SKILL.md frontmatter |
 
-For `/coach:hook`:
-- Generate mode: Transform to "build a hook together" mode. Ask what the topic is, what emotion the author wants to trigger, then show structural templates. Author fills in the template; coach evaluates and suggests refinements.
-- Browse/search/random: These are already non-generative. Keep them.
+**Why Expected:** The command reference is the single most-consulted section of any CLI tool's README. Users scan the table to answer "what can this thing do?" If the table is inaccurate, the user either tries a nonexistent command or misunderstands what a command does. The Claude-Command-Suite plugin (148+ commands) succeeded specifically because its README provided a complete indexed reference, even though it lacked walkthroughs.
 
-For `/coach:idea`:
-- Mode 1 (generate ideas): Transform to guided ideation. Ask discovery questions ("What frustrated you this week? What did a client misunderstand? What's something everyone in your space gets wrong?"). Help the author shape each raw answer into a content idea with hook and angle.
-- Mode 2 (mine transcript): Keep this largely as-is. The transcript is the author's own material; extraction is coaching not generation.
-- Mode 3/4: Keep as-is.
+**Complexity:** LOW -- Read each SKILL.md `description` field and transcribe accurately.
+
+**What descriptions need to change:**
+- `/coach:write` -- currently implies generation; should convey section-by-section coaching
+- `/coach:hook` -- should mention calibration, browse, and build modes
+- `/coach:edit` -- should convey coaching-first critique, not rewriting
+- `/coach:idea` -- should mention ideas bank, brain dump, writer's block prompts
+- `/coach:add-proven-hook` -- missing entirely, needs to be added
+
+**Confidence:** HIGH -- The SKILL.md files contain canonical descriptions.
+
+---
+
+### TS-3: One-Liner Value Proposition
+
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| Opening line | 50-word paragraph mixing features and philosophy | Single clear sentence: what this is and who it is for |
+
+**Why Expected:** GitHub renders the first paragraph of a README as the project description in search results and when shared. The Make a README guide emphasizes: "Choose a self-explaining name and open with what the project does." The awesome-claude-code list specifically notes that successful plugins lead with "clear value proposition in opening description (one-line summary)."
+
+**Complexity:** LOW
+
+**Recommendation:** Something like: "A Claude Code plugin that coaches you through content creation -- ideation, writing, editing, and hooks -- across multiple brands. It asks questions and sharpens your thinking instead of generating content for you."
 
 **Confidence:** HIGH
 
 ---
 
-### TS-2: Saved Drafts with Session Resumption
+### TS-4: plugin.json Metadata Completeness
 
-**What:** Work-in-progress posts saved to the filesystem and resumable across Claude Code sessions.
+| Field | Current State | Required State |
+|-------|--------------|----------------|
+| `name` | "coach" | Correct |
+| `version` | "3.1.0" | Correct |
+| `description` | Present | Correct |
+| `author.name` | "Dustin Rea" | Correct |
+| `license` | "MIT" | Correct |
+| `keywords` | Present (9 tags) | Correct |
+| `homepage` | Missing | Add -- link to README or docs |
+| `repository` | Missing | Add -- GitHub repo URL |
 
-**Why Expected:** The existing `/coach:write` already saves drafts to `content/brands/{name}/drafts/{slug}.md` at the end of a session. But there is no way to resume a draft mid-flow. In a coaching model where writing happens iteratively over potentially multiple sessions, persistence is critical.
+**Why Expected:** The official plugin reference at code.claude.com/docs/en/plugins-reference documents `homepage` and `repository` as standard metadata fields. The marketplace UI shows these to users when browsing plugins. Missing them means users cannot find the source or documentation from within Claude Code's plugin manager.
 
-**Complexity:** MEDIUM
+**Complexity:** LOW -- Two fields added to plugin.json.
 
-**Dependencies:** Existing drafts directory pattern from /coach:write, manifest schema.
-
-**How It Should Work:**
-
-Draft lifecycle states:
-```
-stub -> in-progress -> review -> final
-```
-
-**Draft file format** (extend existing frontmatter):
-```yaml
----
-brand: {name}
-platform: {platform}
-date: {YYYY-MM-DD}
-topic: {topic}
-status: stub | in-progress | review | final
-session_notes: |
-  Coach feedback from last session.
-  What the author planned to work on next.
-sections:
-  hook: {text or empty}
-  body: {text or empty}
-  cta: {text or empty}
----
-```
-
-**Session resumption flow:**
-1. When `/coach:write` starts, check for existing drafts: Glob `content/brands/{name}/drafts/*.md`
-2. If drafts with status `in-progress` or `stub` exist, offer: "You have drafts in progress: [list with topics and dates]. Want to continue one, or start fresh?"
-3. If continuing, load the draft, read session_notes, and resume from where the author left off. "Last time you had a strong hook but were working on the body. Your hook was: [quote]. Let's pick up where you left off."
-4. Auto-save after each section is completed (not just at the end).
-
-**Why this matters for coaching:** Generation mode produces a finished draft in one session. Coaching mode produces a draft iteratively -- the author might write the hook today and come back to the body tomorrow. Without persistence, the coaching model breaks.
-
-**Confidence:** HIGH -- This is a straightforward filesystem persistence pattern. The existing draft save mechanism provides the foundation.
+**Confidence:** HIGH -- Confirmed in official plugin manifest schema.
 
 ---
 
-### TS-3: Ideas Bank (Persistent Scratch Pad)
+### TS-5: marketplace.json Version Sync
 
-**What:** A persistent store for half-formed ideas, stubs, observations, and brain dumps that the author can return to later with full coaching context.
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| Marketplace version | `2.0.0` | Must match plugin.json `3.1.0` or be removed |
+| Marketplace name | `content-coach` | Fine as marketplace identifier |
+| Plugin source | `./coach` (relative path) | Works for git-based marketplace hosting |
 
-**Why Expected:** Every content creator tool has some form of idea capture (Notion, Kortex, Obsidian). The "second brain" pattern is table stakes for a content coaching tool. Without it, ideas that surface during coaching sessions disappear when the session ends.
+**Why Expected:** The official marketplace docs explicitly warn: "The plugin's plugin.json must declare a different version at each pinned ref or commit. If two refs or commits have the same manifest version, Claude Code treats them as identical and skips the update." A version mismatch between marketplace.json and plugin.json causes confusion about which is authoritative. The official docs also note: "The plugin manifest always wins silently, which can cause the marketplace version to be ignored."
 
-**Complexity:** MEDIUM
+**Complexity:** LOW
 
-**Dependencies:** Brand profiles (ideas are brand-scoped), manifest schema.
+**Recommendation:** Remove `version` from marketplace.json plugin entry (let plugin.json be the single source of truth), or keep it synced. The official docs recommend: "For relative-path plugins, set the version in the marketplace entry."
 
-**How It Should Work:**
-
-**Storage:** `content/brands/{name}/ideas/{slug}.md` or `content/ideas/{slug}.md` for unscoped ideas.
-
-**Idea file format:**
-```yaml
----
-brand: {name} | null
-date: {YYYY-MM-DD}
-source: brain-dump | observation | reaction | transcript | coaching-session
-tags: [content-pillars or freeform tags]
-status: raw | shaped | promoted-to-draft
----
-
-{freeform text -- the raw idea}
-```
-
-**Capture modes:**
-1. **Quick capture:** During any coaching session, the author says "save this idea" or the coach says "That's a strong idea seed -- want me to save it to your ideas bank?" Save immediately, continue the current session.
-2. **Dedicated ideation:** Author opens `/coach:idea` and works through discovery questions. Each shaped idea can be saved to the bank.
-3. **Brain dump ingestion:** Author dumps a block of text, coach helps identify and split individual ideas (see TS-4).
-
-**Retrieval:**
-- `/coach:idea` should show ideas bank contents: "You have 7 ideas saved for {brand}. Want to develop one, or generate new ideas?"
-- Ideas should be browsable by recency, source, and tag.
-- When the author promotes an idea to a draft, it links to the original idea (updates status to `promoted-to-draft`).
-
-**Why the "raw" status matters:** Half-formed ideas must not be pressured into structure. The ideas bank accepts anything -- a sentence fragment, a screenshot description, a quote from a conversation. The coaching model helps the author shape these later, not at capture time.
-
-**Confidence:** HIGH -- Second brain patterns (C.O.D.E., PARA) are well-established. Filesystem implementation is straightforward.
+**Confidence:** HIGH -- Directly from official Claude Code marketplace documentation.
 
 ---
 
-### TS-4: Brain Dump Parsing and Topic Splitting
+### TS-6: LICENSE File Present
 
-**What:** When the author dumps a large block of unstructured text, the coach identifies separate topics and proposes splitting them into distinct ideas or draft stubs.
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| LICENSE file | Referenced in README | Must exist at repo root |
+| License type | MIT (stated in plugin.json and README) | Consistent |
 
-**Why Expected:** Brain dumps are a natural starting point for content creators. The AI brain-dump-to-strategy workflow is documented across multiple tools (NotebookLM, ChatGPT workflows, Kortex). For a coaching tool, the ability to organize messy thinking into actionable pieces is fundamental.
+**Why Expected:** Every public GitHub repo needs a LICENSE file. The README links to it. If the file doesn't exist, the link is broken on first impression. Make a README lists this as an essential section.
 
-**Complexity:** MEDIUM
+**Complexity:** LOW -- Standard MIT license text file.
 
-**Dependencies:** Ideas bank (TS-3) for storing split ideas.
-
-**How It Should Work:**
-
-**Step 1: Accept the dump**
-"Paste your brain dump -- any length, any format. Bullet points, paragraphs, scattered notes, stream of consciousness. Don't self-edit."
-
-**Step 2: Identify themes**
-Coach reads the dump and identifies 3-6 distinct topics/themes. Presents them:
-"I see several threads in here:
-1. **[Theme A]** -- [1-sentence summary, quoting specific phrases from the dump]
-2. **[Theme B]** -- [1-sentence summary]
-3. **[Theme C]** -- [1-sentence summary]
-Does this feel right? Any themes I missed or split wrong?"
-
-**Step 3: Author confirms/adjusts**
-The author can merge themes, split further, or rename. This is coaching -- the author decides the structure, the coach proposes.
-
-**Step 4: Shape each theme**
-For each confirmed theme, the coach asks:
-- "Who is this for? (Which brand and audience?)"
-- "What's the one thing you want them to take away?"
-- "Is there a hook buried in your notes?" (Quote back specific phrases that could be hooks)
-
-**Step 5: Save**
-Each shaped theme gets saved to the ideas bank as a separate idea with `source: brain-dump` tag. If the author wants to develop one immediately, promote it to a draft stub.
-
-**What the coach does NOT do:** The coach does not rewrite the brain dump into polished ideas. It identifies boundaries, quotes the author's own words back, and helps the author decide which threads are worth developing.
-
-**Confidence:** HIGH -- Brain dump workflows are well-documented. The parsing/splitting itself is LLM-native (Claude excels at thematic analysis).
+**Confidence:** HIGH
 
 ---
 
-### TS-5: Writer's Block Prompt System
+### TS-7: No Broken Links or Placeholders
 
-**What:** Actionable prompts that spark ideas from friction, disagreement, or observation -- not AI-generated topic lists.
+| Aspect | Current State | Required State |
+|--------|--------------|----------------|
+| Placeholder count | 2 (`[PLACEHOLDER: OWNER/coach-plugin]`) | 0 |
+| Internal links | LICENSE link untested | All links verified |
+| External links | None | N/A |
 
-**Why Expected:** Writer's block assistance is table stakes (per Milestone 1 research). But the coaching model demands a different approach: prompts that get the author DOING something (scrolling social media, recalling conversations, mining frustrations) rather than prompts that produce AI-generated ideas.
+**Why Expected:** Placeholders signal "this isn't ready for you." They are the documentation equivalent of a 404 page. Even one placeholder in a README tells a prospective user the author didn't finish their work.
 
-**Complexity:** LOW-MEDIUM
+**Complexity:** LOW
 
-**Dependencies:** Brand profiles (prompts should be contextualized to the brand's pillars and ICP).
-
-**How It Should Work:**
-
-**Prompt categories (stored as a reference file, not generated per session):**
-
-1. **Friction prompts:** "Scroll your LinkedIn feed until you find a post you disagree with. Paste the link or the claim. We'll build a reaction post from your disagreement."
-
-2. **Conversation mining:** "What's the last thing a client or colleague said that stuck with you? Not something you agreed with -- something that made you think."
-
-3. **Pattern recognition:** "Look at your last 5 posts for {brand}. What topic haven't you touched in a while from your content pillars?"
-
-4. **Hot take generator:** "What's something everyone in {ICP's industry} believes that you think is wrong? Don't explain why yet -- just state the belief."
-
-5. **Experience mining:** "Describe a specific moment from this week at work. Not a lesson, not a takeaway -- just the moment. We'll find the content angle together."
-
-6. **Audience pain:** "What question does your {ICP role} ask you most often? Not the sophisticated question -- the embarrassingly basic one."
-
-7. **Steal the structure:** "Here's a hook structure from your best-performing posts: [quote actual proven hook pattern]. What's a DIFFERENT topic you could run through this same structure?"
-
-**The critical difference from generic writer's block tools:** These prompts send the author OUT of the tool (to their feed, their memory, their experience) and bring raw material BACK IN. Generic tools generate ideas internally. Coaching prompts mine the author's real life for authentic material.
-
-**Confidence:** HIGH -- The prompt categories are based on established content creator coaching practices. The specific prompts are novel to this tool but the pattern is well-validated.
+**Confidence:** HIGH
 
 ---
 
-## Differentiators
+## Differentiators (What Makes Documentation Stand Out)
 
-Features that set this apart from both generic AI writing tools and Milestone 1's generation-based approach.
+Features that separate a credible plugin README from a great one. These are not required for launch, but they dramatically improve adoption and reduce support burden.
 
-### DF-1: Engagement Coaching (Open Loops, Tension, CTAs)
+### DF-1: Example Session Walkthrough
 
-**What:** The coach actively pushes for engagement-driving techniques during writing -- open loops, unresolved tension, comment-driving hooks, and effective CTAs. This is not a post-hoc critique dimension; it's woven into the coaching flow.
+**Value Proposition:** Show, don't tell. The biggest gap in the current README is that a reader cannot understand what the coaching experience FEELS like. The README describes features ("hook-first writing," "voice calibration") but never shows the back-and-forth interaction.
 
-**Why Differentiating:** Most AI writing tools either generate "engaging" content (which tends to be engagement-bait) or critique it after the fact. No tool coaches the author in real-time on HOW to create engagement through structural techniques. This is teaching the author to fish, not generating fish.
+**What it looks like:**
 
-**Complexity:** MEDIUM-HIGH
+A "What a Session Looks Like" section with a condensed transcript showing 6-8 turns of a typical `/coach:write` session. Not the full session -- an edited highlight reel that shows:
+1. The coach asking about intent ("What emotion do you want this post to evoke?")
+2. The author writing a hook and getting calibration feedback ("This hook reads as Level 3 controversy, driven by curiosity...")
+3. The coach providing a phrase-level suggestion (not a rewrite)
+4. The author accepting and moving to the body
 
-**Dependencies:** Critique rubric (extends existing Dimensions 1, 3), hook templates, platform playbooks.
+**Why this matters:** The mchowning/claude-code-plugins README succeeded specifically because it included a practical "Workflow Example" section showing step-by-step usage. The CLI Interface Guidelines (clig.dev) emphasize: "Lead with examples. Users tend to use examples over other forms of documentation, so show them first." For a coaching plugin, the example IS the product -- users need to see the conversational dynamic to understand why this is different from "just use ChatGPT."
 
-**How It Should Work:**
+**Complexity:** MEDIUM -- Requires running an actual session, editing it down to ~30-40 lines that tell a clear story, and formatting it as a code block or collapsible section.
 
-**During hook coaching (in /coach:write and /coach:edit guided mode):**
-- After the author writes a hook, evaluate for open loop presence: "Your hook states a fact but doesn't create an open loop. The reader has no unanswered question pulling them forward. What if you hinted at the result without revealing it?"
-- Reference the Zeigarnik Effect in simple terms: "People remember incomplete things. Your hook should open a question your post answers."
-
-**During body coaching:**
-- Check for tension maintenance: "Your second paragraph resolves the tension from the hook too early. The reader has no reason to keep going. Can you add a complication or a 'but' before the resolution?"
-- Identify "dead spots" -- paragraphs that neither build tension nor provide value: "This paragraph restates what you already said. Either add a new angle or cut it."
-
-**During CTA coaching:**
-- Evaluate CTA specificity: "'Thoughts?' is a weak CTA because it asks nothing specific. What's the ONE question your reader could answer from their own experience? 'What's the worst hiring advice you've ever received?' gives them something concrete to react to."
-- Comment-driving analysis: "Will this CTA make someone stop scrolling and type a response? Test: can you imagine a specific comment someone would write?"
-
-**Open loop types to coach on** (from Ship30for30's framework and Jay Acunzo's taxonomy):
-| Loop Type | Description | Example Coaching Prompt |
-|-----------|-------------|----------------------|
-| Macro loop | Overarching question for the whole post | "What question does your post answer? State it. Now make sure your hook hints at the answer without giving it away." |
-| Story loop | Narrative that opens and closes within the post | "You mentioned a client story. Open the loop early: 'Last quarter, three clients hit the same wall.' Then close it later with the resolution." |
-| Moment loop | Micro-level: sentence-to-sentence pull | "End this paragraph with a question or a 'but.' Give the reader a reason to read the next sentence." |
-
-**Confidence:** MEDIUM-HIGH -- Open loops and tension are well-documented techniques. The coaching application (teaching vs applying) is novel but sound.
+**Confidence:** HIGH -- Pattern validated across multiple sources: awesome-readme examples, CLI guidelines, and successful Claude Code plugin READMEs.
 
 ---
 
-### DF-2: Hook Calibration (Controversy Gauge + Emotional Driver Analysis)
+### DF-2: "What Makes This Different" Section
 
-**What:** When the author writes or selects a hook, the coach analyzes it for controversy level and emotional driver, then confirms it matches the author's intent.
+**Value Proposition:** Explicitly address the question every user asks: "Why wouldn't I just use ChatGPT / Jasper / copy.ai?" The coaching-first philosophy is the plugin's core differentiator, but the current README never articulates it directly.
 
-**Why Differentiating:** No tool does this. TubeBuddy scores title SEO. Hootsuite analyzes sentiment. But nobody says "This hook is a 7/10 on controversy and driven by fear -- is that what you want for your audience?" This is meta-coaching: helping the author understand the emotional register of their own writing.
+**What it looks like:**
 
-**Complexity:** MEDIUM
+A brief section (5-8 lines) that states the philosophy:
+- This plugin asks questions; it does not generate drafts
+- The author writes every word; the coach evaluates and suggests
+- Hook calibration tells you WHAT your hook does, not what it should be
+- Voice calibration improves over time as you add samples and best posts
+- Anti-AI-ism guardrails flag phrases that read as AI-generated
 
-**Dependencies:** Hook templates (for structural analysis), brand profiles (for audience calibration).
+**Why this matters:** The best plugin READMEs in the awesome-claude-code list include "clear value proposition." For a tool in a crowded category (AI writing), the value proposition IS the differentiation. Without this section, the README reads like another AI content generator with a CLI interface.
 
-**How It Should Work:**
+**Complexity:** LOW -- This is copywriting, not engineering.
 
-**Controversy gauge (1-5 scale):**
-| Level | Label | Description | Example |
-|-------|-------|-------------|---------|
-| 1 | Safe | Broadly agreeable, low risk | "5 tips for better meetings" |
-| 2 | Mild | Takes a gentle position | "Most meetings are too long. Here's why." |
-| 3 | Moderate | Clear opinion, some will disagree | "Cancel your recurring meetings. All of them." |
-| 4 | Strong | Challenges industry norms | "Meetings are a symptom of bad leadership." |
-| 5 | Provocative | Will generate strong reactions (both positive and negative) | "If you need meetings to get alignment, you've already failed as a leader." |
-
-**Emotional driver analysis (primary emotion categories):**
-Based on research across emotional hook frameworks:
-| Driver | Signal Words/Patterns | Engagement Style |
-|--------|----------------------|------------------|
-| Curiosity | "What if," open questions, surprising claims | Drives clicks, "see more" |
-| Fear/Loss | "Stop doing," "You're losing," risk language | Drives shares, saves |
-| Anger/Frustration | "I'm tired of," "The problem with," contrarian | Drives comments, debate |
-| Aspiration | "How to," "The path to," achievement | Drives saves, follows |
-| Recognition | "Sound familiar?", "You've been there" | Drives likes, relatability |
-| Surprise | Unexpected stats, counterintuitive claims | Drives shares, "see more" |
-
-**Calibration flow:**
-1. Author writes or selects a hook
-2. Coach analyzes: "This hook is **Level 3 controversy** (moderate -- you're challenging a common practice) and driven by **anger/frustration** (your reader will feel the frustration you're naming)."
-3. Coach asks: "Is that the register you want? For {brand}'s audience of {ICP}, this will generate debate. If you want something safer, try softening to 'Most people find that...' If you want to push harder, try 'Everyone who does X is wasting their time.'"
-4. Author decides. Coach does not change the hook without consent.
-
-**Why this is coaching, not generation:** The coach ANALYZES and EXPLAINS. It does not optimize. The author might deliberately choose a provocative hook. The coach's job is to make that a conscious choice, not an accident.
-
-**Confidence:** MEDIUM -- The controversy scale and emotional drivers are synthesized from multiple sources (not an established standard). The specific calibration values will need tuning through use. The concept is sound; the exact thresholds are hypothesis.
+**Confidence:** HIGH
 
 ---
 
-### DF-3: Post + Comment Pairing
+### DF-3: Getting Started Walkthrough (Beyond Quick Start)
 
-**What:** When the author writes a reaction to someone else's post, the coach helps craft both the standalone post AND a comment to leave on the original. Content + distribution in one session.
+**Value Proposition:** Bridge the gap between "I installed it" and "I'm getting value from it." The current Quick Start ends at `/coach:write my-brand linkedin` -- which drops the user into a multi-step coaching flow with no preparation.
 
-**Why Differentiating:** LinkedIn's 2026 algorithm heavily rewards meaningful comments. Strategic commenting exposes you to the original poster's entire audience. No writing tool connects post creation to comment strategy. This bridges content creation and distribution in a way that's unique.
+**What it looks like:**
 
-**Complexity:** MEDIUM
+A "Getting Started" guide that walks through the first 15 minutes:
 
-**Dependencies:** Platform playbooks (LinkedIn comment best practices), engagement coaching (DF-1).
+1. **Set up your content directory** (`/coach:setup`) -- what gets created and why
+2. **Create your first brand** (`/coach:new-brand`) -- what to put in the brand profile, why golden sentences matter
+3. **Add a writing sample** (`/coach:add-sample`) -- why the coach needs your real writing to calibrate voice
+4. **Start a coaching session** (`/coach:write`) -- what to expect (questions, not a draft)
+5. **Explore ideas** (`/coach:idea`) -- how the ideas bank works
 
-**How It Should Work:**
+This is the "tutorial" layer that Make a README describes: the README as "a combo of a tutorial, a sales pitch, and onboarding guide -- all in one."
 
-**Trigger:** Author starts with "I saw a post about X and disagree" or "I want to react to [topic/post]."
+**Complexity:** MEDIUM -- Requires walking through the actual flow and writing clear, concise instructions at each step.
 
-**Phase 1: Capture the reaction**
-- "What's the original claim or post about? Paste it or summarize it."
-- "What's your reaction? Do you agree and want to add nuance? Disagree entirely? Have a different experience?"
+**Recommendation:** This could be in the README (as an expandable/collapsible section) or as a separate GETTING_STARTED.md linked from the README. Given README length concerns, a linked guide is cleaner.
 
-**Phase 2: Build the standalone post**
-- Coach guides the author through hook + body + CTA using the coaching workflow, but anchored to the reaction.
-- "Your reaction is strong enough for a standalone post. Let's shape it. What's the hook? You could lead with the original claim and then pivot: 'Everyone says [claim]. Here's what they're missing.'"
-
-**Phase 3: Craft the comment**
-- "Now let's write a comment for the original post. Good LinkedIn comments in 2026 are substantive -- 3-4 sentences that add value, not just 'Great post!'"
-- Coach helps author write a comment that: (a) acknowledges the original post, (b) adds the author's unique perspective, (c) creates curiosity to visit the author's profile where the full reaction post lives.
-- "Your comment should make the original poster's audience think 'I want to hear more from this person.' End with a cliffhanger: 'I wrote about why I think differently -- the short version is [teaser].'"
-
-**Phase 4: Timing coaching**
-- "Post your comment on the original within the first hour if possible (LinkedIn's 'golden hour' for comment visibility). Then publish your reaction post the same day."
-
-**Why both pieces matter:** The comment gets you IN FRONT of the original poster's audience. The standalone post gives them something to find when they click your profile. It's a content + distribution flywheel.
-
-**Confidence:** MEDIUM -- The LinkedIn comment strategy is well-documented. The pairing concept (write both together) is novel but follows naturally from the content creator's actual workflow.
+**Confidence:** HIGH -- Every well-documented CLI tool (Heroku CLI, AWS CLI, oclif) includes a getting-started guide beyond basic installation.
 
 ---
 
-### DF-4: Conversational Coaching Mode
+### DF-4: Visual Elements (Screenshot or GIF)
 
-**What:** Natural language interaction for open-ended creative work beyond structured slash commands. The author can just talk to the coach without entering a specific workflow.
+**Value Proposition:** A single screenshot or GIF of the coaching interaction in a terminal shows more than 500 words of description. GitHub renders images inline in READMEs. The awesome-readme curation specifically calls out "visuals help users quickly understand what your project looks like and how it works."
 
-**Why Differentiating:** Structured commands (/coach:write, /coach:edit) are great for focused tasks. But creative work is often messy -- the author wants to think out loud, explore half-formed ideas, debate an angle, or get feedback on something that doesn't fit neatly into "write" or "edit." The Socratic AI approach emphasizes that the best AI coaching happens in unstructured conversation.
+**What it looks like:**
 
-**Complexity:** LOW-MEDIUM (this is largely about system prompt design, not new tooling)
+Option A: A terminal screenshot showing 3-4 turns of a coaching session (hook calibration feedback is visually distinctive)
+Option B: A short GIF (~5-10 seconds) showing the flow from command invocation to first coaching response
+Option C: An ASCII/text-based "session preview" in a code block (least effort, still effective)
 
-**Dependencies:** All existing brand context, ideas bank (TS-3) for saving insights from conversation.
+**Why this matters:** The Rebilly/redoc README (cited as a top example in awesome-readme) includes GIF animations of key features. The Claude Code Plugins README on the awesome list notes that the best-regarded plugins have "polished UI." For a terminal-based tool, a terminal screenshot IS the UI.
 
-**How It Should Work:**
+**Complexity:** LOW (screenshot) to MEDIUM (GIF). GitHub caps GIFs at 10MB.
 
-This is NOT a new slash command. It's a mode that the existing CLAUDE.md system prompt enables when the author interacts conversationally rather than invoking a specific skill.
+**Recommendation:** Start with a static screenshot of the most visually impressive moment (hook calibration feedback with controversy gauge). Add a GIF later if adoption warrants it.
 
-**Behavioral rules for conversational mode:**
-1. **Default to questions.** When the author shares a half-formed idea, the coach's first response should be a question: "What makes this interesting to you?" not "Here's how to turn this into a post."
-2. **Never generate unsolicited.** If the author is thinking out loud, do not produce a draft, outline, or structured content unless asked.
-3. **Offer to save.** When a conversation surfaces a good idea, offer: "That sounds like an idea worth saving. Want me to add it to your ideas bank for {brand}?"
-4. **Bridge to structured skills.** When the conversation reaches a natural action point, suggest the appropriate skill: "This is shaping up into a strong contrarian take. Want to run `/coach:write` and build it out?"
-5. **Remember conversation context.** If the author says "I've been thinking about X" and then later invokes `/coach:write`, the coach should connect: "Is this related to what we were discussing about X?"
-
-**Conversation patterns to support:**
-- "I have a half-baked idea about..." (respond with questions, help shape)
-- "What do you think about this angle..." (evaluate honestly, suggest alternatives)
-- "I'm stuck on..." (diagnose the block, offer specific writer's block prompts)
-- "How would you say this differently..." (offer 2-3 phrasings WITH explanation of the tradeoffs)
-- "Read this and tell me what's missing..." (lightweight critique without invoking /coach:edit)
-
-**Confidence:** HIGH -- This is native to Claude Code's conversational model. The differentiation is in the system prompt rules that keep the coach in coaching mode (questions first, never generate unsolicited) rather than defaulting to generation.
+**Confidence:** HIGH -- Well-established pattern.
 
 ---
 
-## Anti-Features
+### DF-5: Architecture Quick Reference
 
-Features to deliberately NOT build. These are tempting but would undermine the coaching philosophy.
+**Value Proposition:** Help users understand the storage model at a glance. The current README has a "Content Directory" section, but it mixes plugin-bundled content with user content. A clear visual separation helps users understand what they own vs. what the plugin provides.
 
-### AF-1: Auto-Generate Full Posts
+**What it looks like:**
 
-**What NOT to build:** Any mode, button, or flow that produces a complete post from topic input.
-
-**Why It's Tempting:** It's the fastest path to "output." Users might ask for it. Milestone 1 did it.
-
-**Why It Undermines Coaching:** The moment the tool generates a full post, the author stops thinking. The writing becomes the AI's, not the author's. Authenticity dies. The tool becomes Jasper with a CLI interface.
-
-**What to Do Instead:** Coach through each section iteratively. The author writes; the coach evaluates and suggests. The final post is 100% the author's words, refined with coaching feedback.
-
----
-
-### AF-2: Automatic Hook Optimization
-
-**What NOT to build:** A feature that "optimizes" the author's hook by rewriting it for maximum engagement.
-
-**Why It's Tempting:** You could run the hook through engagement models and produce a "better" version. Taplio and AuthoredUp imply this kind of optimization.
-
-**Why It Undermines Coaching:** Optimized hooks converge on the same patterns -- the same engagement-bait formulas that LinkedIn's 2026 algorithm now actively suppresses. More importantly, the author's voice disappears. A hook optimized for engagement is no longer the author's hook.
-
-**What to Do Instead:** Hook calibration (DF-2). Tell the author WHAT their hook does (controversy level, emotional driver) and let THEM decide if that's what they want. Suggest structural alternatives ("try leading with the statistic instead of the question") but never rewrite the hook for them.
-
----
-
-### AF-3: AI-Written Comments
-
-**What NOT to build:** Automated generation of comments to post on other people's content.
-
-**Why It's Tempting:** LinkedIn rewards commenting. AI could generate "thoughtful" comments at scale.
-
-**Why It Undermines Coaching:** LinkedIn's 2026 algorithm detects and penalizes inauthentic engagement patterns. AI-written comments converge on detectable patterns. More fundamentally, the value of commenting is in the author's AUTHENTIC perspective -- the thing that makes someone click through to the author's profile.
-
-**What to Do Instead:** Post + comment pairing (DF-3). Coach the author through writing their OWN comment that adds their genuine perspective. The comment should be as authentically authored as the post itself.
-
----
-
-### AF-4: Engagement Score Predictions
-
-**What NOT to build:** A feature that predicts how well a post will perform (likes, comments, shares).
-
-**Why It's Tempting:** Feels like valuable coaching feedback. "This post will get ~50 likes based on your historical patterns."
-
-**Why It Undermines Coaching:** Engagement prediction optimizes for metrics rather than authentic expression. It creates anxiety ("this post scored low, should I change it?") and encourages the author to chase numbers rather than write what they believe. Additionally, engagement prediction is unreliable -- platform algorithms change constantly, and a post's performance depends on timing, network effects, and randomness.
-
-**What to Do Instead:** Engagement coaching (DF-1) teaches the TECHNIQUES of engagement (open loops, tension, CTAs) and lets the author apply them based on their own judgment. "Your CTA is weak" is coaching. "This post will get 23 likes" is fortune-telling.
-
----
-
-### AF-5: Template-Based Writing (Fill-and-Publish)
-
-**What NOT to build:** Pre-written post templates where the author fills in a few blanks and publishes.
-
-**Why It's Tempting:** Reduces friction. LinkedIn is full of templated posts that get engagement.
-
-**Why It Undermines Coaching:** Template-based content is the antithesis of authentic writing. Every fill-in-the-blank post reads like every other fill-in-the-blank post. The coaching model exists specifically because the author wants to STOP sounding like a template.
-
-**What to Do Instead:** Hook templates exist in the database as STRUCTURAL INSPIRATION, not fill-and-publish tools. The coach shows the template structure, explains why it works, and asks the author to express their idea using that structure in their own words.
-
----
-
-## Feature Dependencies (Milestone 2 Internal)
+A concise diagram or table:
 
 ```
-[TS-1: Coaching Rework] (foundation -- all other features depend on the coaching paradigm)
-    |
-    +--required-by--> [DF-1: Engagement Coaching] (can't coach engagement if skills still generate)
-    |
-    +--required-by--> [DF-2: Hook Calibration] (calibration is a coaching interaction, not a generation feature)
-    |
-    +--enables--> [DF-4: Conversational Coaching] (CLAUDE.md prompt rules depend on coaching-mode skills)
+Plugin code (auto-updated):
+  .claude/plugins/coach/
+  +-- skills/          # 11 coaching skills
+  +-- agents/          # conversational coach
+  +-- content/         # hook templates, frameworks, playbooks, coaching guides
 
-[TS-3: Ideas Bank]
-    |
-    +--required-by--> [TS-4: Brain Dump Parsing] (split ideas need somewhere to be saved)
-    |
-    +--enhanced-by--> [TS-5: Writer's Block Prompts] (prompts generate raw material that goes into ideas bank)
-    |
-    +--enhanced-by--> [DF-4: Conversational Coaching] (conversation can capture ideas to bank)
-
-[TS-2: Saved Drafts]
-    |
-    +--enhanced-by--> [TS-3: Ideas Bank] (promote idea to draft stub)
-    |
-    +--required-for--> [TS-1: Coaching Rework] (coaching model needs multi-session persistence)
-
-[DF-3: Post + Comment Pairing]
-    |
-    +--requires--> [TS-1: Coaching Rework] (the pairing flow IS a coaching flow)
-    |
-    +--enhanced-by--> [DF-1: Engagement Coaching] (comment coaching uses engagement techniques)
+Your content (yours forever):
+  content/
+  +-- brands/          # brand profiles, samples, best posts, hooks, drafts, ideas
+  +-- hooks/templates/ # your custom hook templates (override plugin defaults)
+  +-- frameworks/      # your custom frameworks (override plugin defaults)
 ```
 
-### Dependency Summary
+**Why this matters:** The separation of "plugin code" from "user data" is a genuine architectural strength of this plugin. Making it visually obvious reassures users that their content is safe from plugin updates. This is a trust-building documentation pattern.
 
-**Build order implications:**
-1. **TS-2 (Saved Drafts) and TS-3 (Ideas Bank) first** -- these are the persistence layer that coaching requires.
-2. **TS-1 (Coaching Rework) next** -- this is the paradigm shift that everything else depends on.
-3. **TS-4 (Brain Dump) and TS-5 (Writer's Block)** -- these feed ideas into the bank and the coaching flow.
-4. **DF-1 (Engagement Coaching) and DF-2 (Hook Calibration)** -- these enhance the coaching interactions.
-5. **DF-3 (Post + Comment) and DF-4 (Conversational Coaching)** -- these are extensions of the coaching model.
+**Complexity:** LOW -- The information already exists in the README; this is restructuring it for clarity.
 
-**Critical path:** TS-2/TS-3 -> TS-1 -> everything else.
-
-Actually -- on reflection, TS-2/TS-3 can be built in parallel with TS-1. The schema for drafts and ideas is additive (new directories and file formats) and doesn't require the coaching rework to be complete. The coaching rework's /coach:write flow will need to reference draft persistence, but the filesystem schema can be defined independently.
-
-**Revised critical path:** TS-2 + TS-3 + TS-1 (parallel) -> TS-4, TS-5, DF-1, DF-2 -> DF-3, DF-4.
+**Confidence:** HIGH
 
 ---
 
-## Manifest Schema Extensions Required
+### DF-6: Skill Reference Cards (Expandable)
 
-The content manifest (`content/manifest.md`) needs these additions:
+**Value Proposition:** For users who want to understand what a skill does before running it, provide a brief (3-5 line) description of each skill's coaching flow. Not a full manual -- a reference card that answers "what will happen when I run this?"
 
-### Ideas Bank Schema
-```
-| content/ideas/ | Brand-unscoped idea stubs | One .md file per idea |
-| content/brands/{name}/ideas/ | Brand-scoped idea stubs | One .md file per idea |
-```
+**What it looks like:**
 
-### Draft Schema Extension
-The existing draft pattern (in /coach:write) needs formalization:
-```
-| content/brands/{name}/drafts/ | Work-in-progress posts | One .md file per draft |
-```
+For each of the 11 skills, a brief expandable section or a linked reference:
 
-With extended frontmatter adding `status`, `session_notes`, and `sections` fields.
-
-### Writer's Block Prompts
-A new reference file:
 ```
-| .claude/plugins/coach/content/coaching/block-prompts.md | Writer's block prompt categories | Single reference file |
+/coach:write [brand] [platform]
+  Section-by-section writing coach. You write the hook, body, and CTA.
+  The coach evaluates each section with calibration feedback and
+  phrase-level suggestions. Drafts auto-save and resume across sessions.
 ```
 
-### Engagement Coaching Reference
-A new reference file:
-```
-| .claude/plugins/coach/content/coaching/engagement-guide.md | Open loops, tension, CTA coaching reference | Single reference file |
-```
+**Why this matters:** The Claude-Command-Suite README's primary strength was its comprehensive command index. Its primary weakness was that each command was only a one-liner with no indication of what happens after invocation. A 3-5 line reference card bridges "what is this?" and "the full SKILL.md documentation."
 
-### Hook Calibration Reference
-A new reference file:
-```
-| .claude/plugins/coach/content/coaching/hook-calibration.md | Controversy scale, emotional driver taxonomy | Single reference file |
-```
+**Complexity:** MEDIUM -- 11 skills, each needing a carefully written 3-5 line summary.
+
+**Recommendation:** Could be implemented as expandable `<details>` blocks in the README, or as a separate COMMANDS.md reference linked from the main README.
+
+**Confidence:** HIGH
 
 ---
 
-## Feature Prioritization Matrix (Milestone 2)
+### DF-7: Coaching Agent Documentation
 
-| Feature | User Value | Implementation Cost | Priority | Rationale |
-|---------|------------|---------------------|----------|-----------|
-| TS-1: Coaching Rework | CRITICAL | HIGH | P0 | The entire milestone. Without this, nothing else makes sense. |
-| TS-2: Saved Drafts | HIGH | MEDIUM | P1 | Coaching model requires multi-session persistence. |
-| TS-3: Ideas Bank | HIGH | MEDIUM | P1 | Central to the coaching workflow -- ideas need a home. |
-| TS-4: Brain Dump Parsing | MEDIUM-HIGH | MEDIUM | P1 | Natural extension of ideas bank. |
-| TS-5: Writer's Block Prompts | MEDIUM | LOW | P1 | Low cost, high value for coaching UX. Reference file + integration. |
-| DF-1: Engagement Coaching | HIGH | MEDIUM-HIGH | P2 | Significant value but requires coaching rework to be complete first. |
-| DF-2: Hook Calibration | MEDIUM-HIGH | MEDIUM | P2 | Novel feature, needs coaching mode to land properly. |
-| DF-3: Post + Comment Pairing | MEDIUM | MEDIUM | P2 | Valuable but not blocking. Can be added after core coaching works. |
-| DF-4: Conversational Coaching | MEDIUM | LOW-MEDIUM | P2 | Mostly system prompt work. Depends on coaching mode being stable. |
+**Value Proposition:** The conversational coaching agent (`/agents coach`) is arguably the plugin's most distinctive feature -- a purpose-built agent that defaults to asking questions, never generates unsolicited content, and bridges to structured skills when the author is ready. The current README does not mention it at all.
+
+**What it looks like:**
+
+A brief section explaining:
+- The coach agent is available alongside skills for unstructured creative conversations
+- It asks questions to draw out ideas, never generates content
+- It recognizes when an idea is forming and offers to save it to the ideas bank
+- It suggests the right skill when the author is ready to act
+
+**Complexity:** LOW -- 4-6 lines of description.
+
+**Confidence:** HIGH
+
+---
+
+## Anti-Features (Documentation Patterns to Avoid)
+
+Patterns that seem helpful but actively hurt the README's effectiveness.
+
+### AF-1: Exhaustive Skill Documentation in the README
+
+**What to avoid:** Embedding the full SKILL.md content for all 11 skills in the README.
+
+**Why it seems good:** "Comprehensive documentation!" Users can see everything without navigating files.
+
+**Why it hurts:** The README becomes 2,000+ lines. Users bounce. The CLI Guidelines warn: "Signal-to-noise ratio is crucial. The more irrelevant output you produce, the longer it'll take the user to figure out what they did wrong." GitHub README rendering degrades with very long files. And the SKILL.md files are the canonical source -- duplicating them in the README creates a maintenance burden where changes must be made in two places.
+
+**What to do instead:** Skills table with 1-line descriptions (TS-2), optional reference cards (DF-6), and link to the `skills/` directory for full documentation. Let users who want depth navigate to the source.
+
+---
+
+### AF-2: Marketing Language and Buzzwords
+
+**What to avoid:** "Revolutionize your content workflow!" "Unlock your authentic voice!" "Game-changing AI coaching!"
+
+**Why it seems good:** Marketing copy in other contexts drives engagement.
+
+**Why it hurts:** Developer README audiences are allergic to marketing language. The awesome-claude-code analysis specifically noted that the best-regarded plugins use "practical functionality with transparent documentation rather than elaborate marketing language." Furthermore, the plugin itself has anti-AI-ism guardrails that flag words like "game-changer," "unlock," "leverage," and "revolutionize" -- using them in the README would be ironic.
+
+**What to do instead:** State what the plugin does in plain language. Let the example session (DF-1) sell the experience.
+
+---
+
+### AF-3: Badges Without Substance
+
+**What to avoid:** Loading the README header with badges (build status, code coverage, etc.) that are not meaningful for a Claude Code plugin.
+
+**Why it seems good:** Badges signal project quality on GitHub.
+
+**Why it hurts:** Claude Code plugins are markdown-based -- there is no build pipeline, no test coverage, no CI/CD. Fake or meaningless badges (like a static "build passing" badge) signal cargo-culting rather than quality. The awesome-readme guide notes badges should "convey project metadata" -- if there is no metadata to convey, skip them.
+
+**What to do instead:** If badges are used, limit to meaningful ones: license badge, Claude Code version compatibility, and version number. Skip build/test/coverage badges unless there is actual CI.
+
+---
+
+### AF-4: Separate Wiki or Docs Site for a v1 Launch
+
+**What to avoid:** Building a full documentation website (Mintlify, GitBook, Docusaurus) before the plugin has any users.
+
+**Why it seems good:** "Professional documentation!"
+
+**Why it hurts:** Documentation sites need maintenance. For a plugin with 0-100 users, a well-written README + optional GETTING_STARTED.md is sufficient. The Make a README guide notes: "too long is better than too short" for a README, and separate docs sites are warranted only when the README becomes unmanageable. At 11 skills, the README is not unmanageable.
+
+**What to do instead:** Invest in README quality. Add a docs site when user questions reveal that the README is insufficient (a signal, not a guess).
+
+---
+
+### AF-5: Auto-Generated Documentation
+
+**What to avoid:** Using a README generator tool to produce the documentation.
+
+**Why it seems good:** Fast, covers all sections, consistent formatting.
+
+**Why it hurts:** The plugin's entire philosophy is anti-AI-slop. Auto-generated documentation reads as generic and contradicts the brand. The README for a coaching plugin that fights AI-generated content should itself be carefully authored, opinionated, and voice-consistent.
+
+**What to do instead:** Write the README by hand. Use the plugin's own voice principles: specific over abstract, no AI-tell phrases, write for one reader.
+
+---
+
+## Feature Dependencies
+
+```
+[TS-7: No Placeholders]
+    +--requires--> [GitHub repo URL decided]
+    +--blocks--> [TS-1: Working Install Commands]
+    +--blocks--> [TS-4: plugin.json Completeness]
+
+[TS-1: Working Install Commands]
+    +--requires--> [TS-5: marketplace.json Version Sync]
+    +--requires--> [TS-7: No Placeholders]
+
+[TS-2: Accurate Skills Table]
+    +--independent (can be done first)
+
+[TS-3: One-Liner Value Prop]
+    +--independent (can be done first)
+
+[DF-1: Example Session]
+    +--requires--> [TS-2: Accurate Skills Table] (skills must be correctly described before demonstrating)
+    +--enhanced-by--> [DF-2: What Makes This Different] (philosophy context helps reader interpret the example)
+
+[DF-3: Getting Started Guide]
+    +--requires--> [TS-1: Working Install Commands] (guide starts with installation)
+    +--requires--> [TS-2: Accurate Skills Table] (guide references specific skills)
+
+[DF-4: Visual Elements]
+    +--requires--> [TS-2: Accurate Skills Table] (screenshot should show current behavior)
+    +--enhanced-by--> [DF-1: Example Session] (screenshot could illustrate the example)
+
+[DF-6: Skill Reference Cards]
+    +--requires--> [TS-2: Accurate Skills Table]
+    +--enhanced-by--> [DF-7: Coaching Agent Docs]
+
+[TS-6: LICENSE File]
+    +--independent (can be done first)
+```
+
+### Dependency Notes
+
+- **TS-7 blocks TS-1 and TS-4:** The GitHub repo URL must be decided before install commands and metadata can be finalized.
+- **TS-2 is a foundation:** Almost everything else references the skills table for accuracy.
+- **DF-1 is the highest-value differentiator** but depends on accurate skill descriptions to avoid showing outdated behavior.
+- **DF-3 depends on TS-1:** A getting-started guide that starts with broken install commands is worse than no guide.
+
+---
+
+## MVP Definition
+
+### Launch With (v1 -- Minimum for Public Distribution)
+
+These are required before making the repo public.
+
+- [ ] **TS-1: Working installation commands** -- Without this, nobody can install the plugin
+- [ ] **TS-2: Accurate skills table** -- Without this, nobody knows what the plugin does
+- [ ] **TS-3: One-liner value proposition** -- Without this, nobody knows what the plugin IS
+- [ ] **TS-4: plugin.json completeness** -- `homepage` and `repository` fields for discoverability
+- [ ] **TS-5: marketplace.json version sync** -- Prevents update confusion
+- [ ] **TS-6: LICENSE file** -- Legal requirement for open source
+- [ ] **TS-7: No placeholders** -- Professionalism baseline
+- [ ] **DF-2: "What Makes This Different" section** -- Without this, the plugin is indistinguishable from AI content generators
+- [ ] **DF-7: Coaching agent documentation** -- The agent is a primary feature; omitting it hides the plugin's most distinctive capability
+
+### Add After Validation (v1.x)
+
+Features to add once the plugin is public and getting initial users.
+
+- [ ] **DF-1: Example session walkthrough** -- Highest-value differentiator, but requires editorial effort to do well
+- [ ] **DF-3: Getting started guide** -- Important for reducing "installed but confused" drop-off
+- [ ] **DF-5: Architecture quick reference** -- Restructure existing content for clarity
+- [ ] **DF-6: Skill reference cards** -- Add as users ask "what does X do?"
+
+### Future Consideration (v2+)
+
+Features to add when user base and feedback warrant them.
+
+- [ ] **DF-4: Visual elements (screenshot/GIF)** -- High impact but requires the coaching flow to be stable
+- [ ] **Separate GETTING_STARTED.md** -- When README length becomes unwieldy
+- [ ] **Video walkthrough** -- When the user base is large enough to justify production effort
+- [ ] **Submission to official Anthropic marketplace** -- When quality standards are met
+
+---
+
+## Feature Prioritization Matrix
+
+| Feature | User Value | Implementation Cost | Priority |
+|---------|------------|---------------------|----------|
+| TS-1: Working install commands | CRITICAL | LOW | P0 |
+| TS-2: Accurate skills table | CRITICAL | LOW | P0 |
+| TS-3: One-liner value proposition | HIGH | LOW | P0 |
+| TS-4: plugin.json completeness | MEDIUM | LOW | P0 |
+| TS-5: marketplace.json version sync | MEDIUM | LOW | P0 |
+| TS-6: LICENSE file | HIGH | LOW | P0 |
+| TS-7: No placeholders | CRITICAL | LOW | P0 |
+| DF-2: What Makes This Different | HIGH | LOW | P1 |
+| DF-7: Coaching agent docs | HIGH | LOW | P1 |
+| DF-1: Example session walkthrough | HIGH | MEDIUM | P2 |
+| DF-3: Getting started guide | HIGH | MEDIUM | P2 |
+| DF-5: Architecture quick reference | MEDIUM | LOW | P2 |
+| DF-6: Skill reference cards | MEDIUM | MEDIUM | P2 |
+| DF-4: Visual elements | MEDIUM | MEDIUM | P3 |
 
 **Priority key:**
-- P0: The milestone IS this feature
-- P1: Required for the coaching experience to feel complete
-- P2: Enhances the coaching experience, can follow core work
+- P0: Must fix before making repo public (all are LOW cost -- just do them)
+- P1: Should include in the launch README (coaching philosophy is the product)
+- P2: Add in the first week after launch
+- P3: Add when feedback indicates need
+
+---
+
+## Competitor Feature Analysis (Documentation Patterns)
+
+| Documentation Feature | Claude-Command-Suite | mchowning/claude-code-plugins | Trail of Bits Security Skills | Coach Plugin (Current) | Coach Plugin (Target) |
+|----------------------|---------------------|------------------------------|-------------------------------|----------------------|---------------------|
+| Install commands | Copy-pasteable | Copy-pasteable | Copy-pasteable | Broken (placeholder) | Copy-pasteable |
+| Command reference | Exhaustive (148+ commands) | Comprehensive | Comprehensive | Incomplete (10/11) | Complete (11/11) |
+| Example walkthrough | None | Yes (workflow example) | None | None | Yes (session transcript) |
+| Value proposition | Implicit | Clear opening | Clear opening | Buried | One-liner + philosophy section |
+| Visual elements | None | None | None | None | Screenshot (planned) |
+| Architecture docs | File structure shown | Design philosophy section | None | Content directory tree | Restructured with plugin/user separation |
+| Getting started guide | Quick start only | Step-by-step | Quick start only | Quick start only | Separate guide (planned) |
+| Philosophy/approach | None | Usage philosophy section | None | Partial (How It Works) | Dedicated section |
+
+**Key insight from competitor analysis:** The mchowning/claude-code-plugins README is the closest model -- it includes a philosophy section, workflow examples, and graduated complexity from quick start to detailed usage. The Claude-Command-Suite is the anti-model -- exhaustive indexing but no practical guidance. The Coach plugin should follow the mchowning pattern: philosophy + examples + reference, not just reference.
+
+---
+
+## Specific README Structure Recommendation
+
+Based on all research, the recommended README structure for launch:
+
+```
+1. Title + One-liner (TS-3)
+2. What Makes This Different (DF-2) -- 5-8 lines, coaching philosophy
+3. Quick Start (TS-1) -- install + first commands, 5 steps
+4. Skills (TS-2) -- complete table, 11 commands with accurate descriptions
+5. Coaching Agent (DF-7) -- brief description of conversational mode
+6. How It Works (existing, refined)
+   - Storage Model (DF-5 restructured)
+   - Voice Calibration (existing, verified accurate)
+   - Dual-Search (existing)
+7. Content Directory (existing)
+8. Supported Platforms (existing)
+9. License (TS-6)
+```
+
+Target length: 150-200 lines. Current is 121 lines with gaps. Adding DF-2, DF-7, and fixing TS-1/TS-2 will expand it modestly. The goal is a README that can be read in 3 minutes and leaves the user confident enough to install.
 
 ---
 
 ## Sources
 
-### Coaching vs Generation Patterns
-- [Socratic AI -- Ethical AI to amplify human creativity](https://socraticai.co/) -- Core framework for coaching philosophy [MEDIUM confidence -- single authoritative source]
-- [Socratic AI: The debate-based Writing Method -- Sean Shadmand](https://seanshadmand.com/2025/08/21/socratic-ai-the-debate-based-writing-method-to-create-better-content/) -- Practical application of Socratic method for writing [MEDIUM confidence]
-- [Princeton NLP -- Socratic Method for Self-Discovery in LLMs](https://princeton-nlp.github.io/SocraticAI/) -- Academic validation of Socratic coaching in LLMs [MEDIUM confidence]
-- [Ryan P Smith -- Socratic Coach prompt for ChatGPT](https://thatryanp.medium.com/my-go-to-prompt-for-chatgpt-socratic-coach-7bf0dd2c01ec) -- Practical prompt patterns [LOW confidence -- single blog post]
+### Claude Code Plugin System
+- [Create plugins -- Claude Code Docs](https://code.claude.com/docs/en/plugins) -- Official plugin creation guide, plugin.json schema, directory structure [HIGH confidence]
+- [Create and distribute a plugin marketplace -- Claude Code Docs](https://code.claude.com/docs/en/plugin-marketplaces) -- Marketplace requirements, version resolution, distribution patterns [HIGH confidence]
+- [Discover and install plugins -- Claude Code Docs](https://code.claude.com/docs/en/discover-plugins) -- User-facing install experience, plugin manager UI [HIGH confidence]
+- [anthropics/claude-code plugins README](https://github.com/anthropics/claude-code/blob/main/plugins/README.md) -- Official example plugins and conventions [HIGH confidence]
 
-### Ideas Bank and Brain Dump
-- [How to Turn a Brain Dump into Strategy Using AI -- Anchor Change](https://anchorchange.substack.com/p/how-to-turn-a-brain-dump-into-a-strategy) -- 5-step brain dump workflow [MEDIUM confidence]
-- [Second Brain Systems for Content Creators](https://www.automateed.com/second-brain-systems-for-content-creators) -- C.O.D.E. framework and idea capture patterns [MEDIUM confidence]
-- [Kortex AI -- Second Brain Platform](https://aidigitalbox.com/2025/05/16/kortex-ai-second-brain-platform-for-content-creators/) -- Idea capture and correlation features [LOW confidence]
+### Claude Code Plugin Ecosystem
+- [awesome-claude-code-plugins](https://github.com/ccplugins/awesome-claude-code-plugins) -- Curated plugin list, category taxonomy, documentation patterns [MEDIUM confidence]
+- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) -- Plugin categories, quality signals, documentation conventions [MEDIUM confidence]
+- [Claude-Command-Suite](https://github.com/qdhenry/Claude-Command-Suite) -- Example of exhaustive command indexing (148+ commands) [MEDIUM confidence]
+- [mchowning/claude-code-plugins](https://github.com/mchowning/claude-code-plugins) -- Example of philosophy + workflow + reference documentation pattern [MEDIUM confidence]
 
-### Engagement and Open Loops
-- [Jay Acunzo -- Open Loops: A Tiny Technique](https://jayacunzo.com/blog/open-loops-a-simple-technique-to-make-your-stories-more-gripping) -- 6-type open loop taxonomy [MEDIUM confidence]
-- [Ship30for30 -- 85 Open Loop Methods](https://www.ship30for30.com/post/85-open-loop-methods-to-hook-your-reader-and-keep-their-attention) -- 12-category open loop framework [MEDIUM confidence]
-- [LinkedIn Algorithm 2026 -- River Editor Blog](https://rivereditor.com/blogs/2026-linkedin-algorithm-what-works-300-posts-tested) -- Current LinkedIn algorithm behavior [MEDIUM confidence]
-- [LinkedIn 2026: Engagement Bait Era is Over -- Future](https://future.forem.com/synergistdigitalmedia/linkedins-2026-algorithm-the-engagement-bait-era-is-finally-over-68) -- Algorithm penalty for engagement bait [MEDIUM confidence]
-
-### Hook Emotional Drivers
-- [9 Emotional Hooks -- Search Engine Journal](https://www.searchenginejournal.com/emotional-hooks-content/237469/) -- 9 emotional hook categories [MEDIUM confidence]
-- [Science of Hooks -- Better Content Club](https://thebettercontentclub.com/the-science-of-hooks-creating-content-that-stops-the-scroll) -- Pattern interruption, loss aversion, relevance [MEDIUM confidence]
-- [10 Psychological Hooks -- Cognition Today](https://cognitiontoday.com/write-10x-better-with-these-10-psychological-hooks-how-to/) -- Cognitive ease, emotional resonance, intellectual engagement framework [MEDIUM confidence]
-
-### LinkedIn Comment Strategy
-- [LinkedIn Commenting Tips -- Octopus CRM](https://octopuscrm.io/blog/linkedin-commenting/) -- Comment-first approach [LOW confidence]
-- [LinkedIn Comment Strategy 2025 -- Louise Brogan](https://louisebrogan.com/linkedin-comments/) -- Golden hour, strategic commenting [MEDIUM confidence]
-- [LinkedIn Content Strategy 2026 -- Supergrow](https://www.supergrow.ai/blog/linkedin-content-strategy) -- Algorithm rewards for meaningful comments [MEDIUM confidence]
+### README Best Practices
+- [Make a README](https://www.makeareadme.com/) -- Essential sections, patterns, anti-patterns [HIGH confidence]
+- [awesome-readme](https://github.com/matiassingers/awesome-readme) -- Curated README examples, visual element patterns [MEDIUM confidence]
+- [Command Line Interface Guidelines](https://clig.dev/) -- Help text, progressive disclosure, first-run experience, "lead with examples" [HIGH confidence]
+- [GitHub community discussion on README best practices](https://github.com/orgs/community/discussions/164366) -- GIF usage, screenshot patterns, onboarding as README function [MEDIUM confidence]
 
 ---
-*Feature research for: Milestone 2 -- Coaching Experience*
+*Feature research for: Public Distribution Documentation*
 *Researched: 2026-02-27*
-*Supersedes: 2026-02-26 Milestone 1 feature research (retained below the fold for reference)*

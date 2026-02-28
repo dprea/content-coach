@@ -1,672 +1,552 @@
-# Architecture Research: Milestone 2 -- Coaching Experience
+# Architecture Research: Milestone 3 -- Distribution Ready
 
-**Domain:** Claude Code content coaching plugin -- coaching-mode feature integration
+**Domain:** Claude Code plugin distribution via GitHub marketplace
 **Researched:** 2026-02-27
-**Confidence:** HIGH
-**Builds on:** Milestone 1 architecture research (2026-02-26)
+**Confidence:** HIGH (verified against official Claude Code documentation)
+**Builds on:** Milestone 2 architecture (coaching experience, shipped 2026-02-27)
 
 ## Executive Summary
 
-Milestone 2 adds coaching-mode behavior and persistent data structures to an existing 11-skill Claude Code plugin. The core architectural challenge is not building new skills from scratch -- it is reworking four existing SKILL.md files (write, edit, hook, idea) from generation-first to coaching-first, while adding three new data stores (ideas bank, saved drafts, brain dumps) and two new skill capabilities (engagement coaching, hook calibration) that must integrate seamlessly with the existing filesystem layout and skill-to-skill flow.
+The core architectural question for Milestone 3 is: **How should the `dprea/content-coach` repo be structured so that a stranger can install the plugin with two commands?** The answer, verified against official Claude Code documentation, involves restructuring the current repo from its development layout into a proper marketplace repository with the plugin nested inside.
 
-The architecture strategy is: **extend, don't replace**. New coaching behaviors modify existing SKILL.md workflows. New persistent data gets new directories under `content/brands/{name}/`. New standalone capabilities (brain dump parsing, engagement coaching) become supporting files or inline workflow additions rather than new top-level skills where possible.
+Claude Code's plugin distribution model works in two layers:
 
-## Current Architecture Snapshot
+1. **Marketplace** -- a repository with `.claude-plugin/marketplace.json` at root that catalogs available plugins
+2. **Plugin** -- a directory with `.claude-plugin/plugin.json` that contains skills, agents, hooks, and content
 
-```
-.claude/plugins/coach/
-  .claude-plugin/plugin.json
-  content/                            <-- plugin-bundled read-only content
-    hooks/templates/*.md              <-- 8 hook template categories
-    frameworks/formulas/*.md          <-- 10 copywriting framework cards
-    frameworks/playbooks/*.md         <-- 2 platform playbooks
-  skills/                             <-- 11 skill directories
-    write/   SKILL.md + 2 guides     <-- REWRITE target
-    edit/    SKILL.md + 1 rubric     <-- REWRITE target
-    hook/    SKILL.md                <-- MODIFY target
-    idea/    SKILL.md + 2 refs      <-- REWRITE target
-    new-brand/    SKILL.md           <-- no change
-    edit-brand/   SKILL.md           <-- no change
-    list-brands/  SKILL.md           <-- no change
-    add-sample/   SKILL.md           <-- no change
-    add-best-post/ SKILL.md          <-- no change
-    add-proven-hook/ SKILL.md        <-- no change
-    setup/   SKILL.md                <-- MODIFY (add new dirs to bootstrap)
+The current repo structure conflates these two layers. The marketplace.json exists at `.claude/plugins/.claude-plugin/marketplace.json` (a path that only makes sense during development, inside a `.claude/` directory) and the plugin lives at `.claude/plugins/coach/`. For distribution, the repo itself must BE the marketplace, with the plugin inside it.
 
-content/                              <-- user data (project-local)
-  brands/{name}/
-    profile.md
-    samples/*.md
-    best-posts/*.md
-    proven-hooks/*.md
-  hooks/templates/*.md                <-- user extensions
-  frameworks/**/*.md                  <-- user extensions
-```
+The critical insight: **plugins are copied to `~/.claude/plugins/cache` upon installation**. This means the plugin cannot reference files outside its own directory. User data (`content/` directory) is created by `/coach:setup` in the user's project -- it is never part of the plugin repo.
 
-## Milestone 2 Architecture Changes
+## Current Structure vs Required Structure
 
-### New Directory Structure
-
-Three new directories per brand, plus one shared directory:
+### Current Layout (Development)
 
 ```
-content/
-  brands/{name}/
-    profile.md                        <-- existing, no change
-    samples/*.md                      <-- existing, no change
-    best-posts/*.md                   <-- existing, no change
-    proven-hooks/*.md                 <-- existing, no change
-    ideas/                            <-- NEW: ideas bank
-      {slug}.md                       <-- one file per idea stub
-    drafts/                           <-- FORMALIZE: saved drafts
-      {slug}.md                       <-- one file per WIP draft
-    brain-dumps/                      <-- NEW: brain dump raw input + splits
-      {slug}.md                       <-- one file per brain dump session
+dprea/content-coach/            <-- repo root
+  .claude/
+    settings.json               <-- empty
+    plugins/
+      .claude-plugin/
+        marketplace.json        <-- marketplace manifest (wrong location for distro)
+      coach/                    <-- the actual plugin
+        .claude-plugin/
+          plugin.json           <-- plugin manifest
+        agents/
+          coach.md
+        content/
+          manifest.md
+          coaching/*.md
+          hooks/templates/*.md
+          frameworks/**/*.md
+        settings.json
+        skills/
+          setup/SKILL.md
+          write/SKILL.md + guides
+          edit/SKILL.md + rubric
+          hook/SKILL.md
+          idea/SKILL.md
+          new-brand/SKILL.md
+          edit-brand/SKILL.md
+          list-brands/SKILL.md
+          add-sample/SKILL.md
+          add-best-post/SKILL.md
+          add-proven-hook/SKILL.md
+  .planning/                    <-- development planning (not distributed)
+  content/                      <-- user data from development (not distributed)
+  README.md
+  LICENSE
+  CHANGELOG.md
 ```
 
-**Rationale for per-brand placement:** Ideas, drafts, and brain dumps are brand-specific artifacts. An idea for the agency brand should never bleed into personal brand ideation. Placing them under `content/brands/{name}/` follows the established pattern where all brand-specific data lives in the brand directory. Skills already use `content/brands/{name}/` path construction, so no new path patterns are needed.
-
-**Note on drafts/:** The current write skill already has a "save draft" step at the end (Step 7) that writes to `content/brands/{name}/drafts/{slug}.md`. Milestone 2 formalizes this directory as a first-class data store with resume capability, but the path is already established.
-
-### New Plugin-Bundled Content
+### Required Layout (Distribution)
 
 ```
-.claude/plugins/coach/
-  content/
-    coaching/                          <-- NEW: coaching reference material
-      engagement-checklist.md          <-- engagement coaching rubric
-      hook-calibration-guide.md        <-- controversy gauge + emotional drivers
-      writers-block-prompts.md         <-- actionable prompts for when stuck
-      brain-dump-guide.md              <-- how to parse and split brain dumps
-```
-
-**Rationale:** These are reference materials that coaching skills load on demand, exactly like the existing `critique-rubric.md` pattern in the edit skill. They are plugin-bundled (not user-created) because they encode coaching methodology, not user data.
-
-## Component-Level Integration Map
-
-### 1. Write Skill (REWRITE)
-
-**Current state:** 7-step generation workflow. Steps 1-4 gather context, Step 5 generates a full draft, Steps 6-7 format and present. The skill writes content for the user.
-
-**Target state:** Coaching workflow where the user writes and the coach guides. The skill never generates body text unprompted.
-
-**Integration points:**
-
-| Step | Current | After Coaching Rework | Notes |
-|------|---------|----------------------|-------|
-| 1 | Resolve brand/platform | Same + check for resumable drafts | Glob `drafts/*.md` with `status: draft` |
-| 2 | Load brand context | Same | No change |
-| 3 | Hook selection | Hook coaching: user writes hook, coach evaluates + calibrates | Load `hook-calibration-guide.md` |
-| 4 | Collect topic | Brain dump intake: accept messy input, propose structure | Load `brain-dump-guide.md` if input is long/messy |
-| 5 | Draft content (AI generates) | Coach through body: user writes sections, coach gives feedback | This is the fundamental behavior change |
-| 6 | Format for platform | Same | No change |
-| 7 | Present + iterate | Present + engagement coaching + save draft | Load `engagement-checklist.md` for final review |
-| NEW | -- | Resume draft flow | Read existing draft from `drafts/`, restore context |
-| NEW | -- | Post + comment pairing | After main post, coach comment on original |
-
-**File changes:**
-- `skills/write/SKILL.md` -- full rewrite (coaching workflow replaces generation workflow)
-- No new supporting files in skill directory (coaching references are in `content/coaching/`)
-
-**Key design decision -- resume flow:** When the user invokes `/coach:write {brand}` and drafts exist, present a choice: "Resume an existing draft or start fresh?" If resuming, read the draft file, load its frontmatter context (topic, platform, status), and continue coaching from where the user left off. The draft file's body IS the user's current work.
-
-**Key design decision -- post + comment pairing:** When the user indicates they are writing in response to another post, add a coaching phase after the main post is finalized: "Now let's write a comment on the original post that drives traffic to your content." This is a natural extension of the write flow, not a separate skill.
-
-### 2. Edit Skill (REWRITE)
-
-**Current state:** Dual-mode skill (critique + guided writing). Critique mode evaluates a pasted draft. Guided mode walks through hook/body/CTA sections.
-
-**Target state:** Coaching-first edit where the coach asks questions, surfaces tensions, and pushes the author to improve rather than providing rewrites.
-
-**Integration points:**
-
-| Aspect | Current | After Coaching Rework | Notes |
-|--------|---------|----------------------|-------|
-| Critique mode | Structured feedback + rewrite suggestions | Structured feedback + questions that guide the author to their own rewrites | Rewrites become "here's one option" not the default |
-| Guided mode | Hook/body/CTA with brief coaching | Same structure but deeper coaching at each step | Add engagement coaching at CTA phase |
-| Engagement coaching | Not present | Explicit check for open loops, tension, comment drivers | Load `engagement-checklist.md` |
-| Draft source | Paste or file path only | Also load from `drafts/` directory | Glob `content/brands/{name}/drafts/*.md` |
-
-**File changes:**
-- `skills/edit/SKILL.md` -- full rewrite (coaching tone and question-first approach)
-- `skills/edit/critique-rubric.md` -- modify to add coaching question prompts alongside rewrite suggestions
-
-### 3. Hook Skill (MODIFY)
-
-**Current state:** Four-mode browser/generator (browse, search, random, generate). Read-only exploration skill.
-
-**Target state:** Same four modes plus hook calibration. When a hook is selected or generated, the coach gauges controversy level and emotional driver, then confirms alignment with author intent.
-
-**Integration points:**
-
-| Aspect | Current | After Modification | Notes |
-|--------|---------|-------------------|-------|
-| Browse/search/random | No change | No change | These modes stay read-only |
-| Generate mode | Generate 3-5 hooks | Generate + calibrate each hook | Add calibration step |
-| Hook calibration | Not present | Controversy gauge (1-5) + emotional driver identification | Load `hook-calibration-guide.md` |
-| Cross-skill flow | Suggests `/coach:write` | Same, but passes calibration context | Calibration info in hook text or user memory |
-
-**File changes:**
-- `skills/hook/SKILL.md` -- modify generate mode to add calibration step
-- No structural changes to browse/search/random modes
-
-**Hook calibration design:** After presenting generated hooks, the coach adds a calibration note for each:
-
-```
-1. **Contrarian:** "Stop measuring developer productivity by lines of code."
-   Controversy: 3/5 (challenges common practice but not deeply offensive)
-   Emotional driver: Frustration (resonates with devs who feel mismeasured)
-
-   "This is a moderate take -- it'll get head nods from ICs and pushback from
-   engineering managers. Is that the reaction you want?"
-```
-
-This is a lightweight addition to the existing generate output format.
-
-### 4. Idea Skill (REWRITE)
-
-**Current state:** Four-mode ideation (generate ideas, mine transcript, check funnel, repurpose). Generates ideas for the user.
-
-**Target state:** Coaching-first ideation where the coach helps the user discover and develop their own ideas. New modes for brain dump organization and ideas bank management.
-
-**Integration points:**
-
-| Mode | Current | After Coaching Rework | Notes |
-|------|---------|----------------------|-------|
-| Generate ideas | AI generates 5-7 ideas | Coach asks probing questions, then helps structure user's ideas | Fundamental behavior change |
-| Mine transcript | Extract themes + generate ideas | Same extraction, but coach + user develop ideas together | Extraction stays AI-driven, development becomes coaching |
-| Check funnel mix | Analysis + gap-targeted ideas | Same analysis, coaching for gap-filling | Minor change |
-| Repurpose | Generate adapted content | Coach guides the user through adaptation | Moderate change |
-| Brain dump (NEW) | Not present | User pastes messy thoughts, coach identifies topics + proposes splits | New mode |
-| Ideas bank (NEW) | Not present | Save/browse/develop idea stubs | New mode |
-| Writer's block (NEW) | Not present | Actionable prompts to spark ideas | New mode |
-
-**File changes:**
-- `skills/idea/SKILL.md` -- full rewrite (coaching approach + 3 new modes)
-- Load `writers-block-prompts.md` for writer's block mode
-- Load `brain-dump-guide.md` for brain dump mode
-
-### 5. Setup Skill (MODIFY)
-
-**Current state:** Creates `content/brands`, `content/hooks/templates`, `content/frameworks`.
-
-**Target state:** Also creates the ideas/drafts/brain-dumps directories for each existing brand.
-
-**File changes:**
-- `skills/setup/SKILL.md` -- add new directories to the creation step
-- No new supporting files
-
-### 6. New Brand Skill (MODIFY)
-
-**Current state:** Creates brand directory with `samples/`, `best-posts/`, `proven-hooks/`.
-
-**Target state:** Also creates `ideas/`, `drafts/`, `brain-dumps/` subdirectories.
-
-**File changes:**
-- `skills/new-brand/SKILL.md` -- add three mkdir commands and .gitkeep files
-
-### 7. No Changes Required
-
-These skills need no modification for Milestone 2:
-
-| Skill | Why No Change |
-|-------|---------------|
-| edit-brand | Edits profile.md, which is unchanged |
-| list-brands | Could optionally show idea/draft counts, but not required |
-| add-sample | Ingests samples, which is unchanged |
-| add-best-post | Ingests best posts, which is unchanged |
-| add-proven-hook | Ingests proven hooks, which is unchanged |
-
-**Optional enhancement for list-brands:** Add draft count and idea count columns to the brand table. This is low-effort and useful but not a coaching-mode requirement. Defer if time is tight.
-
-## New Data Schemas
-
-### Ideas Bank Schema
-
-**File:** `content/brands/{name}/ideas/{slug}.md`
-
-```yaml
----
-brand: string        # Must match directory name
-date: YYYY-MM-DD     # Date idea was captured
-status: string       # seed | developing | ready | used
-topic: string        # Brief topic descriptor
-source: string       # Where the idea came from (brain-dump, conversation, reaction, transcript)
-platform: string     # Target platform if known (optional)
-funnel_stage: string # tofu | mofu | bofu (optional)
----
-
-## Idea
-
-{The core idea -- could be one sentence or several paragraphs}
-
-## Notes
-
-{Any additional context, related ideas, reference material}
-
-## Hook Candidates
-
-{Optional: hook attempts the user has brainstormed}
-```
-
-**Status lifecycle:**
-- `seed` -- just captured, minimal detail
-- `developing` -- user has added notes, hook candidates, or structure
-- `ready` -- enough detail to start a writing session
-- `used` -- turned into a draft (link to draft file in notes)
-
-**Rationale for status field:** Enables the ideas bank to serve as a pipeline. The coach can suggest "You have 3 ready ideas -- want to pick one to write?" This creates a natural flow from ideation to writing.
-
-### Saved Draft Schema
-
-**File:** `content/brands/{name}/drafts/{slug}.md`
-
-This schema already exists from Milestone 1's write skill (Step 7). Milestone 2 formalizes it with additional fields:
-
-```yaml
----
-brand: string        # Must match directory name
-platform: string     # linkedin | newsletter
-date: YYYY-MM-DD     # Date draft was started
-topic: string        # Brief topic descriptor
-status: string       # draft | review | final
-source_idea: string  # Path to idea file if originated from ideas bank (optional)
-last_coached: YYYY-MM-DD  # Date of last coaching session on this draft
-hook_calibration:    # Optional: from hook calibration
-  controversy: int   # 1-5
-  emotional_driver: string
----
-
-{The draft content -- the user's actual writing}
-```
-
-**Resume protocol:** When a skill reads a draft for resumption:
-1. Read frontmatter to restore context (brand, platform, topic)
-2. Read body to see current state of the writing
-3. Load brand profile (same as starting fresh)
-4. Continue coaching from the draft's current state -- do not re-ask setup questions
-
-### Brain Dump Schema
-
-**File:** `content/brands/{name}/brain-dumps/{slug}.md`
-
-```yaml
----
-brand: string        # Must match directory name
-date: YYYY-MM-DD     # Date brain dump was captured
-status: string       # raw | organized | split
-topic_count: int     # Number of distinct topics identified (after organization)
----
-
-## Raw Input
-
-{The user's unstructured brain dump, preserved exactly as provided}
-
-## Topics Identified
-
-{Added by the coach during organization -- numbered list of distinct topics}
-
-### Topic 1: {Title}
-
-{Extracted content related to this topic}
-**Suggested idea:** {One-line idea that could go to the ideas bank}
-
-### Topic 2: {Title}
-
-{Extracted content related to this topic}
-**Suggested idea:** {One-line idea that could go to the ideas bank}
-```
-
-**Flow:** Brain dump -> coach identifies topics -> user confirms splits -> each split becomes an idea in the ideas bank (status: seed, source: brain-dump). The brain dump file persists as an archive of the raw input.
-
-## New Plugin-Bundled Content Specifications
-
-### engagement-checklist.md
-
-**Location:** `.claude/plugins/coach/content/coaching/engagement-checklist.md`
-**Loaded by:** write skill (final review), edit skill (critique + guided mode)
-**Purpose:** Checklist the coach applies to evaluate engagement potential of a draft
-
-Contents should cover:
-- Open loop detection (does the post create questions the reader wants answered?)
-- Tension check (does the post present a conflict or challenge?)
-- Comment driver evaluation (does the CTA invite specific, easy responses?)
-- Shareability assessment (would the reader share this? Why?)
-- Scroll-stopping assessment (would this stop someone mid-scroll? What makes it compelling?)
-
-**Format:** Same pattern as `critique-rubric.md` -- structured dimensions with evaluation criteria and coaching question prompts.
-
-### hook-calibration-guide.md
-
-**Location:** `.claude/plugins/coach/content/coaching/hook-calibration-guide.md`
-**Loaded by:** hook skill (generate mode), write skill (hook coaching step)
-**Purpose:** Framework for gauging hook controversy and emotional drivers
-
-Contents should cover:
-- Controversy scale (1-5) with examples at each level
-- Emotional driver taxonomy (curiosity, frustration, aspiration, fear, validation, contrarian pride)
-- Audience-reaction prediction (who agrees, who pushes back, what conversation does this start?)
-- Intent confirmation prompts ("Is this the reaction you want from your audience?")
-
-### writers-block-prompts.md
-
-**Location:** `.claude/plugins/coach/content/coaching/writers-block-prompts.md`
-**Loaded by:** idea skill (writer's block mode)
-**Purpose:** Actionable prompts that help the user find ideas through friction and observation
-
-Contents should cover:
-- Reaction prompts ("Scroll social media until you find a post you disagree with")
-- Experience prompts ("What's a conversation from this week that surprised you?")
-- Pattern prompts ("What question do your clients keep asking?")
-- Contrarian prompts ("What does everyone in your industry believe that you think is wrong?")
-- Observation prompts ("What did you see someone do this week that was either brilliant or frustrating?")
-
-**Key design:** These are prompts for the AUTHOR, not for the AI. The coach presents the prompt, the author goes and does the activity, then comes back with raw material for the coach to help develop.
-
-### brain-dump-guide.md
-
-**Location:** `.claude/plugins/coach/content/coaching/brain-dump-guide.md`
-**Loaded by:** idea skill (brain dump mode)
-**Purpose:** Instructions for how the coach processes unstructured brain dumps
-
-Contents should cover:
-- How to identify topic boundaries in messy text
-- How to propose splits without losing the author's voice
-- How to extract the seed of an idea from noise
-- When to suggest splitting vs. when to suggest focusing
-- How to route each split to the ideas bank
-
-## Data Flow Changes
-
-### Current Flow (Milestone 1)
-
-```
-User invokes skill
-  |
-  v
-Load brand context (profile.md, samples, best-posts)
-  |
-  v
-AI generates content with user's voice
-  |
-  v
-User reviews, iterates, optionally saves
-```
-
-### New Flow (Milestone 2)
-
-```
-User invokes skill
-  |
-  v
-Check for resumable state (drafts/, ideas/)
-  |               |
-  |               v (if resuming)
-  |         Load draft/idea, restore context
-  |               |
-  v               v
-Load brand context (same as before)
-  |
-  v
-Coach guides user through creating content
-  |
-  +---> User writes hook --> Coach calibrates + evaluates
-  |
-  +---> User writes body --> Coach gives engagement feedback
-  |
-  +---> User writes CTA --> Coach checks engagement drivers
-  |
-  v
-Final engagement coaching review
-  |
-  v
-Save draft (auto or on request) to drafts/
-  |
-  v (optional)
-Post + comment pairing
+dprea/content-coach/            <-- repo root = marketplace root
+  .claude-plugin/
+    marketplace.json            <-- marketplace manifest at repo root
+  plugins/
+    coach/                      <-- the plugin directory
+      .claude-plugin/
+        plugin.json             <-- plugin manifest
+      agents/
+        coach.md
+      content/
+        manifest.md
+        coaching/*.md
+        hooks/templates/*.md
+        frameworks/**/*.md
+      settings.json
+      skills/
+        setup/SKILL.md
+        write/SKILL.md + guides
+        edit/SKILL.md + rubric
+        hook/SKILL.md
+        idea/SKILL.md
+        new-brand/SKILL.md
+        edit-brand/SKILL.md
+        list-brands/SKILL.md
+        add-sample/SKILL.md
+        add-best-post/SKILL.md
+        add-proven-hook/SKILL.md
+  README.md
+  LICENSE
+  CHANGELOG.md
+  .gitignore
 ```
 
 **Key differences:**
-1. **Resume check at start** -- skills check for existing WIP before asking setup questions
-2. **User writes, coach evaluates** -- the direction of content flow reverses
-3. **Engagement coaching layer** -- added at hook, body, and final review stages
-4. **Auto-save** -- drafts save automatically during coaching, not just at the end
-5. **Cross-artifact flow** -- ideas can become drafts, brain dumps can become ideas
+1. `marketplace.json` moves to `.claude-plugin/marketplace.json` at repo root (not inside `.claude/plugins/`)
+2. Plugin moves from `.claude/plugins/coach/` to `plugins/coach/`
+3. `.planning/` is excluded via `.gitignore`
+4. User data (`content/` at root) is excluded via `.gitignore`
+5. No `.claude/` directory in the distributed repo
 
-### Cross-Skill Data Flow
+## Installation Flow (Verified)
+
+Source: [Claude Code Discover Plugins docs](https://code.claude.com/docs/en/discover-plugins), [Plugin Marketplaces docs](https://code.claude.com/docs/en/plugin-marketplaces)
+
+### Step 1: User adds the marketplace
 
 ```
-Brain dump (idea skill)
-  |
-  v
-Ideas bank (idea skill)           <-- ideas/{slug}.md (status: seed)
-  |
-  v (user picks idea to develop)
-Ideas bank (idea skill)           <-- ideas/{slug}.md (status: ready)
-  |
-  v (user starts writing)
-Write skill                       <-- drafts/{slug}.md (status: draft)
-  |
-  v (user finishes)
-Edit skill (optional)             <-- drafts/{slug}.md (status: review)
-  |
-  v (user approves)
-Add-sample skill (optional)       <-- samples/{slug}.md
+/plugin marketplace add dprea/content-coach
 ```
 
-This pipeline is not enforced (users can start at any point) but the data structures support it. The `source_idea` field in drafts links back to the originating idea for traceability.
+This clones the repo and reads `.claude-plugin/marketplace.json` to discover available plugins. The marketplace is now registered locally.
 
-## Coaching Behavior Architecture
+### Step 2: User installs the plugin
 
-### The Fundamental Shift
-
-The coaching rework is primarily a SKILL.md content change, not a structural change. The same skill directory structure, the same filesystem paths, the same progressive disclosure patterns all remain. What changes is the behavioral instructions inside SKILL.md files.
-
-**Before (generation mode):**
-```markdown
-## Step 5: Draft content
-
-Generate the full draft using the hook as the opening, the topic as the
-core message, and the brand's voice as the style guide.
+```
+/plugin install coach@content-coach
 ```
 
-**After (coaching mode):**
-```markdown
-## Step 5: Coach through body writing
+Claude Code:
+1. Reads the marketplace entry for "coach"
+2. Resolves `source: "./plugins/coach"` relative to marketplace root
+3. **Copies** the `plugins/coach/` directory into `~/.claude/plugins/cache/`
+4. Registers the plugin in the user's settings (scope-dependent)
 
-Ask the user to write the body of their post. Provide scaffolding:
+### Step 3: User initializes their project
 
-"Your hook promised {hook's implicit promise}. Now write the body that
-delivers on that promise. Aim for {platform-appropriate length}.
-I'll give you feedback after each section."
-
-After each section the user provides:
-1. Acknowledge what's working (specific line or phrase)
-2. Ask one question that pushes for depth or specificity
-3. If needed, suggest ONE alternative phrasing (presented as "here's
-   one option" not "here's what you should write")
-
-Do NOT write the body for the user. If they ask you to generate it,
-redirect: "I'm here to help you write this, not write it for you.
-Tell me what you want to say and I'll help you say it better."
+```
+/coach:setup
 ```
 
-**This means:** The majority of Milestone 2 work is rewriting SKILL.md behavioral instructions. The architectural changes (new directories, new schemas, new supporting files) are real but secondary in effort to the coaching content authoring.
+This runs the setup skill which creates `content/brands/`, `content/hooks/templates/`, and `content/frameworks/` in the user's **current project directory** -- not inside the plugin cache.
 
-### Anti-Ghostwriting Enforcement
+### Step 4: User creates a brand and starts writing
 
-Every coaching skill needs a consistent anti-ghostwriting boundary. This should be defined once and referenced, not duplicated across skills.
+```
+/coach:new-brand my-brand
+/coach:write my-brand linkedin
+```
 
-**Recommendation:** Add a coaching principles section to each rewritten SKILL.md (or create a shared `coaching-principles.md` supporting file that multiple skills reference). The principles:
+### Alternative: Direct testing with --plugin-dir
 
-1. Never generate body text unless the user explicitly asks for "an example to react to"
-2. When generating example text, label it clearly: "Here's one way to say this. Take what works, change what doesn't."
-3. Ask questions before offering suggestions
-4. Suggest ONE alternative, not multiple options (decision fatigue is the enemy of writing)
-5. Celebrate specific good writing ("This line works because...")
-6. If the user is stuck, offer a writer's block prompt rather than writing for them
+For development or quick testing without marketplace registration:
 
-**Design decision -- shared file vs inline:** I recommend a shared `coaching-principles.md` file in `content/coaching/` that all four rewritten skills reference. This prevents drift and ensures the coaching philosophy is consistent. It is loaded once per skill invocation (one level deep from SKILL.md, following the established pattern).
+```bash
+git clone https://github.com/dprea/content-coach.git
+claude --plugin-dir ./content-coach/plugins/coach
+```
 
-## Manifest Updates
+This loads the plugin directly without caching, useful for development.
 
-The `content/manifest.md` needs updates to document the new schemas:
+## Plugin Manifest Configuration
+
+### marketplace.json (at repo root)
+
+Source: [Anthropic's official marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json)
+
+```json
+{
+  "name": "content-coach",
+  "description": "Content coaching plugin marketplace for multi-brand writing workflows",
+  "owner": {
+    "name": "Dustin Rea",
+    "email": "dustin@redhook.agency"
+  },
+  "plugins": [
+    {
+      "name": "coach",
+      "source": "./plugins/coach",
+      "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts.",
+      "version": "3.1.0",
+      "category": "productivity",
+      "author": {
+        "name": "Dustin Rea"
+      },
+      "homepage": "https://github.com/dprea/content-coach",
+      "repository": "https://github.com/dprea/content-coach",
+      "license": "MIT",
+      "keywords": [
+        "content",
+        "writing",
+        "coaching",
+        "brand",
+        "hooks",
+        "linkedin",
+        "newsletter",
+        "voice",
+        "multi-brand"
+      ]
+    }
+  ]
+}
+```
+
+**Important notes on versioning:** Per official docs, avoid setting version in both `marketplace.json` and `plugin.json`. For relative-path plugins (which this is), set the version in the marketplace entry. The plugin.json version takes priority if both are set, which can cause confusion.
+
+**Recommendation:** Keep `version` in `plugin.json` and omit it from `marketplace.json`, OR keep it in `marketplace.json` and remove it from `plugin.json`. Pick one place. Since `plugin.json` is the canonical identity of the plugin, keep it there.
+
+### plugin.json (inside plugin directory)
+
+Current `plugin.json` is already well-structured:
+
+```json
+{
+  "name": "coach",
+  "version": "3.1.0",
+  "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts. Install once, bring your own brands.",
+  "author": {
+    "name": "Dustin Rea"
+  },
+  "license": "MIT",
+  "keywords": [
+    "content", "writing", "coaching", "brand", "hooks",
+    "linkedin", "newsletter", "voice", "multi-brand"
+  ]
+}
+```
 
 **Additions needed:**
-- Ideas Bank Schema (path pattern, frontmatter, status lifecycle)
-- Saved Draft Schema (formalized from Milestone 1's ad-hoc pattern, new fields)
-- Brain Dump Schema (path pattern, frontmatter, organization structure)
-- Coaching Content directory description
-- Updated "Adding a New Brand" checklist (3 new directories)
+- `homepage` field pointing to GitHub repo
+- `repository` field pointing to GitHub repo
 
-## Build Order Recommendations
-
-The build order must respect these dependencies:
-
-1. **Coaching reference files must exist before skills can reference them.** Create `engagement-checklist.md`, `hook-calibration-guide.md`, `writers-block-prompts.md`, `brain-dump-guide.md`, and `coaching-principles.md` first.
-
-2. **New directory schemas must be defined before skills that read/write them.** Update the manifest and define ideas/drafts/brain-dumps schemas before rewriting skills.
-
-3. **Setup and new-brand must create new directories before skills populate them.** Modify setup and new-brand first so the directory structure exists.
-
-4. **Write skill depends on hook calibration and engagement coaching.** Rewrite hook skill's generate mode (adding calibration) before rewriting write skill.
-
-5. **Idea skill is the most independent.** Its new modes (brain dump, ideas bank, writer's block) have no upstream skill dependencies.
-
-6. **Edit skill benefits from engagement coaching content.** Rewrite after engagement checklist exists.
-
-**Suggested phase structure:**
-
-```
-Phase A: Foundations
-  - New data schemas (manifest update)
-  - New plugin-bundled coaching content (5 reference files)
-  - Setup + new-brand modifications (create new directories)
-
-Phase B: Idea Skill Rework
-  - Brain dump mode
-  - Ideas bank mode
-  - Writer's block mode
-  - Coaching rework of existing generate/transcript/funnel/repurpose modes
-
-Phase C: Hook Calibration
-  - Hook skill modification (add calibration to generate mode)
-
-Phase D: Write Skill Rework
-  - Resume draft flow
-  - Coaching workflow (hook coaching, body coaching, CTA coaching)
-  - Engagement coaching final review
-  - Post + comment pairing
-  - Auto-save to drafts
-
-Phase E: Edit Skill Rework
-  - Coaching-first critique mode
-  - Enhanced guided writing with engagement coaching
-  - Load from drafts directory
+```json
+{
+  "name": "coach",
+  "version": "3.1.0",
+  "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts. Install once, bring your own brands.",
+  "author": {
+    "name": "Dustin Rea"
+  },
+  "homepage": "https://github.com/dprea/content-coach",
+  "repository": "https://github.com/dprea/content-coach",
+  "license": "MIT",
+  "keywords": [
+    "content", "writing", "coaching", "brand", "hooks",
+    "linkedin", "newsletter", "voice", "multi-brand"
+  ]
+}
 ```
 
-**Rationale:** Phase A must be first (foundations). Phase B can start immediately after A because the idea skill is self-contained. Phase C is small and fast but must precede D. Phase D is the largest single rework. Phase E can happen in parallel with D if needed, or after.
+### settings.json (inside plugin directory)
 
-## Context Window Budget Analysis
+Current setting:
+```json
+{
+  "agent": "coach"
+}
+```
 
-Coaching mode potentially increases context consumption because:
-1. Longer conversations (coaching is iterative, not one-shot)
-2. More reference files loaded (engagement checklist, hook calibration, coaching principles)
-3. Resume flow loads existing draft content
+This is correct per official docs. It activates the `coach` agent (from `agents/coach.md`) as the default behavior when the plugin is enabled. This means when users simply talk to Claude in a project with the plugin enabled, they get the coaching agent's conversational behavior.
 
-**Estimated token costs per coaching session (write skill):**
+## Plugin Caching and Path Resolution
 
-| Load | Tokens | When |
-|------|--------|------|
-| SKILL.md | ~400 | Always |
-| Brand profile | ~300 | Always |
-| Writing samples (2) | ~400 | Always |
-| Best posts (1-2) | ~300 | Always |
-| Hook templates (2-3) | ~300 | If browsing hooks |
-| Engagement checklist | ~200 | Final review step |
-| Hook calibration guide | ~150 | Hook coaching step |
-| Coaching principles | ~100 | Always (loaded with SKILL.md) |
-| Existing draft (resume) | ~200-500 | If resuming |
-| **Total baseline** | **~1,400** | |
-| **Total with all optional** | **~2,650** | |
+Source: [Plugins Reference - Caching](https://code.claude.com/docs/en/plugins-reference#plugin-caching-and-file-resolution)
 
-This is within comfortable Claude Code context budgets. The main concern is not individual file loads but conversation length -- coaching sessions will be longer than generation sessions because the user is writing in the conversation. Recommend suggesting `/compact` for long coaching sessions.
+**Critical architectural constraint:** When users install a plugin via marketplace, Claude Code copies the plugin directory to `~/.claude/plugins/cache/`. This means:
 
-## Risk: SKILL.md Size
+1. The plugin **cannot reference files outside its own directory** after installation
+2. Paths like `../shared-utils` will not work
+3. The `content/` user data directory is NOT part of the plugin -- it lives in the user's project
+4. All skill paths that reference `content/brands/*/profile.md` work because they resolve relative to the user's project working directory, not the plugin installation path
 
-The coaching rework adds behavioral complexity to each SKILL.md:
-- Write SKILL.md: currently ~215 lines, will grow with coaching workflow, resume flow, post+comment pairing
-- Edit SKILL.md: currently ~200 lines, will grow with coaching questions
-- Idea SKILL.md: currently ~256 lines, will grow significantly with 3 new modes
+**This is already correct in the current implementation.** Skills reference user data via paths like `content/brands/*/profile.md` (relative to project root) and plugin-bundled content via paths like `.claude/plugins/coach/content/hooks/templates/*.md`.
 
-**Mitigation:** Follow the existing progressive disclosure pattern. The write skill already uses this (linkedin-guide.md, newsletter-guide.md are separate files). For Milestone 2:
+**Wait -- problem identified.** After installation via marketplace, the plugin lives at `~/.claude/plugins/cache/coach/` (or similar), NOT at `.claude/plugins/coach/`. This means any skill that references `.claude/plugins/coach/content/...` will BREAK because that path does not exist in the user's project.
 
-- Move detailed engagement coaching instructions to `engagement-checklist.md` (already planned)
-- Move hook calibration details to `hook-calibration-guide.md` (already planned)
-- Move brain dump processing to `brain-dump-guide.md` (already planned)
-- Move writer's block prompts to `writers-block-prompts.md` (already planned)
-- Keep SKILL.md as the workflow orchestrator that references these files
+### Path Problem Analysis
 
-Target: keep each SKILL.md under 500 lines (the official best practice recommendation).
+Let me trace through the skills to find all references to plugin-internal paths.
 
-## Patterns to Follow
+Skills that reference plugin-bundled content use paths like:
+- `.claude/plugins/coach/content/hooks/templates/*.md`
+- `.claude/plugins/coach/content/frameworks/formulas/*.md`
+- `.claude/plugins/coach/content/frameworks/playbooks/*.md`
+- `.claude/plugins/coach/content/coaching/coaching-principles.md`
+- `.claude/plugins/coach/content/coaching/engagement-checklist.md`
+- `.claude/plugins/coach/content/coaching/hook-calibration.md`
+- `.claude/plugins/coach/content/manifest.md`
 
-### Pattern: State Resumption via Filesystem
+**These paths assume the plugin is at `.claude/plugins/coach/` in the project directory.** When installed via marketplace to the cache, these paths will not resolve.
 
-**What:** Skills check for existing WIP files at invocation and offer to resume.
-**How:** Glob `content/brands/{name}/drafts/*.md` at skill start. If files with `status: draft` exist, present them as resume options.
-**Why it works:** This is pure filesystem state -- no memory, no database, no session tracking. The draft file IS the state. Claude reads it, understands the context, and continues coaching.
-**Trade-off:** No session transcript is preserved (the conversation history of how the draft got to its current state is lost between sessions). This is acceptable because the draft content itself is the output that matters.
+### Solution: Use Relative Paths Within the Plugin
 
-### Pattern: Cross-Artifact Linking
+Claude Code resolves skill file references (like `[reference.md](reference.md)`) relative to the skill's own directory. The `${CLAUDE_PLUGIN_ROOT}` environment variable is available for hooks, MCP servers, and scripts -- but NOT directly in skill markdown content.
 
-**What:** Data files reference each other via path.
-**How:** The `source_idea` field in a draft links to the originating idea file. The brain dump's `## Topics Identified` section notes which ideas were created from it.
-**Why it works:** Claude can follow these links to load context when needed. A coaching session on a draft can pull in the original idea for reference.
-**Trade-off:** Links can break if files are moved or renamed. Mitigation: use Glob to verify links exist before following them.
+**However**, skills can use the Read tool with Glob patterns. The question is: how does a marketplace-installed plugin reference its own bundled content?
 
-### Pattern: Coaching Reference as Supporting File
+**Answer from official docs on skills:** "Reference supporting files from `SKILL.md` so Claude knows what each file contains and when to load it." Supporting files are referenced via relative paths from the skill directory.
 
-**What:** Coaching methodology lives in dedicated reference files, not inline in SKILL.md.
-**How:** `engagement-checklist.md`, `hook-calibration-guide.md`, etc. are loaded on demand from `content/coaching/`.
-**Why it works:** Same progressive disclosure pattern as `critique-rubric.md` and platform guides. The coaching methodology is stable (changes rarely) while SKILL.md workflows may evolve.
-**Trade-off:** One additional file read per coaching session. Acceptable given the ~200 token cost per file.
+**Architecture decision required:** Plugin-bundled content (`content/` directory inside the plugin) needs to be accessible from skills. Two approaches:
+
+**Approach A: Move bundled content into skill directories as supporting files**
+
+Each skill that needs hook templates gets a symlink or copy. This is fragile and duplicative.
+
+**Approach B: Keep content directory, reference via relative paths from skills**
+
+From `skills/write/SKILL.md`, reference `../../content/hooks/templates/` using relative paths. Claude Code resolves these within the plugin's installed directory.
+
+**Approach C: Use Glob/Read tool patterns that work regardless of installation location**
+
+Skills currently instruct Claude to "use Glob to find `content/hooks/templates/*.md`" in the user's project. For plugin-bundled content, the skill needs to also search within its own plugin directory.
+
+**The actual mechanism:** When Claude processes a skill from a plugin, it knows the plugin's installation path. Tool calls like `Glob` and `Read` work with absolute paths. The skill instructions can tell Claude to "Read the file at `../../content/coaching/coaching-principles.md` relative to this skill" -- but this depends on how Claude resolves the path.
+
+**More likely correct approach:** The skill markdown can reference supporting files using relative paths (as documented), and Claude will read them from the plugin's actual installation location. This means the `content/` directory inside the plugin is accessible as long as the skill knows the relative path to it.
+
+### Recommended Path Strategy
+
+1. **Plugin-bundled content**: Skills reference these via relative markdown links. From `skills/write/SKILL.md`: `See [../../content/hooks/templates/](../../content/hooks/templates/)`. Claude reads these from wherever the plugin is installed.
+
+2. **User data**: Skills reference these via absolute-ish project paths: `content/brands/*/profile.md`. These resolve in the user's working directory.
+
+3. **Explicit instructions in skills**: Each skill should explicitly instruct Claude:
+   - "Read plugin-bundled templates from the `content/` directory within this plugin"
+   - "Read user content from `content/` in the project root"
+
+**Confidence: MEDIUM.** The exact path resolution behavior for marketplace-installed plugins referencing their own internal files via skill instructions needs validation. The official docs confirm that supporting files referenced from `SKILL.md` work via relative paths, but large directory trees referenced via Glob/Read in skill instructions may behave differently.
+
+**Testing required:** Install the plugin via `--plugin-dir` and verify that all content paths resolve correctly. Then test via actual marketplace installation.
+
+## .gitignore Recommendations
+
+The distribution repo should exclude:
+
+```gitignore
+# User data -- created by /coach:setup in user's project, not part of plugin
+content/
+
+# Development planning files
+.planning/
+
+# OS files
+.DS_Store
+*.swp
+*~
+
+# Development-only Claude settings
+.claude/settings.json
+.claude/settings.local.json
+
+# Old development plugin path (if any files linger)
+.claude/plugins/
+```
+
+**What to include in the repo:**
+- `plugins/coach/` -- the entire plugin with all skills, agents, content, settings
+- `.claude-plugin/marketplace.json` -- the marketplace manifest
+- `README.md`, `LICENSE`, `CHANGELOG.md` -- standard repo files
+
+**What NOT to include:**
+- `content/` at project root (user data from development)
+- `.planning/` (development planning)
+- `.claude/` directory (development settings and old plugin path)
+- Any user-specific brand profiles, samples, ideas, drafts
+
+## Migration Plan: Current to Distribution Structure
+
+### Files that move:
+
+| Current Location | New Location |
+|-----------------|-------------|
+| `.claude/plugins/.claude-plugin/marketplace.json` | `.claude-plugin/marketplace.json` |
+| `.claude/plugins/coach/` (entire directory) | `plugins/coach/` |
+
+### Files that stay at root:
+
+| File | Action |
+|------|--------|
+| `README.md` | Rewrite for distribution audience |
+| `LICENSE` | Keep as-is |
+| `CHANGELOG.md` | Update with current entries |
+
+### Files to exclude via .gitignore:
+
+| File/Dir | Reason |
+|----------|--------|
+| `content/` | User data from development |
+| `.planning/` | Development planning |
+| `.claude/` | Development settings |
+| `.DS_Store` | OS artifact |
+
+### Files to delete from repo:
+
+| File/Dir | Reason |
+|----------|--------|
+| `.claude/settings.json` | Empty, development-only |
+| `.claude/plugins/` | Moved to `plugins/` |
+
+## Architecture Patterns to Follow
+
+### Pattern 1: Marketplace-as-Repo
+
+Source: [Anthropic's claude-code repo](https://github.com/anthropics/claude-code), [Plugin Marketplaces docs](https://code.claude.com/docs/en/plugin-marketplaces)
+
+The repo IS the marketplace. The `.claude-plugin/marketplace.json` sits at repo root. Plugins live in a `plugins/` subdirectory. This is the pattern used by Anthropic's own demo marketplace.
+
+```
+repo-root/
+  .claude-plugin/
+    marketplace.json          <-- lists plugins
+  plugins/
+    plugin-a/                 <-- each plugin is self-contained
+      .claude-plugin/
+        plugin.json
+      skills/
+      agents/
+      ...
+    plugin-b/
+      ...
+  README.md
+```
+
+**Why this pattern:** It allows the marketplace to grow to multiple plugins later. Even with a single plugin, the pattern is clean and matches community expectations.
+
+### Pattern 2: Plugin Content Separation
+
+Plugin-bundled content (templates, frameworks, playbooks) lives INSIDE the plugin directory. User content (brands, samples, ideas, drafts) lives in the user's project directory. This separation is already implemented correctly.
+
+```
+Plugin directory (distributed):
+  content/                    <-- read-only reference material
+    coaching/
+    hooks/templates/
+    frameworks/
+
+User's project (created by /coach:setup):
+  content/                    <-- user's writable data
+    brands/
+    hooks/templates/          <-- user overrides
+    frameworks/               <-- user extensions
+```
+
+### Pattern 3: Version in One Place
+
+Per official docs: "When possible, avoid setting the version in both places."
+
+**Recommendation:** Keep `version` in `plugin.json` only. Remove from `marketplace.json` plugin entry. The plugin manifest is the single source of truth for version.
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern: Separate Coach Skill for Everything
+### Anti-Pattern 1: Plugin Assumes Its Own Installation Path
 
-**Temptation:** Create a new `/coach:coach` or `/coach:engage` skill for engagement coaching, a `/coach:calibrate` for hook calibration, a `/coach:braindump` for brain dumps.
-**Why wrong:** Proliferating skills fragments the user experience. The user should not need to invoke 3 skills to write one post. Engagement coaching is part of writing and editing. Hook calibration is part of hook selection. Brain dumps are a form of ideation.
-**Do instead:** Add coaching capabilities to existing skills. New modes within existing skills (like brain dump mode in the idea skill) are preferable to new top-level skills.
+**What:** Skills hardcode `.claude/plugins/coach/content/...` as the path to plugin-bundled content.
 
-### Anti-Pattern: Storing Coaching State in Memory
+**Why bad:** When installed via marketplace, the plugin is at `~/.claude/plugins/cache/coach/`, not `.claude/plugins/coach/`. The hardcoded path breaks.
 
-**Temptation:** Use Claude's auto-memory to track "where the user left off" in a coaching session.
-**Why wrong:** Auto-memory is for preferences and patterns, not for session state. A half-written draft is not a memory -- it is an artifact. Drafts on the filesystem are inspectable, versionable, and persistent without depending on Claude's memory system.
-**Do instead:** Write WIP to `drafts/` with meaningful frontmatter. The file is the state.
+**Instead:** Skills should reference plugin-internal files via relative paths from the skill file, or instruct Claude to find them relative to the plugin root. Supporting files referenced in SKILL.md use relative path resolution.
 
-### Anti-Pattern: Overly Structured Coaching Flow
+### Anti-Pattern 2: User Data in Plugin Repo
 
-**Temptation:** Define a rigid step-by-step coaching script that must be followed in order.
-**Why wrong:** Coaching is conversational. A user might jump from body to hook, change their mind about the platform, or abandon the current approach entirely. The coaching flow should be a guide, not a script.
-**Do instead:** Define phases (hook, body, CTA, final review) as sections the coach moves through, but allow the user to navigate freely. "We were working on the body, but you want to revisit the hook? Sure, let's go back."
+**What:** Including example brands, sample user data, or development content in the distributed plugin.
 
-### Anti-Pattern: Generating Content "To React To"
+**Why bad:** Gets copied to the plugin cache. Creates confusion about what's "real" content vs examples. Gets overwritten on plugin updates.
 
-**Temptation:** When the user is stuck, generate a full draft for them to "react to" and edit.
-**Why wrong:** This is ghostwriting with extra steps. The user ends up editing AI prose rather than writing their own. The resulting content sounds like edited AI, not authentic authorial voice.
-**Do instead:** When stuck, offer a writer's block prompt or ask a specific question: "What's the one thing you want the reader to take away from this?" Then coach from their response.
+**Instead:** User data is always created by `/coach:setup` and `/coach:new-brand` in the user's project. Examples belong in README documentation, not in the plugin directory.
+
+### Anti-Pattern 3: Version Duplication
+
+**What:** Setting version in both `marketplace.json` plugin entry and `plugin.json`.
+
+**Why bad:** `plugin.json` version silently takes priority. Marketplace shows one version, plugin reports another.
+
+**Instead:** Set version in `plugin.json` only.
+
+## Scoping and Installation Considerations
+
+### Scope Options
+
+| Scope | Settings File | Use Case |
+|-------|--------------|----------|
+| `user` (default) | `~/.claude/settings.json` | Personal install, works across all projects |
+| `project` | `.claude/settings.json` | Team install, committed to version control |
+| `local` | `.claude/settings.local.json` | Project-specific, gitignored |
+
+**Recommendation for README:** Guide users to install at `user` scope (default). This makes the plugin available in any project where they want to coach content.
+
+### Team Configuration
+
+Teams can auto-install the marketplace by adding to their project's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "content-coach": {
+      "source": {
+        "source": "github",
+        "repo": "dprea/content-coach"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "coach@content-coach": true
+  }
+}
+```
+
+## Open Questions Requiring Validation
+
+### 1. Path Resolution for Plugin-Internal Content (MEDIUM confidence)
+
+**Question:** When a marketplace-installed skill instructs Claude to "Read `.claude/plugins/coach/content/coaching/coaching-principles.md`", does Claude resolve this relative to the project working directory (where the file does NOT exist) or relative to the plugin's cache location?
+
+**Hypothesis:** Claude resolves tool calls (Read, Glob) against the project working directory. Plugin-internal files are only accessible via relative path references in SKILL.md markdown, not via tool instructions in skill content.
+
+**Impact:** If this hypothesis is correct, all skills that instruct Claude to Glob or Read plugin-bundled content need their paths updated. This is the single biggest risk in the migration.
+
+**Validation approach:** Test with `--plugin-dir` pointing to `plugins/coach/` from a different project directory. Check if Glob/Read instructions find the plugin-bundled content.
+
+**Possible fix if paths break:** Move coaching reference content into skill supporting files (e.g., `skills/write/coaching-principles.md` alongside `skills/write/SKILL.md`). This guarantees accessibility via relative paths but creates duplication.
+
+### 2. Plugin Content Directory Naming Collision
+
+**Question:** The plugin has a `content/` directory (bundled templates) and the user's project also has a `content/` directory (user data). Skills currently search both. After marketplace installation, do skills still find the plugin's `content/` directory?
+
+**Related to question 1.** If plugin-internal files are only accessible via relative path resolution from SKILL.md, then the dual-search pattern (Glob both plugin content and user content) may need rethinking.
+
+### 3. Settings.json Agent Activation
+
+**Question:** The plugin's `settings.json` sets `"agent": "coach"`, which activates the coaching agent as default behavior. Does this work correctly when the plugin is marketplace-installed, or does it only work with `--plugin-dir`?
+
+**Hypothesis:** This works for marketplace-installed plugins per official docs: "Setting `agent` activates one of the plugin's custom agents as the main thread."
+
+**Confidence:** HIGH based on documentation.
+
+## Confidence Assessment
+
+| Area | Confidence | Reason |
+|------|-----------|--------|
+| Repo structure (marketplace pattern) | HIGH | Verified against Anthropic's own repos and official docs |
+| marketplace.json format | HIGH | Schema and examples from official docs |
+| plugin.json format | HIGH | Current format is correct, minor additions needed |
+| Installation commands | HIGH | Documented in official discover-plugins page |
+| Plugin caching behavior | HIGH | Explicitly documented in plugins-reference |
+| .gitignore requirements | HIGH | Straightforward: exclude user data and dev files |
+| Path resolution for plugin content | MEDIUM | Documented for supporting files, uncertain for tool instructions |
+| settings.json agent activation | HIGH | Explicitly documented feature |
+| Dual-search content pattern | MEDIUM | Works in development, needs validation post-install |
 
 ## Sources
 
-- [Claude Code Plugin Documentation](https://code.claude.com/docs/en/plugins) -- Official plugin structure, skill placement, plugin.json manifest (HIGH confidence)
-- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) -- Progressive disclosure, SKILL.md sizing, workflow patterns, anti-patterns (HIGH confidence)
-- [Existing plugin codebase](../../../.claude/plugins/coach/) -- Direct analysis of all 11 SKILL.md files, manifest, supporting files (HIGH confidence)
-- [What I Learned Building Claude Code Plugins](https://pierce-lamb.medium.com/what-i-learned-while-building-a-trilogy-of-claude-code-plugins-72121823172b) -- Filesystem as persistent state, context window as RAM metaphor (MEDIUM confidence)
-- [Planning with Files](https://github.com/OthmanAdi/planning-with-files) -- Persistent markdown planning pattern for Claude Code (MEDIUM confidence)
-
----
-*Architecture research for: Milestone 2 -- Coaching Experience*
-*Researched: 2026-02-27*
-*Builds on existing plugin with 11 skills, 3 brands, established filesystem patterns*
+- [Claude Code Plugins - Create Plugins](https://code.claude.com/docs/en/plugins) - Official plugin creation guide
+- [Claude Code Plugins Reference](https://code.claude.com/docs/en/plugins-reference) - Complete technical specifications
+- [Claude Code Discover Plugins](https://code.claude.com/docs/en/discover-plugins) - Installation and marketplace usage
+- [Claude Code Plugin Marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) - Marketplace creation and distribution
+- [Claude Code Skills](https://code.claude.com/docs/en/slash-commands) - Skills system documentation
+- [Anthropic claude-code marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json) - Official example marketplace
+- [Anthropic claude-code plugins directory](https://github.com/anthropics/claude-code/tree/main/plugins) - Official example plugins
+- [Claude Code Plugin Template](https://github.com/ivan-magda/claude-code-plugin-template) - Community template repo

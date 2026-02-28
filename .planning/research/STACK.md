@@ -1,529 +1,431 @@
-# Stack Additions: Milestone 2 -- Coaching Experience
+# Technology Stack: Claude Code Plugin Distribution
 
-**Project:** Redhook Content Coach
-**Milestone:** 2 (Coaching Experience)
+**Project:** content-coach GitHub distribution
 **Researched:** 2026-02-27
-**Confidence:** HIGH
+**Confidence:** HIGH (verified against official Claude Code documentation at code.claude.com)
 
-## Context
+## Overview
 
-Milestone 1 established the complete plugin foundation: brand profiles, content library, hook database, framework cards, platform playbooks, and 11 working skills. The "stack" is file organization + Claude Code's skill system. There is no code to compile, no server, no packages.
+This is not a typical "technology stack" document. The plugin is already built. The distribution stack is the Claude Code plugin system itself -- a set of file conventions, JSON schemas, and CLI commands that make a directory of markdown files installable as a plugin. No build tools, no package managers, no compilation. Just the right files in the right places.
 
-Milestone 2 reworks the core experience from generation to coaching and adds new persistent data types (ideas bank, saved drafts) and new interaction patterns (brain dump parsing, engagement coaching, conversational coaching). This document covers ONLY the structural additions needed -- not re-documenting what already exists.
+## How Claude Code Plugin Distribution Works
 
-## What Already Works (Do Not Change)
+### The Two-Layer System
 
-These Milestone 1 patterns are validated and should remain untouched:
+Claude Code uses a **marketplace + plugin** model:
 
-| Pattern | Location | Status |
-|---------|----------|--------|
-| Brand profiles as markdown + YAML frontmatter | `content/brands/{name}/profile.md` | Validated |
-| Skill directories with SKILL.md + supporting files | `.claude/plugins/coach/skills/{name}/` | Validated |
-| Dual-search (plugin-bundled + user extensions) | `.claude/plugins/coach/content/` + `content/` | Validated |
-| Manifest as schema documentation | `.claude/plugins/coach/content/manifest.md` | Validated |
-| Critique rubric as supporting file | `.claude/plugins/coach/skills/edit/critique-rubric.md` | Validated |
-| Funnel taxonomy as supporting file | `.claude/plugins/coach/skills/idea/funnel-taxonomy.md` | Validated |
-| Content management skills (add-sample, add-best-post, etc.) | Unchanged | Validated |
+1. **Marketplace** = a catalog (JSON file) listing available plugins and where to find them
+2. **Plugin** = a directory with skills, agents, hooks, and a manifest
 
----
+A single GitHub repository can be BOTH the marketplace AND the plugin. This is the recommended approach for `dprea/content-coach`: the repo root is the marketplace, and the plugin lives inside it.
 
-## New File Structure Additions
+### Install Flow for a New User
 
-### 1. Ideas Bank: `content/brands/{name}/ideas/`
-
-**What:** A persistent scratch pad for half-formed ideas, stubs, and brain dumps that the author can return to later.
-
-**Path pattern:** `content/brands/{name}/ideas/{slug}.md`
-
-**Why per-brand, not global:** Ideas are anchored to a specific brand's voice, audience, and content pillars. A cross-brand ideas dump would lose this context and force the skill to ask "which brand?" every time the user revisits an idea. Keeping ideas inside the brand directory means the coaching skill auto-loads the brand context when working on an idea.
-
-**Schema:**
-
-```yaml
----
-brand: {name}
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-status: seed | developing | ready
-source: brain-dump | reaction | transcript | session | manual
-tags: [content-pillar, funnel-stage, or free-form]
----
-
-## Idea
-
-{The raw idea -- can be a single sentence, a paragraph, or a multi-paragraph brain dump}
-
-## Coach Notes
-
-{Added by the coaching skill during sessions -- observations, suggestions, related hooks.
-Empty on creation. Grows over time as the author revisits the idea.}
-```
-
-**Key design decisions:**
-
-- **`status` field uses three stages, not two.** `seed` = raw capture, untouched. `developing` = coach has worked on it at least once. `ready` = author considers it ready to become a draft. This avoids a binary done/not-done that does not reflect the creative process.
-- **`source` field tracks where the idea came from.** This enables the coaching skill to handle different idea types differently: a `brain-dump` source triggers the splitting workflow; a `reaction` source triggers the post + comment pairing workflow.
-- **`updated` field tracks recency.** When listing ideas, sort by `updated` (most recently touched first) so active work surfaces above stale seeds.
-- **No `platform` field in ideas.** Platform choice happens later when the idea becomes a draft. Ideas are platform-agnostic.
-- **Coach Notes section is append-friendly.** Each coaching session appends observations rather than replacing them. This builds a history of how the idea evolved.
-
-**Why NOT a single monolithic ideas file:** Individual files per idea mean the coaching skill can load one idea at a time without pulling the entire bank into context. With a monolithic file, revising idea #47 forces loading all 100+ ideas. Individual files also make status filtering trivial via Glob + Grep on frontmatter.
-
-### 2. Saved Drafts: `content/brands/{name}/drafts/`
-
-**What:** Work-in-progress posts saved and resumable across sessions.
-
-**Path pattern:** `content/brands/{name}/drafts/{slug}.md`
-
-**This path already exists conceptually.** The write skill (Milestone 1) already saves drafts to `content/brands/{name}/drafts/{slug}.md` with basic frontmatter. Milestone 2 extends this schema to support coaching-mode resumption.
-
-**Extended schema:**
-
-```yaml
----
-brand: {name}
-platform: linkedin | newsletter
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-topic: {brief topic descriptor}
-status: in-progress | review | done
-source_idea: ideas/{slug}.md   # optional -- links back to the idea that spawned this draft
-hook_framework: contrarian | curiosity-gap | pain-point | etc.  # optional
-funnel_stage: tofu | mofu | bofu  # optional
----
-
-## Current Draft
-
-{The latest version of the post text}
-
-## Coaching History
-
-### Session: YYYY-MM-DD
-{What was worked on, what feedback was given, what the author decided}
-```
-
-**Key additions over Milestone 1:**
-
-- **`updated` field.** Required for resume-ability. When listing drafts, sort by `updated` to surface active work.
-- **`status` field with three states.** `in-progress` = actively being coached. `review` = author thinks it is done, wants final coaching pass. `done` = approved, ready to publish or archive.
-- **`source_idea` field.** Optional backlink to the idea that spawned this draft. Enables the coaching skill to trace lineage and avoids duplicate work.
-- **`hook_framework` field.** Records which hook framework was used so the coaching skill can reference it during revision.
-- **Coaching History section.** Append-only log of what happened in each coaching session. This is the key to cross-session resumption: when the author returns to a draft, the coaching skill reads this section to understand where they left off and what was already discussed.
-
-**Why NOT store drafts outside the brand directory:** Same rationale as ideas -- drafts need brand context for voice coaching. Keeping them inside the brand directory means the coaching skill auto-resolves the brand from the file path.
-
-### 3. Engagement Coaching Reference: Supporting File
-
-**What:** A reference file for engagement coaching principles -- open loops, tension, hooks, CTAs, comment drivers.
-
-**Path:** `.claude/plugins/coach/skills/edit/engagement-rubric.md` (new supporting file alongside the existing `critique-rubric.md`)
-
-**Why a separate file, not merged into critique-rubric.md:** The critique rubric evaluates drafts across 5 dimensions. Engagement coaching is a different concern: it pushes for specific engagement techniques during the writing process, not just in post-hoc critique. Keeping it separate means:
-- The edit skill loads it only when engagement coaching is requested
-- The write skill can also reference it during coaching mode
-- It can grow independently without bloating the critique rubric
-
-**Contents should cover:**
-
-| Engagement Technique | What It Is | How to Coach It |
-|---------------------|-----------|-----------------|
-| Open loops | Unanswered questions that create curiosity | Identify where to plant them, how to delay resolution |
-| Unresolved tension | Conflict or disagreement left hanging | How to introduce it without being clickbait |
-| Comment-driving hooks | Opening lines that provoke responses | Patterns: contrarian take, personal confession, specific question |
-| CTAs that convert | Closing asks matched to platform and funnel stage | Platform-specific CTA patterns and anti-patterns |
-| Emotional drivers | The feeling that makes someone engage | Fear, aspiration, belonging, outrage, curiosity |
-
-### 4. Hook Calibration Reference: Supporting File
-
-**What:** A reference file for gauging controversy level and emotional driver of a hook.
-
-**Path:** `.claude/plugins/coach/skills/hook/calibration-guide.md` (new supporting file in the hook skill directory)
-
-**Contents should cover:**
-
-- **Controversy gauge:** A 1-5 scale from "universally agreed" to "will get you canceled." Helps the author calibrate whether their hook matches their intent. A coach asks: "This is about a 3 on the controversy scale -- you'll get disagreement but not backlash. Is that what you want?"
-- **Emotional driver identification:** Map hooks to their primary emotional driver (curiosity, fear, aspiration, belonging, outrage, recognition). Help the author understand WHY a hook works, not just that it does.
-- **Intent confirmation pattern:** The coaching flow for calibration: (1) identify the controversy level, (2) identify the emotional driver, (3) ask the author if that matches their intent, (4) if mismatch, suggest adjustments.
-
-### 5. Writer's Block Prompts: Supporting File
-
-**What:** A collection of actionable prompts to help authors generate ideas when stuck.
-
-**Path:** `.claude/plugins/coach/skills/idea/writers-block-prompts.md` (new supporting file in the idea skill directory)
-
-**Why a supporting file, not inline in SKILL.md:** The prompt collection will grow over time as new prompts are added. Keeping it in a separate file means the idea skill loads it only when the user reports being stuck, and the collection can be extended without touching the skill logic.
-
-**Structure:**
-
-```markdown
-# Writer's Block Prompts
-
-## Friction Starters
-Prompts that generate ideas from disagreement or reaction.
-- Scroll social media until you find a post you disagree with...
-- Think of the last piece of advice you received that was wrong...
-
-## Experience Mining
-Prompts that pull ideas from the author's lived experience.
-- What mistake did you make this week that others could learn from?
-- What question did a client/colleague ask you recently?
-
-## Constraint Challenges
-Prompts that use creative constraints to spark ideas.
-- Write a post using only questions...
-- Explain your expertise to a 12-year-old...
-```
-
-### 6. Post + Comment Pairing: No New Files Needed
-
-**What:** When writing from a reaction to another post, the coach helps write both the author's post AND a comment on the original.
-
-**Why no new file structure:** The comment is part of the coaching session output, not a persisted artifact. The post itself saves as a normal draft. The comment is ephemeral -- the author copies it to the platform. If the author wants to save the comment, they can include it in the draft file's Coaching History section.
-
-The only structural requirement is that the idea's `source: reaction` field signals to the coaching skill that it should offer the post + comment pairing workflow.
-
----
-
-## SKILL.md Structural Changes
-
-### The Core Shift: Generation to Coaching
-
-Every existing skill (write, edit, hook, idea) needs its SKILL.md rewritten. The structural change is not about file format -- it is about the instruction pattern inside the SKILL.md.
-
-**Generation pattern (Milestone 1 -- being replaced):**
-
-```markdown
-## Step N: Draft content
-
-Generate the full draft using the hook as the opening...
-
-### Voice and anti-template rules
-The draft must sound like the user, not like a template...
-```
-
-The skill tells Claude to write content on behalf of the author.
-
-**Coaching pattern (Milestone 2 -- new):**
-
-```markdown
-## Step N: Coach the author's draft
-
-The author writes. You coach. NEVER generate a full draft unprompted.
-
-### Coaching behavior
-1. Ask the author to write their opening line
-2. Read what they wrote
-3. Respond with: what works, what to consider changing, and ONE specific suggestion
-4. Ask if they want to revise or move on
-5. Repeat for each section (body, CTA)
-
-### When the author asks you to "just write it"
-Say: "I can suggest a version, but you'll get better results writing it yourself.
-Here's a starting point: [one sentence]. Now make it yours."
-Never hand over a complete draft without the author's input first.
-```
-
-The skill tells Claude to coach the author through writing their own content.
-
-**Key structural differences:**
-
-| Aspect | Generation Mode | Coaching Mode |
-|--------|----------------|---------------|
-| Who writes the content | Claude generates | Author writes, Claude coaches |
-| Step structure | Linear: collect input, generate output | Iterative: prompt, evaluate, suggest, repeat |
-| Output format | Final draft | Author's draft with coaching annotations |
-| Anti-template rules | Applied during generation | Taught to the author as coaching feedback |
-| Session length | Short (generate and done) | Long (back-and-forth across multiple sections) |
-
-### New Frontmatter Consideration: `allowed-tools` Expansion
-
-Current skills use `allowed-tools: [Read, Write, Grep, Glob]`. Coaching-mode skills need the same tools, no additions. The coaching interaction happens through conversation, not through new tools. Write tool access is needed for saving ideas and drafts.
-
-### No New Frontmatter Fields Needed
-
-The official SKILL.md frontmatter fields are: `name`, `description`, `argument-hint`, `disable-model-invocation`, `user-invocable`, `allowed-tools`, `model`, `context`, `agent`, `hooks`. None of the coaching features require new frontmatter. The coaching behavior is entirely encoded in the markdown instructions within the SKILL.md.
-
-**Do NOT use `context: fork` for coaching skills.** Coaching requires conversational back-and-forth with the author. Forked subagent context loses the conversation history, which defeats the purpose. All coaching skills must run inline (the default).
-
----
-
-## New Skills to Add
-
-### `/coach:braindump` -- Brain Dump Organization
-
-**Path:** `.claude/plugins/coach/skills/braindump/SKILL.md`
-
-**Why a new skill, not a mode in `/coach:idea`:** Brain dump processing is a distinct workflow from ideation. The idea skill generates ideas from prompts, pillars, and transcripts. Brain dump processing takes an existing block of raw text and organizes it. The cognitive task is different (organize vs. generate) and the coaching interaction is different (splitting and refining vs. brainstorming). A separate skill keeps each SKILL.md under the 500-line guidance.
-
-**Workflow:**
-1. Author pastes a brain dump (unstructured thoughts, multiple topics mixed together)
-2. Skill identifies distinct topics within the dump
-3. Skill proposes splitting into individual ideas
-4. Author confirms or adjusts the splits
-5. Each confirmed split becomes an individual idea file in `content/brands/{name}/ideas/`
-
-**Supporting files:** None needed. The brain dump skill reads the manifest for the idea schema and writes to the ideas directory.
-
-### `/coach:engage` -- Engagement Coaching
-
-**Path:** `.claude/plugins/coach/skills/engage/SKILL.md`
-
-**Why a new skill, not embedded in edit:** Engagement coaching is proactive (applied during writing) while critique is reactive (applied to finished drafts). The edit skill already has two modes (critique + guided writing) and is near the 500-line limit. Adding engagement coaching as a third mode would exceed the limit and blur the skill's purpose.
-
-**Supporting files:** `engagement-rubric.md` (referenced from the engage skill's directory or from the edit skill's directory via relative path -- prefer collocating it with engage since it is the primary consumer).
-
-**Workflow:**
-1. Author provides a draft (or is in the middle of writing)
-2. Skill evaluates the draft against engagement techniques
-3. Skill coaches: where to add open loops, how to increase tension, whether the CTA drives comments
-4. Author revises, skill re-evaluates
-
-### `/coach:ideas` -- Ideas Bank Management
-
-**Path:** `.claude/plugins/coach/skills/ideas/SKILL.md`
-
-**Why a new skill:** Ideas bank management (list, browse, revisit, develop, clean up) is a distinct workflow from ideation (generate new ideas). The existing `/coach:idea` generates ideas; `/coach:ideas` manages the persistent bank. The name difference is intentional: `idea` = generate, `ideas` = manage the bank.
-
-**Workflow modes:**
-1. **List** -- Show all ideas for a brand, sorted by updated date, filterable by status
-2. **Develop** -- Pick an idea and coach the author to flesh it out
-3. **Promote** -- Move a `ready` idea into a draft file
-4. **Clean up** -- Archive or delete stale seeds
-
-### Conversational Coaching: No New Skill
-
-**Why:** Conversational coaching is not a separate workflow -- it is a behavior that all coaching skills should exhibit. When the author starts talking naturally instead of following a structured flow, the skill should flow with them. This is achieved by adding a "Conversational Mode" section to each coaching skill's SKILL.md that instructs Claude to:
-- Detect when the author is exploring rather than executing a step
-- Follow the author's lead instead of enforcing the step sequence
-- Return to the structured flow when the author is ready
-
-This is an instruction-level change, not a structural change. It does not need its own skill or supporting files.
-
----
-
-## Manifest Schema Updates
-
-The manifest (`content/manifest.md`) needs two additions:
-
-### Ideas Schema
-
-```markdown
-## Idea Schema
-
-**File:** `content/brands/{name}/ideas/{slug}.md`
-
-**Required frontmatter:**
-
-\`\`\`yaml
-brand: string        # Must match directory name
-created: YYYY-MM-DD  # Date idea was captured
-updated: YYYY-MM-DD  # Date idea was last touched
-status: string       # seed | developing | ready
-source: string       # brain-dump | reaction | transcript | session | manual
-\`\`\`
-
-**Optional frontmatter:**
-
-\`\`\`yaml
-tags: [array]        # Content pillars, funnel stages, or free-form tags
-\`\`\`
-
-**Required sections:**
-
-- **Idea** -- The raw idea text
-- **Coach Notes** -- Coaching observations appended over time (empty on creation)
-
-**Body:** The idea text, as raw or polished as the author provides.
-```
-
-### Draft Schema Update
-
-The existing draft save pattern in the write skill uses basic frontmatter. The manifest should document the extended schema:
-
-```markdown
-## Draft Schema (Extended)
-
-**File:** `content/brands/{name}/drafts/{slug}.md`
-
-**Required frontmatter:**
-
-\`\`\`yaml
-brand: string        # Must match directory name
-platform: string     # linkedin | newsletter
-created: YYYY-MM-DD  # Date draft was started
-updated: YYYY-MM-DD  # Date draft was last edited
-topic: string        # Brief topic descriptor
-status: string       # in-progress | review | done
-\`\`\`
-
-**Optional frontmatter:**
-
-\`\`\`yaml
-source_idea: string    # Relative path to source idea file
-hook_framework: string # Which hook template category was used
-funnel_stage: string   # tofu | mofu | bofu
-\`\`\`
-
-**Required sections:**
-
-- **Current Draft** -- The latest version of the post text
-- **Coaching History** -- Append-only log of coaching sessions (empty on creation)
-```
-
----
-
-## What NOT to Add
-
-### Do NOT add a database or structured storage layer
-
-**Why proposed:** "Ideas and drafts need querying -- filter by status, sort by date, search by tag."
-
-**Why wrong:** Claude's Grep and Glob tools ARE the query engine. `Grep "status: seed" content/brands/agency/ideas/` filters by status. `Glob "content/brands/*/ideas/*.md"` finds all ideas. YAML frontmatter on markdown files is a perfectly adequate "schema" for the volume this plugin handles (tens to low hundreds of files per brand). Adding SQLite or any database introduces complexity, a dependency, and a second source of truth for zero benefit.
-
-### Do NOT add session state files
-
-**Why proposed:** "Coaching sessions are multi-turn. We need to track where in the workflow the user is."
-
-**Why wrong:** Claude Code already maintains conversation context within a session. The skill does not need external state tracking for in-session flow. For cross-session resumption, the Coaching History section in draft files serves this purpose. Writing a separate `session-state.json` would create stale state that conflicts with actual conversation context.
-
-### Do NOT add an MCP server
-
-**Why proposed:** "An MCP server could provide structured API access to the ideas bank and drafts."
-
-**Why wrong:** The plugin's data is local markdown files. Claude's built-in Read/Write/Glob/Grep tools already provide full access. An MCP server would add a process to manage, a protocol to debug, and a dependency to maintain -- all to do what filesystem tools already do. MCP servers make sense for external services (Notion, databases, APIs). They are unnecessary for local file access.
-
-### Do NOT add hooks for auto-saving
-
-**Why proposed:** "Plugin hooks could auto-save drafts after each coaching turn."
-
-**Why wrong:** Auto-saving after every turn would create noisy git diffs and potentially save half-formed content the author has not approved. Explicit save points (the author says "save this" or the skill offers to save at natural checkpoints) are better for a coaching workflow where the author is in control.
-
-### Do NOT create a `/coach:converse` skill
-
-**Why proposed:** "Conversational coaching needs its own entry point."
-
-**Why wrong:** A standalone conversational skill would have no structured workflow to fall back on. It would be a blank canvas skill that says "talk to me about content" -- which is just using Claude Code normally. Instead, conversational behavior is a mode that existing skills enter when the author goes off-script. Each skill's SKILL.md includes instructions for handling natural conversation within its domain.
-
-### Do NOT add `context: fork` to any coaching skill
-
-**Why proposed:** "Forked context keeps coaching isolated."
-
-**Why wrong:** `context: fork` creates a subagent that loses conversation history. Coaching IS the conversation. Forking would mean every coaching turn starts fresh with no memory of what was just discussed. All coaching skills must run inline (the default) to maintain the back-and-forth conversational context that coaching requires.
-
-### Do NOT add a `model` override to coaching skills
-
-**Why proposed:** "Use a stronger model for coaching tasks."
-
-**Why wrong:** The user controls the model at the Claude Code session level. The plugin should not override this. If the user wants a different model, they set it in their Claude Code configuration. A skill-level model override would create surprising behavior where switching between skills changes the model mid-session.
-
----
-
-## Directory Structure After Milestone 2
-
-New additions marked with `(NEW)`:
+**Confidence: HIGH** (verified against [official docs](https://code.claude.com/docs/en/discover-plugins))
 
 ```
-.claude/plugins/coach/
-  .claude-plugin/plugin.json
-  content/                          # Plugin-bundled content (unchanged)
-    manifest.md                     # Updated with ideas + draft schemas (UPDATED)
-    hooks/templates/*.md
-    frameworks/formulas/*.md
-    frameworks/playbooks/*.md
-  skills/
-    write/
-      SKILL.md                      # Rewritten: generation -> coaching (REWRITTEN)
-      linkedin-guide.md
-      newsletter-guide.md
-    edit/
-      SKILL.md                      # Rewritten: add coaching mode (REWRITTEN)
-      critique-rubric.md
-    hook/
-      SKILL.md                      # Rewritten: add calibration coaching (REWRITTEN)
-      calibration-guide.md          # (NEW) Controversy gauge + emotional drivers
-    idea/
-      SKILL.md                      # Rewritten: add writer's block + ideas bank integration (REWRITTEN)
-      funnel-taxonomy.md
-      repurpose-map.md
-      writers-block-prompts.md      # (NEW) Actionable prompts for stuck authors
-    braindump/                      # (NEW) Brain dump organization skill
-      SKILL.md
-    engage/                         # (NEW) Engagement coaching skill
-      SKILL.md
-      engagement-rubric.md          # (NEW) Open loops, tension, CTAs reference
-    ideas/                          # (NEW) Ideas bank management skill
-      SKILL.md
-    add-best-post/SKILL.md          # Unchanged
-    add-proven-hook/SKILL.md        # Unchanged
-    add-sample/SKILL.md             # Unchanged
-    edit-brand/SKILL.md             # Unchanged
-    list-brands/SKILL.md            # Unchanged
-    new-brand/SKILL.md              # Unchanged
-    setup/SKILL.md                  # Updated to create ideas/ directory (UPDATED)
+Step 1: User adds the marketplace
+/plugin marketplace add dprea/content-coach
 
-content/brands/{name}/             # User content (per brand)
-  profile.md
-  samples/*.md
-  best-posts/*.md
-  proven-hooks/*.md
-  drafts/*.md                       # Schema extended (UPDATED)
-  ideas/*.md                        # (NEW) Ideas bank
+Step 2: User installs the plugin
+/plugin install coach@content-coach
+
+Step 3: User initializes their content directory
+/coach:setup
+
+Step 4: User creates their first brand
+/coach:new-brand my-brand
 ```
 
-**Total new skill directories:** 3 (braindump, engage, ideas)
-**Total new supporting files:** 3 (calibration-guide.md, writers-block-prompts.md, engagement-rubric.md)
-**Total rewritten skills:** 4 (write, edit, hook, idea)
-**Total updated files:** 2 (manifest.md, setup SKILL.md)
+That's it. Four commands. Steps 3-4 are plugin skills that already exist and work.
 
----
+**What happens under the hood:**
+- Step 1: Claude Code clones the GitHub repo and reads `.claude-plugin/marketplace.json`
+- Step 2: Claude Code copies the plugin directory to `~/.claude/plugins/cache/` (versioned by plugin version)
+- Step 3-4: Plugin skills execute from the cache
 
-## Setup Skill Impact
+### Installation Scopes
 
-The `/coach:setup` skill needs to create the `ideas/` directory for each brand during bootstrap. Update the setup workflow to:
+Users choose where to install (default is `user`):
 
-1. Create `content/brands/{name}/ideas/` alongside existing `samples/`, `best-posts/`, `proven-hooks/`
-2. Create `content/brands/{name}/drafts/` explicitly (currently created on-demand by write skill; should be pre-created for discoverability)
+| Scope | Settings File | Effect |
+|-------|--------------|--------|
+| `user` | `~/.claude/settings.json` | Available in all projects for this user |
+| `project` | `.claude/settings.json` | Available to all collaborators on this repo |
+| `local` | `.claude/settings.local.json` | This user, this repo only |
 
-The `new-brand` skill also needs the same update: when creating a new brand, add `ideas/` and `drafts/` subdirectories.
+For content-coach, **user scope** is correct -- the plugin should be available everywhere the author works.
 
----
+## Required Files for Distribution
 
-## Context Budget Impact
+### File Structure in the GitHub Repo
 
-Milestone 1 has 11 skills. Milestone 2 adds 3 new skills (braindump, engage, ideas) for 14 total. Each skill's description loads into the 2% context budget.
+**Confidence: HIGH** (verified against [plugins reference](https://code.claude.com/docs/en/plugins-reference) and [marketplace docs](https://code.claude.com/docs/en/plugin-marketplaces))
 
-**Current budget usage (estimated):** 11 skills x ~150 chars average = ~1,650 chars
-**After Milestone 2:** 14 skills x ~150 chars average = ~2,100 chars
-**Budget limit:** 2% of context window (fallback 16,000 chars)
+```
+dprea/content-coach/              # GitHub repo root
+├── .claude-plugin/
+│   └── marketplace.json          # REQUIRED: marketplace catalog
+├── coach/                        # The plugin directory
+│   ├── .claude-plugin/
+│   │   └── plugin.json           # REQUIRED: plugin manifest
+│   ├── skills/                   # REQUIRED: skill definitions
+│   │   ├── setup/SKILL.md
+│   │   ├── write/
+│   │   │   ├── SKILL.md
+│   │   │   ├── linkedin-guide.md
+│   │   │   └── newsletter-guide.md
+│   │   ├── edit/
+│   │   │   ├── SKILL.md
+│   │   │   └── critique-rubric.md
+│   │   ├── hook/SKILL.md
+│   │   ├── idea/SKILL.md
+│   │   ├── new-brand/SKILL.md
+│   │   ├── edit-brand/SKILL.md
+│   │   ├── list-brands/SKILL.md
+│   │   ├── add-sample/SKILL.md
+│   │   ├── add-best-post/SKILL.md
+│   │   └── add-proven-hook/SKILL.md
+│   ├── agents/                   # Agent definitions
+│   │   └── coach.md
+│   ├── content/                  # Plugin-bundled content
+│   │   ├── manifest.md
+│   │   ├── hooks/templates/      # 8 hook templates
+│   │   ├── frameworks/           # 10 formulas + 2 playbooks
+│   │   └── coaching/             # 3 coaching reference files
+│   └── settings.json             # Default plugin settings
+├── README.md                     # REQUIRED: user-facing docs
+├── LICENSE                       # REQUIRED: MIT license
+└── CHANGELOG.md                  # Recommended: version history
+```
 
-This is well within budget. No risk of skill exclusion.
+**Critical structural note:** The plugin directory (`coach/`) must be at the repo root level, NOT nested inside `.claude/plugins/`. When Claude Code installs a plugin, it copies the plugin directory to cache. The marketplace `source` field tells it where to find the plugin within the repo. Files outside the plugin directory are NOT copied -- so README.md, LICENSE, and CHANGELOG.md at the repo root are for GitHub browsers, not for the installed plugin.
 
-**Mitigation if budget becomes tight:** Set `disable-model-invocation: true` on content management skills (add-sample, add-best-post, add-proven-hook) since those are always user-invoked and do not need auto-detection. This removes their descriptions from the context budget entirely.
+### marketplace.json (Root Level)
 
----
+**Location:** `.claude-plugin/marketplace.json` at the repo root
 
-## Version Bump
-
-Update `.claude/plugins/coach/.claude-plugin/plugin.json`:
+**Confidence: HIGH** (schema verified against [official marketplace schema](https://code.claude.com/docs/en/plugin-marketplaces#marketplace-schema) and [Anthropic's own demo marketplace](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json))
 
 ```json
 {
-  "version": "3.0.0"
+  "name": "content-coach",
+  "description": "Content coaching plugin for multi-brand writing workflows",
+  "owner": {
+    "name": "Dustin Rea",
+    "email": "dustin@redhook.agency"
+  },
+  "plugins": [
+    {
+      "name": "coach",
+      "source": "./coach",
+      "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts.",
+      "version": "3.1.0",
+      "author": {
+        "name": "Dustin Rea"
+      },
+      "homepage": "https://github.com/dprea/content-coach",
+      "repository": "https://github.com/dprea/content-coach",
+      "license": "MIT",
+      "keywords": [
+        "content",
+        "writing",
+        "coaching",
+        "brand",
+        "hooks",
+        "linkedin",
+        "newsletter",
+        "voice",
+        "multi-brand"
+      ],
+      "category": "productivity"
+    }
+  ]
 }
 ```
 
-**Why major version:** Milestone 2 rewrites all 4 core skill workflows from generation to coaching. This is a breaking behavioral change -- users who relied on the generation behavior will experience fundamentally different interactions. Major version bump communicates this.
+**Required marketplace fields:**
+- `name` (string, kebab-case) -- marketplace identifier, appears in install command as `@content-coach`
+- `owner.name` (string) -- maintainer name
+- `plugins` (array) -- list of available plugins
 
----
+**Each plugin entry requires:**
+- `name` (string, kebab-case) -- plugin identifier, appears in install command as `coach@`
+- `source` (string or object) -- path to plugin directory, relative to repo root, must start with `./`
+
+**Recommended plugin entry fields:**
+- `description` -- shown in the Discover tab when browsing
+- `version` -- drives cache invalidation and update detection
+- `author` -- attribution
+- `category` -- organization in discovery UI (common values: `development`, `productivity`, `learning`, `security`)
+- `homepage` -- link to documentation
+- `license` -- SPDX identifier
+- `keywords` -- discovery tags
+
+**Reserved marketplace names (cannot use):** `claude-code-marketplace`, `claude-code-plugins`, `claude-plugins-official`, `anthropic-marketplace`, `anthropic-plugins`, `agent-skills`, `life-sciences`
+
+### plugin.json (Plugin Level)
+
+**Location:** `coach/.claude-plugin/plugin.json`
+
+**Confidence: HIGH** (schema verified against [plugin manifest schema](https://code.claude.com/docs/en/plugins-reference#plugin-manifest-schema))
+
+```json
+{
+  "name": "coach",
+  "version": "3.1.0",
+  "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts.",
+  "author": {
+    "name": "Dustin Rea"
+  },
+  "homepage": "https://github.com/dprea/content-coach",
+  "repository": "https://github.com/dprea/content-coach",
+  "license": "MIT",
+  "keywords": [
+    "content",
+    "writing",
+    "coaching",
+    "brand",
+    "hooks",
+    "linkedin",
+    "newsletter",
+    "voice",
+    "multi-brand"
+  ]
+}
+```
+
+**Only required field:** `name` (string, kebab-case). The `name` field determines skill namespacing -- skills become `/coach:setup`, `/coach:write`, etc.
+
+**Version precedence rule:** If `version` appears in BOTH `marketplace.json` and `plugin.json`, **`plugin.json` wins silently**. This means the marketplace version can show a stale number while the plugin uses a different one. Best practice: set `version` in `plugin.json` (the plugin is the authority on its own version). Either omit it from `marketplace.json` or keep them manually synchronized.
+
+### settings.json (Plugin Level)
+
+**Location:** `coach/settings.json`
+
+**Confidence: HIGH** (verified against [plugin docs](https://code.claude.com/docs/en/plugins))
+
+Currently `{"agent": "coach"}`. This activates the coach agent as the default agent when the plugin is enabled. Only the `agent` key is currently supported by the plugin settings system.
+
+**Distribution consideration:** The `settings.json` with `"agent": "coach"` means that when a user enables this plugin, the coach agent becomes their default agent for ALL interactions in that session. This is the intended behavior for this plugin -- the coach agent's purpose is to be the always-on conversational coaching layer. Users who want standard Claude Code behavior can disable the plugin or switch agents via `/agents`.
+
+## Structural Differences: Current vs Distribution
+
+### What Must Change
+
+The current plugin lives at `.claude/plugins/coach/` inside a project repo. For GitHub distribution as a standalone repo, the structure needs reorganization:
+
+| Current Path (in project) | Distribution Path (in GitHub repo) |
+|--------------------------|-----------------------------------|
+| `.claude/plugins/.claude-plugin/marketplace.json` | `.claude-plugin/marketplace.json` |
+| `.claude/plugins/coach/` | `coach/` |
+| `.claude/plugins/coach/.claude-plugin/plugin.json` | `coach/.claude-plugin/plugin.json` |
+| `.claude/plugins/coach/skills/` | `coach/skills/` |
+| `.claude/plugins/coach/agents/` | `coach/agents/` |
+| `.claude/plugins/coach/content/` | `coach/content/` |
+| `.claude/plugins/coach/settings.json` | `coach/settings.json` |
+
+The key change: strip the `.claude/plugins/` prefix. The plugin directory moves to the repo root.
+
+### What the README Must Cover
+
+The current README has the right structure but uses PLACEHOLDER values. The install commands need to match the actual plugin system:
+
+```bash
+# WRONG (current README)
+/plugin marketplace add [PLACEHOLDER: OWNER/coach-plugin]
+/plugin install coach@content-coach
+
+# RIGHT (actual commands)
+/plugin marketplace add dprea/content-coach
+/plugin install coach@content-coach
+```
+
+The `@content-coach` suffix comes from the marketplace `name` field. The `coach` prefix comes from the plugin `name` field.
+
+## Validation and Testing
+
+### Built-in Validation Tool
+
+**Confidence: HIGH** (verified against [official docs](https://code.claude.com/docs/en/plugin-marketplaces#validation-and-testing))
+
+```bash
+# From the command line (outside Claude Code)
+claude plugin validate .
+
+# From inside Claude Code
+/plugin validate .
+```
+
+This checks:
+- JSON syntax in marketplace.json and plugin.json
+- Required fields present
+- Source paths resolve to existing directories
+- Semantic versioning format
+- No duplicate plugin names
+- No path traversal (`..` in source paths)
+
+### Local Testing Before Publishing
+
+```bash
+# Test the plugin directly (no marketplace needed, loads for current session only)
+claude --plugin-dir ./coach
+
+# Test the full marketplace flow locally
+/plugin marketplace add ./path/to/content-coach-repo
+/plugin install coach@content-coach
+```
+
+The `--plugin-dir` flag loads the plugin for the current session without installing it. Use this during development.
+
+### Post-Publish Verification
+
+After pushing to GitHub, verify the full install flow from scratch:
+
+```bash
+# Add the marketplace from GitHub
+/plugin marketplace add dprea/content-coach
+
+# Check it appears in the marketplace list
+/plugin marketplace list
+
+# Install the plugin
+/plugin install coach@content-coach
+
+# Verify skills are available
+/coach:setup
+```
+
+## Updates and Versioning
+
+### How Updates Work
+
+**Confidence: HIGH** (verified against [official docs](https://code.claude.com/docs/en/discover-plugins#configure-auto-updates))
+
+- Third-party marketplaces have auto-update **disabled** by default
+- Users can enable auto-update per marketplace through the `/plugin` UI (Marketplaces tab)
+- When auto-update is enabled, Claude Code refreshes marketplace data and updates plugins at startup
+- Users can manually update: `/plugin marketplace update content-coach`
+- **Version bumps are required** -- if you change code but don't bump the version in `plugin.json`, existing users won't see changes due to caching
+
+### Version Management
+
+**Confidence: HIGH** (verified against [plugins reference](https://code.claude.com/docs/en/plugins-reference#version-management))
+
+- Use semantic versioning: `MAJOR.MINOR.PATCH`
+- Version in `plugin.json` takes precedence over `marketplace.json`
+- Claude Code uses version to determine cache key -- same version = cached version is used, changes are invisible
+- Bump version BEFORE pushing changes
+- Pre-release versions supported: `3.2.0-beta.1`
+
+### Current Version Sync Issue
+
+| File | Current Version | Issue |
+|------|----------------|-------|
+| `plugin.json` | 3.1.0 | Correct -- this is the authority |
+| `marketplace.json` | 2.0.0 | Stale, never updated past 2.0.0 |
+
+Since `plugin.json` takes precedence, this won't break installation. But it's confusing for anyone reading the marketplace.json. Sync both to 3.1.0.
+
+## Files That Need Fixes Before Publishing
+
+### LICENSE
+
+Current state: has `[PLACEHOLDER: year]` and `[PLACEHOLDER: author name]`
+
+Fix: `Copyright (c) 2026 Dustin Rea`
+
+### CHANGELOG.md
+
+Current state:
+- Missing v3.0.0 and v3.1.0 entries
+- v1.0.0 has `[PLACEHOLDER: release date YYYY-MM-DD]`
+
+Fix: Add v3.0.0 (coaching rework) and v3.1.0 (conversational coaching, settings) entries. Backfill v1.0.0 date.
+
+### README.md
+
+Current state:
+- Has `[PLACEHOLDER: OWNER/coach-plugin]` in install commands
+- Quick Start section shows correct flow but wrong marketplace path
+- Development section has placeholder
+
+Fix: Replace all placeholders with `dprea/content-coach`.
+
+### marketplace.json
+
+Current state:
+- Version stuck at 2.0.0
+- Missing `homepage`, `repository`, `license`, `category` fields
+- Name is `content-coach` (fine)
+- Source is `./coach` (fine, but the directory doesn't exist at repo root yet)
+
+Fix: Update version to 3.1.0, add recommended fields.
+
+### plugin.json
+
+Current state: mostly correct. Missing `homepage`, `repository` fields.
+
+Fix: Add `homepage` and `repository` fields pointing to the GitHub repo.
+
+## What Is NOT Needed
+
+Things that do NOT apply to this distribution:
+
+| Not Needed | Why |
+|-----------|-----|
+| Build step | Plugin is pure markdown + JSON. No compilation. |
+| package.json / npm | Not an npm package. No dependencies. |
+| CI/CD pipeline | Push to GitHub and users can install. No build artifacts. |
+| Docker / containers | Plugin runs inside Claude Code's runtime. |
+| API keys or secrets | Plugin reads/writes local files only. |
+| MCP servers | Plugin uses Claude Code's built-in tools. |
+| Hooks / event handlers | Plugin uses skills and agents only. |
+| LSP servers | Content coaching, not code intelligence. |
+| `.mcp.json` or `.lsp.json` | Not applicable. |
+| npm submission | GitHub marketplace distribution is the path. |
+| Official marketplace submission | Self-hosted via GitHub first. Official submission possible later via claude.ai/settings/plugins/submit. |
+| `.gitignore` in plugin | No generated files, no build artifacts to ignore. |
+| Testing framework | Skills are markdown instructions, not executable code. Validation is via `claude plugin validate`. |
+
+## Plugin Caching Behavior
+
+**Confidence: HIGH** (verified against [plugins reference](https://code.claude.com/docs/en/plugins-reference#plugin-caching-and-file-resolution))
+
+When a user installs the plugin, Claude Code copies the plugin directory to `~/.claude/plugins/cache/`. This means:
+
+1. **Files outside the plugin directory are not copied.** README.md, LICENSE, CHANGELOG.md at the repo root are for GitHub only. They don't travel with the plugin.
+2. **Paths cannot traverse outside the plugin.** No `../` references. All paths in skills must be relative to the plugin root.
+3. **Symlinks are followed during copy.** If you need shared files, use symlinks (but this plugin doesn't need them).
+4. **Version determines cache key.** If you push changes without bumping the version, users with the old version cached will not see updates.
+
+This is why the plugin's `content/` directory (hooks, frameworks, coaching) lives INSIDE the plugin directory -- so it gets copied to cache and is always available.
+
+## Recommended: .gitignore for the Distribution Repo
+
+The distribution repo should have a `.gitignore` to prevent users' local content from being committed if they clone the repo for development:
+
+```
+# User content (created by /coach:setup, not part of the plugin)
+content/brands/
+content/hooks/
+content/frameworks/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+```
 
 ## Sources
 
-- [Claude Code Skills Documentation](https://code.claude.com/docs/en/skills) -- HIGH confidence. Verified all frontmatter fields, supporting file patterns, context budget behavior, and `context: fork` behavior against official docs on 2026-02-27.
-- [Claude Code Plugins Reference](https://code.claude.com/docs/en/plugins-reference) -- HIGH confidence. Verified plugin directory structure, component locations, and path resolution rules on 2026-02-27.
-- [What I Learned Building Claude Code Plugins](https://pierce-lamb.medium.com/what-i-learned-while-building-a-trilogy-of-claude-code-plugins-72121823172b) -- MEDIUM confidence. Community patterns for plugin state management via filesystem.
-- [Total Recall Plugin](https://github.com/davegoldblatt/total-recall) -- LOW confidence. Reference for persistent note/scratch pad patterns in Claude Code plugins. Not directly applicable (different architecture) but confirms filesystem-based persistence is the standard approach.
-- Existing Milestone 1 codebase (`.claude/plugins/coach/`) -- HIGH confidence. Direct inspection of all 11 existing skills, manifest, and content structure.
+All findings verified against official Claude Code documentation (2026):
 
----
-*Stack research for: Milestone 2 coaching experience additions*
-*Researched: 2026-02-27*
+- [Discover and install plugins](https://code.claude.com/docs/en/discover-plugins) -- install flow, marketplace commands, scopes, auto-updates
+- [Create and distribute a plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) -- marketplace.json schema, hosting, validation, version resolution
+- [Plugins reference](https://code.claude.com/docs/en/plugins-reference) -- plugin.json schema, directory structure, caching behavior, CLI commands
+- [Create plugins](https://code.claude.com/docs/en/plugins) -- plugin creation, testing with --plugin-dir, migration from standalone, settings.json
+- [Anthropic demo marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json) -- real-world schema example with 13 plugins
+- [Official plugins directory](https://github.com/anthropics/claude-plugins-official) -- official marketplace structure reference
