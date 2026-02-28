@@ -7,17 +7,17 @@
 
 ### Metadata Cleanup
 
-- [ ] **META-01**: All PLACEHOLDER values replaced with real data (README x3, LICENSE x2, CHANGELOG x1)
-- [ ] **META-02**: marketplace.json version synced to 3.1.0 with `homepage`, `repository`, `category` fields added
-- [ ] **META-03**: plugin.json updated with `homepage` and `repository` fields
-- [ ] **META-04**: .gitignore created excluding user data (`content/`), dev artifacts (`.planning/`), and OS files (`.DS_Store`)
+- [x] **META-01**: All PLACEHOLDER values replaced with real data (README x3, LICENSE x2, CHANGELOG x1)
+- [x] **META-02**: marketplace.json version synced to 3.1.0 with `homepage`, `repository`, `category` fields added
+- [x] **META-03**: plugin.json updated with `homepage` and `repository` fields
+- [x] **META-04**: .gitignore created excluding user data (`content/`), dev artifacts (`.planning/`), and OS files (`.DS_Store`)
 
 ### Repo Structure
 
-- [ ] **REPO-01**: Plugin directory moved from `.claude/plugins/coach/` to `plugins/coach/` at repo root (marketplace-as-repo pattern)
-- [ ] **REPO-02**: marketplace.json moved from `.claude/plugins/.claude-plugin/marketplace.json` to `.claude-plugin/marketplace.json` at repo root
-- [ ] **REPO-03**: marketplace.json `source` field updated to `./plugins/coach` to reflect new path
-- [ ] **REPO-04**: All skill SKILL.md files audited for hardcoded `.claude/plugins/coach/content/` paths; converted to work after marketplace install
+- [x] **REPO-01**: Plugin directory moved from `.claude/plugins/coach/` to `plugins/coach/` at repo root (marketplace-as-repo pattern)
+- [x] **REPO-02**: marketplace.json moved from `.claude/plugins/.claude-plugin/marketplace.json` to `.claude-plugin/marketplace.json` at repo root
+- [x] **REPO-03**: marketplace.json `source` field updated to `./plugins/coach` to reflect new path
+- [x] **REPO-04**: All skill SKILL.md files audited for hardcoded `.claude/plugins/coach/content/` paths; converted to work after marketplace install
 
 ### Documentation
 
@@ -61,14 +61,14 @@ Deferred to v4.0 Community Release or later.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| META-01 | Phase 18 | Pending |
-| META-02 | Phase 18 | Pending |
-| META-03 | Phase 18 | Pending |
-| META-04 | Phase 18 | Pending |
-| REPO-01 | Phase 18 | Pending |
-| REPO-02 | Phase 18 | Pending |
-| REPO-03 | Phase 18 | Pending |
-| REPO-04 | Phase 18 | Pending |
+| META-01 | Phase 18 | Complete |
+| META-02 | Phase 18 | Complete |
+| META-03 | Phase 18 | Complete |
+| META-04 | Phase 18 | Complete |
+| REPO-01 | Phase 18 | Complete |
+| REPO-02 | Phase 18 | Complete |
+| REPO-03 | Phase 18 | Complete |
+| REPO-04 | Phase 18 | Complete |
 | DOCS-01 | Phase 19 | Pending |
 | DOCS-02 | Phase 19 | Pending |
 | DOCS-03 | Phase 19 | Pending |

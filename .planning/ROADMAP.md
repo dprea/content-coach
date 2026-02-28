@@ -54,7 +54,7 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
 
 ### v3.0 Distribution Ready (Phases 18-20)
 
-- [ ] **Phase 18: Metadata and Structure Cleanup** - Repo reorganization, placeholder removal, version sync, path audit
+- [x] **Phase 18: Metadata and Structure Cleanup** - Repo reorganization, placeholder removal, version sync, path audit
 - [ ] **Phase 19: Documentation Rewrite** - README rewritten for strangers, coaching philosophy, skills table, CHANGELOG completion
 - [ ] **Phase 20: Validation** - End-to-end install flow testing from clean environment through working coaching session
 
@@ -74,9 +74,9 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
 **Plans**: 3 plans
 
 Plans:
-- [ ] 18-01-PLAN.md -- Fill PLACEHOLDER values in README/LICENSE/CHANGELOG, create .gitignore
-- [ ] 18-02-PLAN.md -- Move plugin to plugins/coach/, marketplace to .claude-plugin/, update manifests
-- [ ] 18-03-PLAN.md -- Audit and convert all hardcoded .claude/plugins/coach/ paths to plugins/coach/
+- [x] 18-01-PLAN.md -- Fill PLACEHOLDER values in README/LICENSE/CHANGELOG, create .gitignore
+- [x] 18-02-PLAN.md -- Move plugin to plugins/coach/, marketplace to .claude-plugin/, update manifests
+- [x] 18-03-PLAN.md -- Audit and convert all hardcoded .claude/plugins/coach/ paths to plugins/coach/
 
 ### Phase 19: Documentation Rewrite
 **Goal**: A stranger can read the README in 3 minutes and understand what the plugin is, why it is different, and how to install and use it
@@ -114,7 +114,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 18. Metadata and Structure Cleanup | v3.0 | 0/3 | Planned | - |
+| 18. Metadata and Structure Cleanup | v3.0 | 3/3 | ✓ Complete | 2026-02-27 |
 | 19. Documentation Rewrite | v3.0 | 0/TBD | Not started | - |
 | 20. Validation | v3.0 | 0/TBD | Not started | - |
 
