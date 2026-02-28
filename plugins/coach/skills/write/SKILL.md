@@ -13,7 +13,7 @@ This skill creates and updates draft files in `content/brands/{name}/drafts/`. E
 
 ## Step 0: Load coaching principles
 
-Read `plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
+Read [coaching-principles.md](../../content/coaching/coaching-principles.md) at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
 
 Key rules to internalize:
 - Default to questions before suggestions
@@ -177,7 +177,7 @@ Accept 1-2 answers conversationally. Do NOT require both before proceeding. If t
 
 **After the author writes the hook:**
 
-Load `plugins/coach/content/coaching/hook-calibration.md` (if not already loaded).
+Load [hook-calibration.md](../../content/coaching/hook-calibration.md) (if not already loaded).
 
 Evaluate the hook on these dimensions (keep it brief -- 2-3 sentences + 1-2 phrase-level suggestions):
 - **Controversy gauge:** Safe / Warm / Hot / Spicy (from hook-calibration.md). State which level the hook reads as.
@@ -262,7 +262,7 @@ This is the comprehensive evaluation step. Per-section coaching (Steps 4-6) was 
 - Verify platform constraints: LinkedIn hook under 210 chars, total under 3,000 chars; Newsletter 600-1,200 words, generate subject line
 
 **2. Load evaluation frameworks:**
-- Read `plugins/coach/content/coaching/engagement-checklist.md`
+- Read [engagement-checklist.md](../../content/coaching/engagement-checklist.md)
 - Read `plugins/coach/skills/edit/critique-rubric.md`
 
 **3. Evaluate the complete piece against:**

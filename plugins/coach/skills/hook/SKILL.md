@@ -21,7 +21,7 @@ This is a read-only exploration and coaching skill. It does NOT save hooks or st
 
 ## Step 0: Load coaching principles
 
-Read `plugins/coach/content/coaching/coaching-principles.md` at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
+Read [coaching-principles.md](../../content/coaching/coaching-principles.md) at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
 
 Key rules to internalize:
 - Default to questions before suggestions
@@ -179,7 +179,7 @@ Accept 1-2 answers before proceeding. Do NOT require answers to both questions. 
 
 **2. Load hook-calibration.md** (if not already loaded):
 
-Read `plugins/coach/content/coaching/hook-calibration.md`
+Read [hook-calibration.md](../../content/coaching/hook-calibration.md)
 
 **3. Evaluate the hook on two dimensions:**
 
@@ -332,9 +332,9 @@ Calibration is NOT optional in Build mode. It is the core value proposition. Eve
 
 **1. Load hook-calibration.md** (if not already loaded):
 
-Read `plugins/coach/content/coaching/hook-calibration.md`
+Read [hook-calibration.md](../../content/coaching/hook-calibration.md)
 
-Also reference `plugins/coach/content/coaching/engagement-checklist.md` for open loop and tension evaluation criteria when relevant to the hook being calibrated.
+Also reference [engagement-checklist.md](../../content/coaching/engagement-checklist.md) for open loop and tension evaluation criteria when relevant to the hook being calibrated.
 
 **2. Evaluate the author's hook on two dimensions:**
 

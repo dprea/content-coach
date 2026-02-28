@@ -55,7 +55,7 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
 ### v3.0 Distribution Ready (Phases 18-20)
 
 - [x] **Phase 18: Metadata and Structure Cleanup** - Repo reorganization, placeholder removal, version sync, path audit
-- [ ] **Phase 19: Documentation Rewrite** - README rewritten for strangers, coaching philosophy, skills table, CHANGELOG completion
+- [x] **Phase 19: Documentation Rewrite** - README rewritten for strangers, coaching philosophy, skills table, CHANGELOG completion
 - [ ] **Phase 20: Validation** - End-to-end install flow testing from clean environment through working coaching session
 
 ## Phase Details
@@ -92,32 +92,33 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 19-01-PLAN.md -- Rewrite README.md with outside-in structure, coaching philosophy, skills table, agent section, prerequisites
-- [ ] 19-02-PLAN.md -- Complete CHANGELOG with v3.0.0 and v3.1.0 entries
+- [x] 19-01-PLAN.md -- Rewrite README.md with outside-in structure, coaching philosophy, skills table, agent section, prerequisites
+- [x] 19-02-PLAN.md -- Complete CHANGELOG with v3.0.0 and v3.1.0 entries
 
 ### Phase 20: Validation
 **Goal**: A stranger can follow the README from fresh clone to working coaching session with zero help from the author
 **Depends on**: Phase 18 and Phase 19 (cannot validate what has not been fixed and documented)
 **Requirements**: VALD-01, VALD-02, VALD-03, VALD-04, VALD-05
-**Research**: NEEDED -- path resolution behavior for marketplace-installed plugins referencing plugin-internal content via tool instructions can only be resolved by running the test, not by reading documentation (ARCHITECTURE.md Open Question 1)
+**Research**: Complete (20-RESEARCH.md) -- path resolution for plugin-internal content via tool instructions will break after marketplace install; 30 references must be converted to portable formats before functional testing
 **Success Criteria** (what must be TRUE):
   1. `claude plugin validate .` passes from repo root with zero errors
   2. Plugin loads all 11 skills when tested via `--plugin-dir` from a project directory that is NOT the content-coach repo, and plugin-bundled content paths resolve correctly
   3. Full marketplace install flow works from clean environment: `marketplace add dprea/content-coach` then `plugin install coach@content-coach`
   4. README Quick Start commands work verbatim from fresh install -- setup, new-brand, and write all complete successfully
   5. Coaching agent activates as default behavior after install (conversational mode, not skill-specific)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 20-01: TBD
+- [ ] 20-01-PLAN.md -- Fix content path references for marketplace portability + plugin validation (VALD-01)
+- [ ] 20-02-PLAN.md -- End-to-end functional validation from clean environment (VALD-02, VALD-03, VALD-04, VALD-05)
 
 ## Progress
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 18. Metadata and Structure Cleanup | v3.0 | 3/3 | ✓ Complete | 2026-02-27 |
-| 19. Documentation Rewrite | v3.0 | 0/TBD | Not started | - |
-| 20. Validation | v3.0 | 0/TBD | Not started | - |
+| 19. Documentation Rewrite | v3.0 | 2/2 | ✓ Complete | 2026-02-27 |
+| 20. Validation | v3.0 | 0/2 | In progress | - |
 
 ---
 *Roadmap created: 2026-02-26*
