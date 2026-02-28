@@ -71,11 +71,12 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
   3. Plugin directory lives at `plugins/coach/` and marketplace manifest lives at `.claude-plugin/marketplace.json` at repo root (marketplace-as-repo pattern)
   4. `.gitignore` exists and excludes user data (`content/`), dev artifacts (`.planning/`), and OS files (`.DS_Store`)
   5. All SKILL.md files reference plugin-bundled content using paths that survive marketplace install (no hardcoded `.claude/plugins/coach/content/` paths remain)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 18-01: TBD
-- [ ] 18-02: TBD
+- [ ] 18-01-PLAN.md -- Fill PLACEHOLDER values in README/LICENSE/CHANGELOG, create .gitignore
+- [ ] 18-02-PLAN.md -- Move plugin to plugins/coach/, marketplace to .claude-plugin/, update manifests
+- [ ] 18-03-PLAN.md -- Audit and convert all hardcoded .claude/plugins/coach/ paths to plugins/coach/
 
 ### Phase 19: Documentation Rewrite
 **Goal**: A stranger can read the README in 3 minutes and understand what the plugin is, why it is different, and how to install and use it
@@ -113,7 +114,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 18. Metadata and Structure Cleanup | v3.0 | 0/TBD | Not started | - |
+| 18. Metadata and Structure Cleanup | v3.0 | 0/3 | Planned | - |
 | 19. Documentation Rewrite | v3.0 | 0/TBD | Not started | - |
 | 20. Validation | v3.0 | 0/TBD | Not started | - |
 
