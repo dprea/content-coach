@@ -8,8 +8,8 @@ Built the complete plugin skeleton -- brand profiles, content library, hook data
 ### v2.0 Coaching Experience (COMPLETE)
 Reworked the core experience from "AI generates drafts" to "AI coaches the author." The coach helps you think, organize, sharpen, and iterate -- but you write. New capabilities: ideas bank, saved drafts, engagement coaching, hook calibration, post + comment pairing, and conversational coaching.
 
-### v3.0 Community Release (NEXT)
-Submit the plugin to the Claude Community Plugin directory for other creators to discover and use.
+### v3.0 Distribution Ready (NEXT)
+Clean up, document, and validate the plugin so anyone can clone it from GitHub, install it, and start coaching -- without asking the author for help.
 
 ---
 
@@ -52,11 +52,73 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
-### v3.0 Community Release
+### v3.0 Distribution Ready (Phases 18-20)
 
-- [ ] **Phase TBD: Community Plugin Submission** - Submit plugin to Claude Community Plugin directory
+- [ ] **Phase 18: Metadata and Structure Cleanup** - Repo reorganization, placeholder removal, version sync, path audit
+- [ ] **Phase 19: Documentation Rewrite** - README rewritten for strangers, coaching philosophy, skills table, CHANGELOG completion
+- [ ] **Phase 20: Validation** - End-to-end install flow testing from clean environment through working coaching session
+
+## Phase Details
+
+### Phase 18: Metadata and Structure Cleanup
+**Goal**: The repo is structurally correct for marketplace distribution -- a stranger could install it even before documentation is polished
+**Depends on**: Nothing (first phase of v3.0)
+**Requirements**: META-01, META-02, META-03, META-04, REPO-01, REPO-02, REPO-03, REPO-04
+**Research**: Not needed -- all correct values are documented in official Claude Code docs; work is mechanical
+**Success Criteria** (what must be TRUE):
+  1. `grep -ri "placeholder" . --include="*.md" --include="LICENSE"` returns zero results across all distribution files (README, LICENSE, CHANGELOG, marketplace.json)
+  2. `marketplace.json` and `plugin.json` both report version 3.1.0 and include `homepage` and `repository` fields
+  3. Plugin directory lives at `plugins/coach/` and marketplace manifest lives at `.claude-plugin/marketplace.json` at repo root (marketplace-as-repo pattern)
+  4. `.gitignore` exists and excludes user data (`content/`), dev artifacts (`.planning/`), and OS files (`.DS_Store`)
+  5. All SKILL.md files reference plugin-bundled content using paths that survive marketplace install (no hardcoded `.claude/plugins/coach/content/` paths remain)
+**Plans**: TBD
+
+Plans:
+- [ ] 18-01: TBD
+- [ ] 18-02: TBD
+
+### Phase 19: Documentation Rewrite
+**Goal**: A stranger can read the README in 3 minutes and understand what the plugin is, why it is different, and how to install and use it
+**Depends on**: Phase 18 (documentation must reference correct paths, versions, and install commands)
+**Requirements**: DOCS-01, DOCS-02, DOCS-03, DOCS-04, DOCS-05, DOCS-06, DOCS-07
+**Research**: Not needed -- README best practices are well-established; mchowning/claude-code-plugins is the validated structural model
+**Success Criteria** (what must be TRUE):
+  1. README opens with a one-liner value proposition and a "What Makes This Different" section that explains coaching-not-generation philosophy before any technical content
+  2. Skills table lists all 11 skills with descriptions that accurately reflect coaching behavior (not generation language)
+  3. Coaching agent section explains conversational mode, questions-first behavior, and ideas bank integration
+  4. `grep -i "generat" README.md` returns zero results except where the plugin actually generates (hook templates only)
+  5. CHANGELOG has entries for v1.0.0 (with real date), v2.0.0, v3.0.0, and v3.1.0; no placeholder dates remain
+**Plans**: TBD
+
+Plans:
+- [ ] 19-01: TBD
+
+### Phase 20: Validation
+**Goal**: A stranger can follow the README from fresh clone to working coaching session with zero help from the author
+**Depends on**: Phase 18 and Phase 19 (cannot validate what has not been fixed and documented)
+**Requirements**: VALD-01, VALD-02, VALD-03, VALD-04, VALD-05
+**Research**: NEEDED -- path resolution behavior for marketplace-installed plugins referencing plugin-internal content via tool instructions can only be resolved by running the test, not by reading documentation (ARCHITECTURE.md Open Question 1)
+**Success Criteria** (what must be TRUE):
+  1. `claude plugin validate .` passes from repo root with zero errors
+  2. Plugin loads all 11 skills when tested via `--plugin-dir` from a project directory that is NOT the content-coach repo, and plugin-bundled content paths resolve correctly
+  3. Full marketplace install flow works from clean environment: `marketplace add dprea/content-coach` then `plugin install coach@content-coach`
+  4. README Quick Start commands work verbatim from fresh install -- setup, new-brand, and write all complete successfully
+  5. Coaching agent activates as default behavior after install (conversational mode, not skill-specific)
+**Plans**: TBD
+
+Plans:
+- [ ] 20-01: TBD
+
+## Progress
+
+| Phase | Milestone | Plans Complete | Status | Completed |
+|-------|-----------|----------------|--------|-----------|
+| 18. Metadata and Structure Cleanup | v3.0 | 0/TBD | Not started | - |
+| 19. Documentation Rewrite | v3.0 | 0/TBD | Not started | - |
+| 20. Validation | v3.0 | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-02-26*
 *v1.0 shipped: 2026-02-27*
 *v2.0 shipped: 2026-02-27*
+*v3.0 roadmap added: 2026-02-27*

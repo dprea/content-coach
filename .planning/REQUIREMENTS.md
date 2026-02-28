@@ -7,7 +7,7 @@
 
 ### Metadata Cleanup
 
-- [ ] **META-01**: All PLACEHOLDER values replaced with real data (README ×3, LICENSE ×2, CHANGELOG ×1)
+- [ ] **META-01**: All PLACEHOLDER values replaced with real data (README x3, LICENSE x2, CHANGELOG x1)
 - [ ] **META-02**: marketplace.json version synced to 3.1.0 with `homepage`, `repository`, `category` fields added
 - [ ] **META-03**: plugin.json updated with `homepage` and `repository` fields
 - [ ] **META-04**: .gitignore created excluding user data (`content/`), dev artifacts (`.planning/`), and OS files (`.DS_Store`)
@@ -59,36 +59,34 @@ Deferred to v4.0 Community Release or later.
 
 ## Traceability
 
-Which phases cover which requirements. Updated during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| META-01 | TBD | Pending |
-| META-02 | TBD | Pending |
-| META-03 | TBD | Pending |
-| META-04 | TBD | Pending |
-| REPO-01 | TBD | Pending |
-| REPO-02 | TBD | Pending |
-| REPO-03 | TBD | Pending |
-| REPO-04 | TBD | Pending |
-| DOCS-01 | TBD | Pending |
-| DOCS-02 | TBD | Pending |
-| DOCS-03 | TBD | Pending |
-| DOCS-04 | TBD | Pending |
-| DOCS-05 | TBD | Pending |
-| DOCS-06 | TBD | Pending |
-| DOCS-07 | TBD | Pending |
-| VALD-01 | TBD | Pending |
-| VALD-02 | TBD | Pending |
-| VALD-03 | TBD | Pending |
-| VALD-04 | TBD | Pending |
-| VALD-05 | TBD | Pending |
+| META-01 | Phase 18 | Pending |
+| META-02 | Phase 18 | Pending |
+| META-03 | Phase 18 | Pending |
+| META-04 | Phase 18 | Pending |
+| REPO-01 | Phase 18 | Pending |
+| REPO-02 | Phase 18 | Pending |
+| REPO-03 | Phase 18 | Pending |
+| REPO-04 | Phase 18 | Pending |
+| DOCS-01 | Phase 19 | Pending |
+| DOCS-02 | Phase 19 | Pending |
+| DOCS-03 | Phase 19 | Pending |
+| DOCS-04 | Phase 19 | Pending |
+| DOCS-05 | Phase 19 | Pending |
+| DOCS-06 | Phase 19 | Pending |
+| DOCS-07 | Phase 19 | Pending |
+| VALD-01 | Phase 20 | Pending |
+| VALD-02 | Phase 20 | Pending |
+| VALD-03 | Phase 20 | Pending |
+| VALD-04 | Phase 20 | Pending |
+| VALD-05 | Phase 20 | Pending |
 
 **Coverage:**
 - v3.0 requirements: 20 total
-- Mapped to phases: 0
-- Unmapped: 20 ⚠️
+- Mapped to phases: 20
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-27*
-*Last updated: 2026-02-27 after initial definition*
+*Last updated: 2026-02-27 after roadmap creation*
