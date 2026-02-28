@@ -89,10 +89,11 @@ Plans:
   3. Coaching agent section explains conversational mode, questions-first behavior, and ideas bank integration
   4. `grep -i "generat" README.md` returns zero results except where the plugin actually generates (hook templates only)
   5. CHANGELOG has entries for v1.0.0 (with real date), v2.0.0, v3.0.0, and v3.1.0; no placeholder dates remain
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 19-01: TBD
+- [ ] 19-01-PLAN.md -- Rewrite README.md with outside-in structure, coaching philosophy, skills table, agent section, prerequisites
+- [ ] 19-02-PLAN.md -- Complete CHANGELOG with v3.0.0 and v3.1.0 entries
 
 ### Phase 20: Validation
 **Goal**: A stranger can follow the README from fresh clone to working coaching session with zero help from the author
