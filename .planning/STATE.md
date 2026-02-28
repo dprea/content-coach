@@ -5,19 +5,19 @@
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** Milestone 2: Coaching Experience -- Phase 16 complete, ready for Phase 17
+**Current focus:** Milestone 2: Coaching Experience -- COMPLETE. Ready for Milestone 3.
 
 ## Current Position
 
-Milestone: 2 of 3 (Coaching Experience)
-Phase: 16 of 17 (Edit Coaching + Engagement) -- COMPLETE
-Plan: 01 of 01 in Phase 16 (all complete)
-Status: Phase 16 complete -- verified (14/14 must-haves)
-Last activity: 2026-02-27 -- Completed 16-01-PLAN.md
+Milestone: 2 of 3 (Coaching Experience) -- COMPLETE
+Phase: 17 of 17 (Conversational Coaching) -- COMPLETE
+Plan: 01 of 01 in Phase 17 (all complete)
+Status: Milestone 2 complete -- all 6 phases (12-17) delivered
+Last activity: 2026-02-27 -- Completed 17-01-PLAN.md
 
 Progress:
 - Milestone 1: [##########] 100% (27/27 plans across 11 phases)
-- Milestone 2: [#########.] ~83% (Phase 12 + 13 + 14 + 15 + 16 complete, 1 phase remaining)
+- Milestone 2: [##########] 100% (8/8 plans across 6 phases)
 - Milestone 3: Deferred (Community Plugin Submission -- after Milestone 2)
 
 ## Milestone History
@@ -27,6 +27,11 @@ Progress:
 - Total execution time: 53min
 - Completed: 2026-02-27
 - Delivered: Working plugin with 11 skills, brand management, content library, hook database, writing/editing/ideation skills, knowledge base, distribution packaging, and command registration
+
+### Milestone 2: Coaching Experience (Complete)
+- 8 plans across 6 phases
+- Completed: 2026-02-27
+- Delivered: Coaching-first rework of all core skills (idea, hook, write, edit), persistent ideas bank and drafts, engagement coaching, anti-AI-ism guardrails, and conversational coaching agent as default plugin behavior
 
 ## Accumulated Context
 
@@ -60,6 +65,9 @@ Recent decisions affecting current work:
 - [Rubric as lens]: critique-rubric.md preserved unchanged but SKILL.md explicitly prevents following its verdict template
 - [Edit updates draft status]: Edit skill may mark pipeline drafts as 'final' to avoid forcing author back to /coach:write
 - [Edit appends coaching history]: Edit sessions logged in draft coaching history for full coaching timeline
+- [Agent as orchestrator]: Conversational coaching agent is 122 lines -- orchestrates, does not replicate skill workflows
+- [Plugin default agent]: settings.json with {"agent": "coach"} activates the agent as main thread when plugin is enabled
+- [Milestone 2 transition]: Milestone 2 complete -- all 8 plans across 6 phases delivered
 
 ### Pending Todos
 
@@ -70,15 +78,15 @@ Recent decisions affecting current work:
 ### Roadmap Evolution
 
 - Milestone 1 completed with 11 phases (1, 1.1, 2-10)
-- Milestone 2 roadmap: 6 phases (12-17), 16 requirements
+- Milestone 2 completed with 6 phases (12-17), 16 requirements
 - Milestone 3: Community Release -- deferred Phase 11 (Community Plugin Submission)
 
 ### Blockers/Concerns
 
-None currently -- clean milestone transition.
+None currently -- clean milestone transition. Ready for Milestone 3.
 
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Phase 16 complete -- verified and committed
+Stopped at: Milestone 2 complete -- Phase 17 delivered
 Resume file: None
