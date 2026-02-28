@@ -84,7 +84,7 @@ Requirements for Coaching Experience milestone. Reworks core skills from generat
 
 ### Conversational
 
-- [ ] **CONV-01**: Conversational coaching mode -- CLAUDE.md behavioral rules: default to questions, never generate unsolicited, save conversation outputs to ideas bank, bridge to structured skills at natural action points
+- [x] **CONV-01**: Conversational coaching mode -- CLAUDE.md behavioral rules: default to questions, never generate unsolicited, save conversation outputs to ideas bank, bridge to structured skills at natural action points
 
 ## Future Requirements
 
@@ -173,7 +173,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ENGM-01 | Phase 16: Edit Coaching + Engagement | Complete |
 | ENGM-02 | Phase 14: Hook Calibration | Complete |
 | ENGM-03 | Phase 15: Write Coaching + Draft Persistence | Complete |
-| CONV-01 | Phase 17: Conversational Coaching | Pending |
+| CONV-01 | Phase 17: Conversational Coaching | Complete |
 
 **Coverage:**
 - Milestone 1 requirements: 23 total (all complete)
@@ -183,4 +183,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-26*
-*Last updated: 2026-02-27 -- Phase 16 requirements complete (RWRK-02, ENGM-01)*
+*Last updated: 2026-02-27 -- Phase 17 requirement complete (CONV-01)*

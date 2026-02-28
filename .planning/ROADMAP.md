@@ -46,7 +46,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 14: Hook Calibration** - /coach:hook rework to collaborative hook building with controversy gauge and emotional driver analysis
 - [x] **Phase 15: Write Coaching + Draft Persistence** - /coach:write rework to section-by-section coaching with saved drafts, session resumption, and post + comment pairing
 - [x] **Phase 16: Edit Coaching + Engagement** - /coach:edit rework to question-first coaching with real-time engagement coaching
-- [ ] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
+- [x] **Phase 17: Conversational Coaching** - CLAUDE.md behavioral rules for questions-first conversational mode with ideas bank integration
 
 ### Milestone 3: Community Release
 
@@ -306,7 +306,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 17-01-PLAN.md -- Create conversational coaching agent, plugin settings, and version bump
+- [x] 17-01-PLAN.md -- Create conversational coaching agent, plugin settings, and version bump
 
 ## Milestone 1 Progress
 
@@ -335,7 +335,7 @@ Plans:
 | 14. Hook Calibration | 1/1 | Complete | 2026-02-27 |
 | 15. Write Coaching + Draft Persistence | 1/1 | Complete | 2026-02-27 |
 | 16. Edit Coaching + Engagement | 1/1 | Complete | 2026-02-27 |
-| 17. Conversational Coaching | 0/1 | Planned | - |
+| 17. Conversational Coaching | 1/1 | Complete | 2026-02-27 |
 
 **Milestone 2 Total:** 6 phases, 16 requirements mapped.
 
@@ -349,3 +349,4 @@ Plans:
 *Phase 14 completed: 2026-02-27*
 *Phase 15 completed: 2026-02-27*
 *Phase 16 completed: 2026-02-27*
+*Phase 17 completed: 2026-02-27*
