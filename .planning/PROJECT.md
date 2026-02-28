@@ -36,12 +36,19 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 
 ### Active
 
-<!-- Milestone 3: Community Release -->
+<!-- Milestone 3: Distribution Ready -->
 
-- [ ] Community plugin submission -- submit to Claude Community Plugin directory for other creators to discover and use
+- [ ] Placeholder cleanup -- fill all PLACEHOLDER values in README, LICENSE, CHANGELOG, marketplace.json
+- [ ] Version alignment -- sync marketplace.json version with plugin.json (3.1.0)
+- [ ] CHANGELOG completion -- add v3.0 and v3.1 entries, fill v1.0.0 release date
+- [ ] README rewrite -- comprehensive README for strangers: what it is, how to install, getting started, full command reference
+- [ ] Getting started guide -- first-time user onboarding from clone to first coached post
+- [ ] Command reference table -- all 11 skills with descriptions, usage examples, and modes
+- [ ] Install flow validation -- test that clone → install → /coach:setup works end to end for a fresh user
 
 ### Future
 
+- Community plugin submission -- submit to Claude Community Plugin directory for other creators to discover and use
 - Brain dump organization -- coach identifies separate topics in a brain dump and proposes splitting into distinct posts
 - Writer's block prompts -- actionable prompts to spark ideas from friction
 - Twitter/X posts and threads
@@ -93,9 +100,16 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 | Reflective calibration | Hook calibration is reflective not prescriptive -- Safe is not worse than Spicy | Good |
 | Bidirectional linking | Ideas link forward to drafts (promoted_to), drafts link back to ideas (source_idea) | Good |
 
-## Current Milestone: Milestone 3 -- Community Release
+## Current Milestone: v3.0 -- Distribution Ready
 
-**Goal:** Submit the plugin to the Claude Community Plugin directory for other creators to discover and use.
+**Goal:** Clean up, document, and validate the plugin so anyone can clone it from GitHub (`dprea/content-coach`), install it, and start coaching -- without asking the author for help.
+
+**Target features:**
+- All PLACEHOLDER values filled with real data
+- README rewritten for first-time users (not the author)
+- Comprehensive command reference with all 11 skills
+- Getting started walkthrough from clone to first coached post
+- End-to-end install flow tested and validated
 
 ---
-*Last updated: 2026-02-27 after v2.0 milestone completion*
+*Last updated: 2026-02-27 after v3.0 milestone start*
