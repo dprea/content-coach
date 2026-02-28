@@ -88,9 +88,9 @@ The plugin separates **plugin code** from **user data** so you get updates witho
 
 ### Dual-Search
 
-Skills search **both** the plugin directory and your project directory for templates and frameworks:
-1. Plugin-bundled: `plugins/coach/content/hooks/templates/*.md`
-2. Your extensions: `content/hooks/templates/*.md`
+Skills search **both** the plugin's own bundled content and your project directory for templates and frameworks:
+1. Plugin-bundled: templates within the plugin's `content/hooks/templates/` directory
+2. Your extensions: `content/hooks/templates/*.md` in your project
 
 If you add a file with the same name as a plugin-bundled file, yours takes priority (override).
 

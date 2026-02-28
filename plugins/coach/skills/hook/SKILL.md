@@ -12,7 +12,7 @@ Browse, search, get random hooks, or build hooks collaboratively with the coach.
 This is a read-only exploration and coaching skill. It does NOT save hooks or start writing flows -- it suggests `/coach:add-proven-hook` and `/coach:write` as next steps.
 
 **Data sources (dual-search -- plugin-bundled + user extensions):**
-- Hook templates (plugin-bundled): `plugins/coach/content/hooks/templates/*.md` -- generic fill-in-the-blank formulas organized by framework category (one file per category)
+- Hook templates (plugin-bundled): `../../content/hooks/templates/*.md` relative to this skill's directory -- generic fill-in-the-blank formulas organized by framework category (one file per category)
 - Hook templates (user extensions): `content/hooks/templates/*.md` -- user's custom templates that extend or override plugin defaults (same filename = override)
 - Proven hooks: `content/brands/{name}/proven-hooks/*.md` -- brand-specific hooks from top-performing content, each with source metadata and "why it worked" annotation
 - Brand profiles: `content/brands/{name}/profile.md` -- voice context for Build mode (golden sentences, tone, vocabulary)
@@ -69,8 +69,10 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 ## Browse Mode
 
 **1. List categories (dual-search):**
-- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
-- Merge results: user file wins on same filename, unique files from both sources included
+- Glob hook templates from two locations (merge results, user file wins on same filename):
+  1. Plugin-bundled: Glob `../../content/hooks/templates/*.md` relative to this skill's directory (use the Base Path to construct the absolute path)
+  2. User extensions: Glob `content/hooks/templates/*.md` in the user's working directory
+- Merge results: unique files from both sources included
 - For each file: Read the first 10 lines to extract the H1 title and introductory paragraph (first sentence only)
 - Present as a numbered list: category name + one-line description
 - Do NOT read full template files at this stage -- summaries only
@@ -107,7 +109,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 **1. Get the keyword** from the user's message or ask for one.
 
 **2. Search hook templates (dual-search):**
-- Grep the keyword (case-insensitive) across both `plugins/coach/content/hooks/templates/` and `content/hooks/templates/` (all files)
+- Grep the keyword (case-insensitive) across both `../../content/hooks/templates/` (relative to this skill's directory, use Base Path to construct the absolute path) and `content/hooks/templates/` in the user's working directory (all files)
 - Merge results: if a user file overrides a plugin file (same filename), only search the user file
 - For each match: note which category file it came from
 - Group matches by category
@@ -122,7 +124,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 
 **5. If zero literal matches across both sources:**
 - Do NOT just say "no results"
-- Read the first 10 lines of each template file (Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge, then Read)
+- Read the first 10 lines of each template file (Glob both `../../content/hooks/templates/*.md` relative to this skill's directory via Base Path, and `content/hooks/templates/*.md` in the user's working directory; merge, then Read)
 - Suggest 2-3 categories that are conceptually relevant to the search topic
 - Example: searching "hiring" might not match literally, but pain-point and social-proof categories are relevant to hiring content
 - Offer: "No exact matches for '{keyword}'. These categories might be relevant: **{Category A}** ({why relevant}), **{Category B}** ({why relevant}). Want to browse one?"
@@ -139,7 +141,7 @@ Do NOT show this menu when the user's intent is already clear. If the user says 
 ## Random Mode
 
 **1. Determine source availability:**
-- Templates: always available -- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`, merge (user overrides plugin on same filename)
+- Templates: always available -- Glob both `../../content/hooks/templates/*.md` relative to this skill's directory (use Base Path) and `content/hooks/templates/*.md` in the user's working directory, merge (user overrides plugin on same filename)
 - Proven hooks: only if brand provided -- Glob `content/brands/$ARGUMENTS[0]/proven-hooks/*.md`
 
 **2. Two-stage random selection (CRITICAL for fair representation):**
@@ -266,8 +268,10 @@ CRITICAL: No templates shown until the author has articulated their intent.
 - If no brand: proceed without voice context, and suggest re-running with a brand for voice-customized coaching
 
 **2. Discover templates (dual-search -- MUST preserve this pattern):**
-- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md`
-- Merge results: user file wins on same filename, unique files from both sources included
+- Glob hook templates from two locations (merge results, user file wins on same filename):
+  1. Plugin-bundled: Glob `../../content/hooks/templates/*.md` relative to this skill's directory (use the Base Path to construct the absolute path)
+  2. User extensions: Glob `content/hooks/templates/*.md` in the user's working directory
+- Merge results: unique files from both sources included
 - Read the first 10 lines of each category file to get intro paragraphs
 
 **3. Select 2-3 relevant template categories based on author's stated intent:**
@@ -405,7 +409,7 @@ When a brand has no proven hooks (common for new brands):
 - Do NOT require a brand argument for template-only operations (browse templates, search templates, random template). Brand is optional.
 - Do NOT add "save this hook" logic. Saving is `/coach:add-proven-hook`'s job. Suggest it, do not duplicate it.
 - Do NOT include "now write a post with this hook" workflow. Writing is `/coach:write`'s job. Suggest it, do not start it.
-- Do NOT hardcode category names. Always discover categories via dual-search Glob (`plugins/coach/content/hooks/templates/*.md` + `content/hooks/templates/*.md`). New template files must auto-appear.
+- Do NOT hardcode category names. Always discover categories via dual-search Glob (`../../content/hooks/templates/*.md` relative to this skill's directory via Base Path + `content/hooks/templates/*.md` in the user's working directory). New template files must auto-appear.
 - Do NOT hardcode brand names. Always discover brands via Glob `content/brands/*/profile.md`.
 - Do NOT show the mode selection menu if the user has already stated their intent. Reread their message before presenting options.
 - Do NOT read all proven hook files to count or summarize them during Step 1. Only access proven hooks when a specific mode needs them.

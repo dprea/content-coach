@@ -47,14 +47,16 @@ After the user provides the hook text, ask for:
 Automatically suggest which hook framework category this hook belongs to by comparing it against the template library.
 
 Strategy:
-- Glob both `plugins/coach/content/hooks/templates/*.md` and `content/hooks/templates/*.md` to list all template categories (merge -- user file wins on same filename)
+- Glob hook templates from two locations (merge -- user file wins on same filename):
+  1. Plugin-bundled: Glob `../../content/hooks/templates/*.md` relative to this skill's directory (use the Base Path to construct the absolute path)
+  2. User extensions: Glob `content/hooks/templates/*.md` in the user's working directory
 - Read the H1 heading and introductory paragraph from each template file (first ~10 lines)
 - Compare the user's hook text against the category descriptions
 - Suggest the best-fit category (e.g., "This looks like a **contrarian** hook -- it challenges a common belief. Sound right?")
 
 Present the suggestion and let the user confirm or choose a different category. Show the available categories if they want to override.
 
-Valid categories are the filenames (without .md) from both `plugins/coach/content/hooks/templates/` and `content/hooks/templates/`. Current categories include: contrarian, curiosity-gap, story, pain-point, social-proof, value-promise, question. New categories may be added as template files -- always discover dynamically via dual-search Glob.
+Valid categories are the filenames (without .md) from both `../../content/hooks/templates/` (relative to this skill's directory, resolved via Base Path) and `content/hooks/templates/` (user's working directory). Current categories include: contrarian, curiosity-gap, story, pain-point, social-proof, value-promise, question. New categories may be added as template files -- always discover dynamically via dual-search Glob.
 
 If the hook fits multiple categories, pick the PRIMARY trigger and note the secondary in the annotation.
 

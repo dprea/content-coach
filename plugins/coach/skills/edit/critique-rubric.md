@@ -19,7 +19,7 @@ Evaluate the opening line(s).
 
 **Weak signals:** Generic preamble ("In today's fast-paced world...") -- hook buried past first paragraph -- too long for fold -- no open loop -- AI-tell opening phrase.
 
-**When coaching:** Reference proven hook patterns (check proven-hooks/) and hook templates for framework (plugin-bundled at `plugins/coach/content/hooks/templates/`, user extensions at `content/hooks/templates/`). Suggest specific word changes to increase tension or curiosity. LinkedIn hooks must be under 210 characters.
+**When coaching:** Reference proven hook patterns (check proven-hooks/) and hook templates for framework (plugin-bundled at `../../content/hooks/templates/` relative to this skill's directory, user extensions at `content/hooks/templates/` in the user's working directory). Suggest specific word changes to increase tension or curiosity. LinkedIn hooks must be under 210 characters.
 
 ## Dimension 2: Structure and Pacing
 
