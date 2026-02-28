@@ -1,0 +1,8 @@
+# User data (created by /coach:setup and /coach:new-brand)
+content/
+
+# Development artifacts
+.planning/
+
+# OS files
+.DS_Store
