@@ -29,7 +29,7 @@ The plugin separates **plugin code** from **user data** so you get updates witho
 
 | What | Where | Updates |
 |------|-------|---------|
-| Skills, templates, frameworks | `.claude/plugins/coach/` | Auto-updated with plugin |
+| Skills, templates, frameworks | `plugins/coach/` | Auto-updated with plugin |
 | Your brands, samples, hooks, drafts | `content/` in your project | Untouched by updates |
 
 **Plugin-bundled content** (always available):
@@ -47,7 +47,7 @@ The plugin separates **plugin code** from **user data** so you get updates witho
 ### Dual-Search
 
 Skills search **both** the plugin directory and your project directory for templates and frameworks:
-1. Plugin-bundled: `.claude/plugins/coach/content/hooks/templates/*.md`
+1. Plugin-bundled: `plugins/coach/content/hooks/templates/*.md`
 2. Your extensions: `content/hooks/templates/*.md`
 
 If you add a file with the same name as a plugin-bundled file, yours takes priority (override).
