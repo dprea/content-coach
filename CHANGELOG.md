@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `.claude/rules/voice-guide.md` -- voice rules embedded in skills.
 - Template/framework copying during setup -- plugin-bundled content is always available.
 
-## [1.0.0] - [PLACEHOLDER: release date YYYY-MM-DD]
+## [1.0.0] - 2026-02-27
 
 ### Added
 

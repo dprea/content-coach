@@ -6,7 +6,7 @@ A Claude Code plugin that acts as a content coach for multi-brand writing. It kn
 
 ```bash
 # 1. Add the marketplace
-/plugin marketplace add [PLACEHOLDER: OWNER/coach-plugin]
+plugin marketplace add dprea/content-coach
 
 # 2. Install the plugin
 /plugin install coach@content-coach
@@ -20,8 +20,6 @@ A Claude Code plugin that acts as a content coach for multi-brand writing. It kn
 # 5. Start writing
 /coach:write my-brand linkedin
 ```
-
-Replace `[PLACEHOLDER: OWNER/coach-plugin]` with the actual GitHub repository path.
 
 ## How It Works
 
@@ -109,8 +107,8 @@ Brand directories are isolated -- no shared files between brands. This prevents 
 Test the plugin locally by cloning the repo and pointing Claude Code at it:
 
 ```bash
-git clone [PLACEHOLDER: OWNER/coach-plugin]
-cd coach-plugin
+git clone https://github.com/dprea/content-coach
+cd content-coach
 # Run any skill directly
 /coach:setup
 ```
