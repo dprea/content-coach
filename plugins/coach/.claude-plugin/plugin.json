@@ -5,6 +5,8 @@
   "author": {
     "name": "Dustin Rea"
   },
+  "homepage": "https://github.com/dprea/content-coach",
+  "repository": "https://github.com/dprea/content-coach",
   "license": "MIT",
   "keywords": [
     "content",

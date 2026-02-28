@@ -1,6 +1,8 @@
 {
   "name": "content-coach",
   "description": "Content coaching plugin marketplace for multi-brand writing workflows",
+  "homepage": "https://github.com/dprea/content-coach",
+  "repository": "https://github.com/dprea/content-coach",
   "owner": {
     "name": "Dustin Rea",
     "email": "dustin@redhook.agency"
@@ -8,9 +10,9 @@
   "plugins": [
     {
       "name": "coach",
-      "source": "./coach",
+      "source": "./plugins/coach",
       "description": "Content coaching plugin for multi-brand writing, editing, hooks, and ideation.",
-      "version": "2.0.0",
+      "version": "3.1.0",
       "category": "productivity",
       "keywords": [
         "content",
