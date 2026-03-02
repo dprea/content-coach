@@ -13,7 +13,7 @@ Milestone: 3 (Distribution Ready) -- COMPLETE
 Phase: 20 of 20 (Validation) -- COMPLETE
 Plan: 02 of 02 -- COMPLETE
 Status: Milestone shipped
-Last activity: 2026-03-02 -- Completed quick-001 (remove emdashes from README)
+Last activity: 2026-03-02 -- Completed quick-002 (update README title and add problem section)
 
 Progress:
 - v1.0 Plugin Foundation: [##########] 100% (27/27 plans across 11 phases)
@@ -64,9 +64,10 @@ None.
 | ID | Name | Date | Commit |
 |----|------|------|--------|
 | 001 | Remove emdashes from README | 2026-03-02 | 5c2cfd0 |
+| 002 | Update README title, add problem section, mark X as coming soon | 2026-03-02 | 179c1f5, 51b4170 |
 
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Completed quick-001 (remove emdashes from README)
+Stopped at: Completed quick-002 (update README title and add problem section)
 Resume file: None
