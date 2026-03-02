@@ -58,7 +58,7 @@ topic: string      # Brief topic descriptor
 funnel_stage: string  # tofu | mofu | bofu (optional -- added in Phase 8)
 ```
 
-The `funnel_stage` field is optional. Existing samples without it remain valid. When present, it enables TOFU/MOFU/BOFU mix tracking via `/coach:idea`.
+The `funnel_stage` field is optional. Existing samples without it remain valid. When present, it enables TOFU/MOFU/BOFU mix tracking via `/coach:write`.
 
 **Body:** Full post text, exactly as written or published.
 

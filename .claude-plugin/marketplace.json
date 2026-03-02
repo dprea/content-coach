@@ -15,7 +15,7 @@
       "name": "coach",
       "source": "./plugins/coach",
       "description": "Content coaching plugin for multi-brand writing, editing, hooks, and ideation.",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "category": "productivity",
       "keywords": [
         "content",

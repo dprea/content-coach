@@ -11,14 +11,14 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 
 Milestone: 3 (Distribution Ready)
 Phase: 20 of 20 (Validation)
-Plan: --
-Status: Ready to plan
-Last activity: 2026-02-27 -- Phase 19 complete (2/2 plans, verified)
+Plan: 01 of 02 complete
+Status: In progress
+Last activity: 2026-02-27 -- Completed 20-01-PLAN.md (path portability)
 
 Progress:
 - v1.0 Plugin Foundation: [##########] 100% (27/27 plans across 11 phases)
 - v2.0 Coaching Experience: [##########] 100% (8/8 plans across 6 phases)
-- v3.0 Distribution Ready: [#######   ] 67% (2/3 phases complete -- Phase 18, Phase 19 done)
+- v3.0 Distribution Ready: [########  ] 78% (Phase 18 done, Phase 19 done, Phase 20: 1/2 plans)
 
 ## Milestone History
 
@@ -39,11 +39,12 @@ Progress:
 Full decision log in PROJECT.md Key Decisions table.
 
 Recent:
+- Markdown link syntax for Read-targeted references resolves relative to SKILL.md via Base Path injection
+- Explicit Base Path instruction pattern for Glob targets ensures Claude constructs correct absolute path
+- Agent uses ../content/ (one level up) vs ../../content/ (two levels up) for skills
+- metadata.description added to marketplace.json to clear validator warning
 - CHANGELOG.md historical reference to .claude/plugins/coach/ preserved intentionally (changelogs document state at time of release)
-- All CHANGELOG entries dated 2026-02-27 reflecting actual release dates
 - README "What Makes This Different" written as two dense paragraphs (6 sentences) rather than bullet list -- reads more naturally for strangers
-- Skills table split into two visual groups (core coaching, brand management) with bold subheadings
-- Zero generation language in README -- no exceptions needed; even hook templates described with build/collaborative language
 
 ### Pending Todos
 
@@ -52,10 +53,10 @@ Recent:
 
 ### Blockers/Concerns
 
-- Path resolution post-marketplace-install is the single highest-risk item in v3.0 -- skills now reference plugin-bundled content via plugins/coach/content/ paths (updated from .claude/plugins/coach/content/ in Phase 18). Whether these resolve correctly after marketplace install must be validated in Phase 20.
+- Path references converted to portable relative format (Plan 20-01 complete). The critical unknown remains: whether markdown links and Base Path Glob instructions actually resolve correctly when running from marketplace cache. Plan 20-02 functional testing will empirically verify this.
 
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Phase 19 complete (2/2 plans, verified) -- ready to plan Phase 20
+Stopped at: Completed 20-01-PLAN.md (path portability) -- ready to execute 20-02
 Resume file: None

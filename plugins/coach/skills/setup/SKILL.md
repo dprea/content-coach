@@ -36,7 +36,7 @@ mkdir -p content/brands content/hooks/templates content/frameworks
 ```
 
 These directories hold:
-- `content/brands/` -- brand profiles and content libraries (created by `/coach:new-brand`)
+- `content/brands/` -- brand profiles and content libraries (created by `/coach:brands`)
 - `content/hooks/templates/` -- user's custom hook templates (extends plugin-bundled templates)
 - `content/frameworks/` -- user's custom frameworks (extends plugin-bundled frameworks)
 
@@ -79,8 +79,8 @@ After all steps complete, show a summary:
 - 3 coaching reference files (coaching principles, engagement checklist, hook calibration)
 
 **Next steps:**
-1. Create your first brand: `/coach:new-brand [brand-name]`
-2. Add writing samples: `/coach:add-sample [brand]`
+1. Create your first brand: `/coach:brands [brand-name]`
+2. Add writing samples: `/coach:vault [brand]`
 3. Start writing: `/coach:write [brand] [platform]`
 
-End with: "Run `/coach:list-brands` to see all configured brands."
+End with: "Run `/coach:brands` to see all configured brands."

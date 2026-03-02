@@ -21,7 +21,7 @@ plugin marketplace add dprea/content-coach
 /coach:setup
 
 # 4. Create your first brand
-/coach:new-brand my-brand
+/coach:brands my-brand
 
 # 5. Start writing
 /coach:write my-brand linkedin
@@ -34,26 +34,12 @@ plugin marketplace add dprea/content-coach
 
 ## Skills
 
-**Core coaching skills**
-
 | Command | Description |
 |---------|-------------|
-| `/coach:write` | Write content section-by-section with coaching -- evaluates hook, body, and CTA with phrase-level suggestions, engagement analysis, and ICP resonance checks. Drafts persist across sessions |
-| `/coach:hook` | Browse, search, or build hooks collaboratively with coaching -- explores core tension and emotion, shows structural templates to fill in, and provides calibration feedback |
-| `/coach:edit` | Coaching-first critique of existing drafts -- asks about intent before evaluating, provides phrase-level suggestions, and weaves engagement coaching into every observation |
-| `/coach:idea` | Explore content ideas through coached discovery, mine transcripts for themes, or browse your ideas bank -- draws out YOUR ideas through questions |
-
-**Brand and content management**
-
-| Command | Description |
-|---------|-------------|
+| `/coach:write` | Guided writing loop: idea discovery, hook building, section-by-section writing, and coaching critique. Walks you through the full process or picks up where you left off |
+| `/coach:brands` | Brand management hub: list all brands with status, create new brands, or edit existing profiles |
+| `/coach:vault` | Content library hub: add writing samples, best-performing posts, or proven hooks to a brand's collection |
 | `/coach:setup` | Initialize the content directory structure for the coach plugin |
-| `/coach:new-brand` | Create a new brand with profile, subdirectories, and content structure |
-| `/coach:edit-brand` | Edit an existing brand's profile (voice, golden sentences, ICP, platform preferences) |
-| `/coach:list-brands` | List all available brands with metadata and fill status |
-| `/coach:add-sample` | Add a writing sample to a brand's content library for voice calibration |
-| `/coach:add-best-post` | Add a best-performing post with annotations to a brand's content library |
-| `/coach:add-proven-hook` | Add a proven hook from your top-performing content to a brand's hook collection |
 
 ## Coaching Agent
 
@@ -79,7 +65,7 @@ The plugin separates **plugin code** from **user data** so you get updates witho
 - 10 copywriting frameworks (PAS, AIDA, FAB, BAB, 4Cs, 4Ps, Awareness, Pastor, Storytelling, Value Ladder)
 - 2 platform playbooks (LinkedIn, Newsletter)
 
-**Your content** (created by `/coach:setup` and `/coach:new-brand`):
+**Your content** (created by `/coach:setup` and `/coach:brands`):
 - Brand profiles with voice rules, golden sentences, ICP
 - Writing samples for voice calibration
 - Best-performing posts with annotations
@@ -99,7 +85,7 @@ If you add a file with the same name as a plugin-bundled file, yours takes prior
 1. **Brand profiles store your voice.** Each brand has a profile with tone rules, golden sentences, ICP details, and platform preferences. The plugin loads this before every interaction.
 2. **Hook-first writing.** Every writing session starts with hook selection or collaborative hook building. You choose the hook, then the coach walks you through body and CTA section by section.
 3. **Voice calibration improves over time.** Add writing samples and best-performing posts to teach the plugin how you actually write -- not how AI thinks you write.
-4. **Editing without rewriting.** The critique skill evaluates your draft across five dimensions and coaches you through improvements with phrase-level suggestions -- it does not rewrite your work.
+4. **Editing without rewriting.** The critique stage evaluates your draft across five dimensions and coaches you through improvements with phrase-level suggestions -- it does not rewrite your work.
 
 ## Content Directory
 

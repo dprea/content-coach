@@ -12,7 +12,7 @@ Quality checklist for editing. Run any draft through these four filters before p
 ## When to Use
 
 - Editing and polishing any draft before publishing
-- Core checklist for /coach:edit critique workflow
+- Core checklist for /coach:write critique workflow
 
 ## Pairs With
 

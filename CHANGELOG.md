@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.0.0] - 2026-03-02
+
+### Changed
+
+- **Consolidated 11 skills into 4 single-word skills** for full `/coach` autocomplete discoverability (hyphenated names were invisible to autocomplete)
+- `/coach:write` is now a guided writing loop: Idea -> Hook -> Write -> Edit. Loads stage-specific coaching files on-demand to manage context. Replaces the separate `/coach:idea`, `/coach:hook`, `/coach:write`, and `/coach:edit` skills.
+- `/coach:brands` is now the brand management hub: list brands, create new, or edit existing. Replaces `/coach:new-brand`, `/coach:edit-brand`, and `/coach:list-brands`.
+- `/coach:vault` is now the content library hub: add writing samples, best-performing posts, or proven hooks. Replaces `/coach:add-sample`, `/coach:add-best-post`, and `/coach:add-proven-hook`.
+- `/coach:setup` unchanged
+- Agent routing table collapsed from 11 skills to 4
+- All cross-skill references updated to new skill names
+
+### Added
+
+- `skills/write/idea-coaching.md` -- Idea stage sub-file (discovery, transcript mining, ideas bank)
+- `skills/write/hook-coaching.md` -- Hook stage sub-file (browse, search, random, build, calibration)
+- `skills/write/edit-coaching.md` -- Edit stage sub-file (intent-first critique, engagement coaching)
+- `skills/write/critique-rubric.md` -- moved from `skills/edit/` to `skills/write/`
+- Entry point detection in `/coach:write` that routes to the correct stage based on existing work
+- Stage transitions within `/coach:write` (no more cross-skill suggestions like "run `/coach:hook`")
+
+### Removed
+
+- `skills/new-brand/` -- merged into `/coach:brands`
+- `skills/edit-brand/` -- merged into `/coach:brands`
+- `skills/list-brands/` -- merged into `/coach:brands`
+- `skills/add-sample/` -- merged into `/coach:vault`
+- `skills/add-best-post/` -- merged into `/coach:vault`
+- `skills/add-proven-hook/` -- merged into `/coach:vault`
+- `skills/idea/` -- merged into `/coach:write` (Idea stage)
+- `skills/hook/` -- merged into `/coach:write` (Hook stage)
+- `skills/edit/` -- merged into `/coach:write` (Edit stage)
+
 ## [3.1.0] - 2026-02-27
 
 ### Changed

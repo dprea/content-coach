@@ -1,87 +1,30 @@
+# Idea Coaching Stage
+
+Loaded on-demand when the author enters the Idea stage of the writing loop. This file contains discovery coaching, transcript mining, ideas bank browsing, shaping, and idea-to-draft promotion.
+
+The coach helps the author surface and develop THEIR ideas. It never generates ideas on behalf of the author.
+
+## How this file is used
+
+The orchestrator (SKILL.md) loads this file when:
+- The author has nothing and is starting fresh (entry point detection: "Nothing -- starting fresh")
+- The author explicitly requests idea exploration
+- The author wants to browse their ideas bank
+
+After completing work in this stage, the orchestrator transitions to the Hook stage (hook-coaching.md) or saves progress and stops.
+
 ---
-name: idea
-description: "Explore content ideas through coached discovery, mine transcripts for themes, or browse your ideas bank. The coach draws out YOUR ideas through questions -- it never generates ideas for you."
-argument-hint: "[brand]"
-allowed-tools: [Read, Write, Edit, Glob, Grep]
----
 
-# Idea Coaching + Ideas Bank
+## Mode selection
 
-Explore content ideas through coached discovery, mine transcripts for content-rich moments, or manage your ideas bank -- all anchored to your brand's voice, pillars, and audience. The coach helps you surface and develop YOUR ideas. It never generates ideas on your behalf.
-
-## Step 0: Load coaching principles
-
-Read [coaching-principles.md](../../content/coaching/coaching-principles.md) at the start of every session. This file defines the coaching stance and anti-AI-ism patterns that govern ALL interactions in this skill. Apply these principles throughout -- do not re-read the file later.
-
-Key rules to internalize:
-- Default to questions before suggestions
-- Never generate content the author did not ask for
-- The author writes; the coach evaluates, asks, and suggests
-- Respond to SPECIFIC things the author said -- no generic follow-ups
-
-## Step 1: Resolve brand
-
-If `$ARGUMENTS[0]` is provided, use it as the brand name.
-
-If no argument provided:
-- Use Glob: `content/brands/*/profile.md` to discover available brands
-- List them and ask the user which brand to ideate for
-
-Verify the brand exists:
-- Check that `content/brands/{name}/profile.md` exists via Glob
-- If not found, tell the user and suggest `/coach:new-brand` or `/coach:list-brands`
-
-## Step 2: Load brand context
-
-Read the brand profile: `content/brands/{name}/profile.md`
-
-Extract and hold in context:
-- **Content Pillars** (the 3-5 themes from the ## Content Pillars section)
-- **ICP pain points** (from the ## ICP section)
-- **Platform preferences** (from the ## Platform Preferences section)
-- **Voice summary** (tone and personality from ## Voice -- used to frame coaching in the brand's style)
-
-If the Content Pillars section contains only placeholders (text with `[PLACEHOLDER`):
-- Inform the user: "Your {brand} profile doesn't have content pillars defined yet. I can still coach ideation from your ICP pain points, but defining pillars makes sessions much more targeted. Run `/coach:edit-brand {brand}` to add them."
-- Proceed with ICP-based ideation (skip pillar-anchoring).
-
-## Step 3: Surface existing ideas (proactive retrieval)
-
-Before offering mode selection, check the ideas bank:
-
-1. Glob `content/brands/{name}/ideas/*.md` (excluding .gitkeep)
-2. If idea files exist:
-   a. For each file, Read the frontmatter only (first 10-15 lines) to extract title, status, and updated date
-   b. Count ideas by status: N raw, N shaped, N promoted
-   c. Sort by `updated` date descending
-   d. Surface the 2-3 most recently updated ideas
-
-Present as:
-
-```
-You have N ideas in your bank for {brand}: X raw, Y shaped, Z promoted.
-Here are the most recent:
-- "{title}" (status, last updated: date)
-- "{title}" (status, last updated: date)
-- "{title}" (status, last updated: date)
-
-Want to work on an existing idea, explore something new, or browse your full ideas bank?
-```
-
-3. If no idea files exist: skip surfacing, proceed directly to mode selection. After the first idea is captured in the session, mention: "This is your first idea in the bank for {brand}!"
-
-CRITICAL: Surfacing is a brief summary (3-5 lines max). Do NOT read full file content at this stage. Do NOT dump the entire ideas bank. If the author has 50 ideas, show the 3 most recent and note the total count.
-
-## Step 4: Select mode
-
-Ask the user what they would like to work on:
+Present the author with options for how to work:
 
 "How would you like to work?"
 1. **Explore ideas** -- Let's discover what's on your mind through conversation
 2. **Mine a transcript** -- Paste a call transcript and we'll find the content-rich moments
 3. **Browse ideas bank** -- See, filter, and manage your existing ideas
 
-If the user's initial message already indicates a mode (e.g., "I want to brainstorm", "here's a transcript", "show me my ideas"), skip the mode selection and proceed directly. If the user selected an existing idea from Step 3 surfacing, enter the shaping sub-flow (described after Mode 1 Phase D).
+If the user's initial message already indicates a mode (e.g., "I want to brainstorm", "here's a transcript", "show me my ideas"), skip the mode selection and proceed directly. If the author selected an existing idea from the orchestrator's proactive surfacing, enter the Shaping sub-flow directly.
 
 ---
 
@@ -125,7 +68,7 @@ Pool of seed questions the coach can draw from (select 1-2 based on context, do 
 - "What's a popular piece of advice in your space that you think is wrong?"
 - "What do most people in your industry believe that you've found to be untrue?"
 
-Do NOT present these as a numbered menu. Pick 1-2 that feel natural given the brand's pillars and ICP, and ask conversationally. Example: "What's been on your mind lately? Any conversations, frustrations, or moments where you thought 'someone needs to hear this'?"
+Do NOT present these as a numbered menu. Pick 1-2 that feel natural given the brand's pillars and ICP, and ask conversationally.
 
 ### Phase B: Dig Deeper
 
@@ -188,14 +131,13 @@ For each confirmed idea, save to the ideas bank:
    ```
 
 3. Confirm the save: "Saved to your ideas bank: content/brands/{name}/ideas/{slug}.md"
-   Show a brief summary of what was captured.
 
 4. If this is the first idea saved in this session and no prior ideas existed, add: "This is your first idea in the bank for {brand}!"
 
 5. Ask: "Want to develop this idea further right now, or explore another direction?"
    - If they want to develop it: enter the Shaping sub-flow (below)
    - If they want to explore more: return to Phase A with a new discovery question
-   - If they're done: show next steps (end of session section)
+   - If they're done: offer transition to Hook stage -- "Ready to find a hook for one of these ideas?"
 
 ---
 
@@ -204,7 +146,7 @@ For each confirmed idea, save to the ideas bank:
 When the author wants to develop a raw or existing idea further. This can be entered from:
 - Phase D (after saving a new idea)
 - Mode 3 (Ideas Bank Browser, when viewing an existing idea)
-- Step 3 (when the author selects an idea from proactive surfacing)
+- The orchestrator's proactive surfacing (when the author selects an existing idea)
 
 The shaping process is responsive to the specific idea. Not every idea needs every question below. Follow the author's energy and only introduce structure when it serves the idea.
 
@@ -234,9 +176,63 @@ After shaping, update the idea file using Edit:
   - {Next step suggestion}
   ```
 
-After shaping, offer: "This idea feels more concrete now. Want to promote it to a draft and start writing? Or save what we have and come back to it?"
+After shaping, offer the transition to Hook stage: "This idea feels more concrete now. Want to find the right hook for it? Or save what we have and come back later?"
 
-If the author wants to promote: enter the Promotion flow (below).
+If the author wants to continue: enter the Promotion flow (below), then signal the orchestrator to transition to Hook stage.
+
+---
+
+## Promotion flow: Idea to Draft
+
+When an idea is ready to become a draft:
+
+1. Ask: "Which platform -- LinkedIn or newsletter?" (use the brand's platform preferences to guide the question; if the brand has only one primary platform, suggest it as default)
+
+2. Generate a draft slug from the idea title (same slug rules as idea files):
+   - Convert to lowercase, replace spaces with hyphens, strip non-alphanumeric (except hyphens), truncate to 50 chars at word boundary
+
+3. Check if the slug already exists in `content/brands/{name}/drafts/` -- if so, append -2, -3, etc.
+
+4. Determine the exact filenames BEFORE writing either file:
+   - Idea filename: the basename of the existing idea file (e.g., `frustration-with-hiring.md`)
+   - Draft filename: `{draft-slug}.md` (e.g., `frustration-with-hiring.md`)
+
+5. Create the stub draft file using Write at `content/brands/{name}/drafts/{draft-slug}.md`:
+
+   ```yaml
+   ---
+   brand: {name}
+   platform: {platform}
+   date: {today's date YYYY-MM-DD}
+   topic: "{idea title}"
+   status: stub
+   source_idea: {idea-filename}.md
+   ---
+
+   ## Hook
+
+   [Author has not written this section yet]
+
+   ## Body
+
+   [Author has not written this section yet]
+
+   ## CTA
+
+   [Author has not written this section yet]
+
+   ## Coaching History
+   ```
+
+6. Update the idea file using Edit:
+   - Change `status` to `promoted-to-draft`
+   - Add `promoted_to: {draft-filename}.md`
+   - Update `updated` to today's date
+
+   CRITICAL: Use the EXACT same filenames for both links. The draft's `source_idea` must match the idea's actual filename. The idea's `promoted_to` must match the draft's actual filename. Verify both values are correct before writing.
+
+7. Signal the orchestrator: "Your idea '{title}' is now a draft. Let's find the right hook for it."
+   - The orchestrator transitions to Hook stage (loads hook-coaching.md)
 
 ---
 
@@ -292,7 +288,7 @@ Browse, filter, and manage existing ideas for this brand.
 2. For each file, Read frontmatter only (first 10-15 lines) to extract: title, status, source, tags, updated
 3. Sort by `updated` field descending (most recent first)
 
-If no idea files exist: "Your ideas bank for {brand} is empty. Start capturing ideas with option 1 (Explore ideas) or option 2 (Mine a transcript)."
+If no idea files exist: "Your ideas bank for {brand} is empty. Let's explore some ideas (option 1) or mine a transcript (option 2)."
 
 ### Present list view
 
@@ -329,52 +325,8 @@ When the author picks a number, Read the full idea file and display:
 
 Then offer:
 - "Want to shape this idea further?" (enter Shaping sub-flow)
-- "Want to promote this to a draft?" (enter Promotion flow)
+- "Want to promote this to a draft and start writing?" (enter Promotion flow, then transition to Hook stage)
 - "Back to the list?"
-
----
-
-## Promotion flow: Idea to Draft
-
-When an idea is ready to become a draft:
-
-1. Ask: "Which platform -- LinkedIn or newsletter?" (use the brand's platform preferences to guide the question; if the brand has only one primary platform, suggest it as default)
-
-2. Generate a draft slug from the idea title (same slug rules as idea files):
-   - Convert to lowercase
-   - Replace spaces with hyphens
-   - Strip characters that are not lowercase letters, numbers, or hyphens
-   - Truncate to 50 characters (at a word boundary if possible)
-
-3. Check if the slug already exists in `content/brands/{name}/drafts/` -- if so, append -2, -3, etc.
-
-4. Determine the exact filenames BEFORE writing either file:
-   - Idea filename: the basename of the existing idea file (e.g., `frustration-with-hiring.md`)
-   - Draft filename: `{draft-slug}.md` (e.g., `frustration-with-hiring.md`)
-
-5. Create the stub draft file using Write at `content/brands/{name}/drafts/{draft-slug}.md`:
-
-   ```yaml
-   ---
-   brand: {name}
-   platform: {platform}
-   date: {today's date YYYY-MM-DD}
-   topic: "{idea title}"
-   status: stub
-   source_idea: {idea-filename}.md
-   ---
-
-   [Draft content will be written here via /coach:write]
-   ```
-
-6. Update the idea file using Edit:
-   - Change `status` to `promoted-to-draft`
-   - Add `promoted_to: {draft-filename}.md`
-   - Update `updated` to today's date
-
-   CRITICAL: Use the EXACT same filenames for both links. The draft's `source_idea` must match the idea's actual filename. The idea's `promoted_to` must match the draft's actual filename. Verify both values are correct before writing.
-
-7. Confirm: "Your idea '{title}' is now a draft stub at content/brands/{name}/drafts/{draft-slug}.md. Run `/coach:write {brand}` to start writing it."
 
 ---
 
@@ -385,13 +337,3 @@ These rules ensure brand voice integrity across sessions:
 1. **Never mix voices.** This session targets one brand only. Do not blend tone, vocabulary, or positioning from other brands.
 2. **If output sounds generic, re-read the profile and rewrite.** Generic output means the voice was not loaded or not applied.
 3. **Suggest `/clear` when switching brands.** If the user wants to ideate for a different brand, recommend starting a fresh context to prevent voice bleed.
-
----
-
-## Next steps (end of session)
-
-After completing any mode, offer:
-- "Explore more ideas: `/coach:idea {brand}`"
-- "Start writing a draft: `/coach:write {brand}`"
-- "Edit an existing draft: `/coach:edit {brand}`"
-- "See all brands: `/coach:list-brands`"

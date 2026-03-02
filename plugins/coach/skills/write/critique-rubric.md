@@ -8,7 +8,7 @@ Evaluation lenses for coaching critique. Use each dimension as an internal analy
 2. Identify the 3-5 most important observations across all dimensions
 3. Present findings as coaching observations ("I notice...", "The strongest part is...", "This could land harder if...") -- NOT as dimension-by-dimension scores
 4. Where improvement is needed, suggest phrase-level alternatives (specific word changes or one sentence alternative) -- never full rewrites
-5. If the brand profile has [PLACEHOLDER:] sections, skip Dimension 4 but evaluate all others. Note: "Voice feedback unavailable -- profile has unfilled sections. Run `/coach:edit-brand {brand}` to enable voice evaluation."
+5. If the brand profile has [PLACEHOLDER:] sections, skip Dimension 4 but evaluate all others. Note: "Voice feedback unavailable -- profile has unfilled sections. Run `/coach:brands {brand}` to enable voice evaluation."
 6. Lead with strengths, then focus on the most impactful improvement opportunity
 
 ## Dimension 1: Hook Strength
