@@ -1,12 +1,12 @@
-# Coach -- Content Coaching Plugin for Claude Code
+# Coach, Content Coaching Plugin for Claude Code
 
-A Claude Code plugin that coaches you through content creation for multiple brands. It knows your voice, your frameworks, and what works for your audience -- so every session starts with full context. You write; the coach helps you write better.
+A Claude Code plugin that coaches you through content creation for multiple brands. It knows your voice, your frameworks, and what works for your audience, so every session starts with full context. You write; the coach helps you write better.
 
 ## What Makes This Different
 
-This is not another AI writing tool that drafts posts for you. The coach asks questions, makes observations, and suggests phrase-level improvements -- but you write every word. It helps you think more clearly about what you want to say without putting words in your mouth.
+This is not another AI writing tool that drafts posts for you. The coach asks questions, makes observations, and suggests phrase-level improvements, but you write every word. It helps you think more clearly about what you want to say without putting words in your mouth.
 
-Anti-AI-ism guardrails flag patterns that make writing sound machine-produced, so your content stays authentically yours. Ideas and drafts persist across sessions, letting you pick up where you left off. The coaching agent is the default mode -- it starts with questions, not outputs.
+Anti-AI-ism guardrails flag patterns that make writing sound machine-produced, so your content stays authentically yours. Ideas and drafts persist across sessions, letting you pick up where you left off. The coaching agent is the default mode: it starts with questions, not outputs.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ plugin marketplace add dprea/content-coach
 ## Prerequisites
 
 - Claude Code CLI (latest version recommended)
-- The plugin uses Claude Code's plugin system -- no additional dependencies required
+- The plugin uses Claude Code's plugin system, no additional dependencies required
 
 ## Skills
 
@@ -43,11 +43,11 @@ plugin marketplace add dprea/content-coach
 
 ## Coaching Agent
 
-The plugin ships with a conversational coaching agent as its default behavior. When you start a session, the coach loads your brand context silently and begins with questions -- not suggestions, not outlines, not draft text.
+The plugin ships with a conversational coaching agent as its default behavior. When you start a session, the coach loads your brand context silently and begins with questions, not suggestions, not outlines, not draft text.
 
-During conversation, the agent watches for "idea moments" -- when you articulate something concrete enough to become content -- and offers to save it to your ideas bank. Ideas persist across sessions so nothing gets lost between conversations.
+During conversation, the agent watches for "idea moments," when you articulate something concrete enough to become content, and offers to save it to your ideas bank. Ideas persist across sessions so nothing gets lost between conversations.
 
-When you are ready to write, edit, or explore hooks, the coach suggests the right skill naturally in conversation. It bridges you to structured workflows when you are ready, not before. The coach never produces unsolicited content -- no lists of ideas, no outlines, no draft text you did not write.
+When you are ready to write, edit, or explore hooks, the coach suggests the right skill naturally in conversation. It bridges you to structured workflows when you are ready, not before. The coach never produces unsolicited content: no lists of ideas, no outlines, no draft text you did not write.
 
 ## How It Works
 
@@ -84,8 +84,8 @@ If you add a file with the same name as a plugin-bundled file, yours takes prior
 
 1. **Brand profiles store your voice.** Each brand has a profile with tone rules, golden sentences, ICP details, and platform preferences. The plugin loads this before every interaction.
 2. **Hook-first writing.** Every writing session starts with hook selection or collaborative hook building. You choose the hook, then the coach walks you through body and CTA section by section.
-3. **Voice calibration improves over time.** Add writing samples and best-performing posts to teach the plugin how you actually write -- not how AI thinks you write.
-4. **Editing without rewriting.** The critique stage evaluates your draft across five dimensions and coaches you through improvements with phrase-level suggestions -- it does not rewrite your work.
+3. **Voice calibration improves over time.** Add writing samples and best-performing posts to teach the plugin how you actually write, not how AI thinks you write.
+4. **Editing without rewriting.** The critique stage evaluates your draft across five dimensions and coaches you through improvements with phrase-level suggestions; it does not rewrite your work.
 
 ## Content Directory
 
@@ -105,7 +105,7 @@ content/                              # Your project (git-tracked)
 └── frameworks/                       # Your custom frameworks (extends plugin)
 ```
 
-Brand directories are isolated -- no shared files between brands. This prevents voice cross-contamination.
+Brand directories are isolated, no shared files between brands. This prevents voice cross-contamination.
 
 ## Supported Platforms
 
@@ -127,4 +127,4 @@ cd content-coach
 
 ## License
 
-MIT -- see [LICENSE](LICENSE) for details.
+MIT, see [LICENSE](LICENSE) for details.
