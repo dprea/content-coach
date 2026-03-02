@@ -10,9 +10,11 @@ Anti-AI-ism guardrails flag patterns that make writing sound machine-produced, s
 
 ## Quick Start
 
+Make sure you have [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed, then start a session with `claude` before running these commands.
+
 ```bash
-# 1. Add the marketplace
-plugin marketplace add dprea/content-coach
+# 1. Add from the marketplace
+/plugin marketplace add dprea/content-coach
 
 # 2. Install the plugin
 /plugin install coach@content-coach
@@ -29,7 +31,7 @@ plugin marketplace add dprea/content-coach
 
 ## Prerequisites
 
-- Claude Code CLI (latest version recommended)
+- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code/overview) (latest version recommended), see the [getting started guide](https://docs.anthropic.com/en/docs/claude-code/getting-started)
 - The plugin uses Claude Code's plugin system, no additional dependencies required
 
 ## Skills

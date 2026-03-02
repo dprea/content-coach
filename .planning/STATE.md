@@ -2,23 +2,23 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-27)
+See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Eliminate the friction between "I have something to say" and "here's a polished post I actually wrote" -- by providing an AI coach that already knows your voice, your frameworks, and what works for your audience. The coach never writes for you; it helps you write better.
-**Current focus:** v3.0 Distribution Ready -- Phase 20 (Validation)
+**Current focus:** Milestone complete. No active milestone.
 
 ## Current Position
 
-Milestone: 3 (Distribution Ready)
-Phase: 20 of 20 (Validation)
-Plan: 01 of 02 complete
-Status: In progress
-Last activity: 2026-02-27 -- Completed 20-01-PLAN.md (path portability)
+Milestone: 3 (Distribution Ready) -- COMPLETE
+Phase: 20 of 20 (Validation) -- COMPLETE
+Plan: 02 of 02 -- COMPLETE
+Status: Milestone shipped
+Last activity: 2026-03-02 -- Completed quick-001 (remove emdashes from README)
 
 Progress:
 - v1.0 Plugin Foundation: [##########] 100% (27/27 plans across 11 phases)
 - v2.0 Coaching Experience: [##########] 100% (8/8 plans across 6 phases)
-- v3.0 Distribution Ready: [########  ] 78% (Phase 18 done, Phase 19 done, Phase 20: 1/2 plans)
+- v4.0 Distribution Ready: [##########] 100% (Phase 18 done, Phase 19 done, Phase 20 done)
 
 ## Milestone History
 
@@ -32,6 +32,11 @@ Progress:
 - Completed: 2026-02-27
 - Delivered: Coaching-first rework of all core skills (idea, hook, write, edit), persistent ideas bank and drafts, engagement coaching, anti-AI-ism guardrails, and conversational coaching agent as default plugin behavior
 
+### v4.0: Distribution Ready (Complete)
+- 7 plans across 3 phases + skill consolidation
+- Completed: 2026-03-02
+- Delivered: Marketplace-ready plugin with 4 discoverable skills (coach:write, coach:brands, coach:vault, coach:setup), portable path references, comprehensive README, validated end-to-end install flow
+
 ## Accumulated Context
 
 ### Decisions
@@ -39,12 +44,11 @@ Progress:
 Full decision log in PROJECT.md Key Decisions table.
 
 Recent:
-- Markdown link syntax for Read-targeted references resolves relative to SKILL.md via Base Path injection
-- Explicit Base Path instruction pattern for Glob targets ensures Claude constructs correct absolute path
-- Agent uses ../content/ (one level up) vs ../../content/ (two levels up) for skills
-- metadata.description added to marketplace.json to clear validator warning
-- CHANGELOG.md historical reference to .claude/plugins/coach/ preserved intentionally (changelogs document state at time of release)
-- README "What Makes This Different" written as two dense paragraphs (6 sentences) rather than bullet list -- reads more naturally for strangers
+- Consolidated 11 skills into 4 single-word skills for autocomplete discoverability (v4.0.0)
+- Skill name: frontmatter must include plugin prefix (e.g., coach:write not write)
+- /coach:write is now a guided loop (Idea -> Hook -> Write -> Edit) with on-demand stage loading
+- /coach:brands merges new-brand + edit-brand + list-brands
+- /coach:vault merges add-sample + add-best-post + add-proven-hook
 
 ### Pending Todos
 
@@ -53,10 +57,16 @@ Recent:
 
 ### Blockers/Concerns
 
-- Path references converted to portable relative format (Plan 20-01 complete). The critical unknown remains: whether markdown links and Base Path Glob instructions actually resolve correctly when running from marketplace cache. Plan 20-02 functional testing will empirically verify this.
+None.
+
+## Quick Tasks
+
+| ID | Name | Date | Commit |
+|----|------|------|--------|
+| 001 | Remove emdashes from README | 2026-03-02 | 5c2cfd0 |
 
 ## Session Continuity
 
-Last session: 2026-02-27
-Stopped at: Completed 20-01-PLAN.md (path portability) -- ready to execute 20-02
+Last session: 2026-03-02
+Stopped at: Completed quick-001 (remove emdashes from README)
 Resume file: None

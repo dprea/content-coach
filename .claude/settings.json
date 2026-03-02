@@ -1,8 +1,2 @@
 {
-  "enabledPlugins": {
-    "coach": {
-      "type": "directory",
-      "path": ".claude/plugins/coach"
-    }
-  }
 }

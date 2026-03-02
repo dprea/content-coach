@@ -22,7 +22,7 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 - [x] Course framework library -- copywriting formulas (PAS/AIDA/BAB), platform playbooks -- *v1.0*
 - [x] TOFU/MOFU/BOFU tagging -- funnel stage tagging and content mix tracking -- *v1.0*
 - [x] Multi-platform output -- LinkedIn long-form + newsletter/email formatting -- *v1.0*
-- [x] Slash commands -- /coach:write, /coach:hook, /coach:edit, /coach:idea + content management skills -- *v1.0*
+- [x] Slash commands -- /coach:write, /coach:brands, /coach:vault, /coach:setup (consolidated from 11 to 4 in v4.0) -- *v1.0, v4.0*
 - [x] Basic coaching modes -- critique drafts, guided step-by-step writing -- *v1.0*
 - [x] Plugin distribution setup -- plugin.json, marketplace.json, README, setup skill -- *v1.0*
 - [x] Coaching rework -- all 4 core skills rewritten from generation to coaching mode -- *v2.0*
@@ -36,15 +36,18 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 
 ### Active
 
-<!-- Milestone 3: Distribution Ready -->
+<!-- No active milestone -->
 
-- [ ] Placeholder cleanup -- fill all PLACEHOLDER values in README, LICENSE, CHANGELOG, marketplace.json
-- [ ] Version alignment -- sync marketplace.json version with plugin.json (3.1.0)
-- [ ] CHANGELOG completion -- add v3.0 and v3.1 entries, fill v1.0.0 release date
-- [ ] README rewrite -- comprehensive README for strangers: what it is, how to install, getting started, full command reference
-- [ ] Getting started guide -- first-time user onboarding from clone to first coached post
-- [ ] Command reference table -- all 11 skills with descriptions, usage examples, and modes
-- [ ] Install flow validation -- test that clone → install → /coach:setup works end to end for a fresh user
+None -- all milestones complete.
+
+### Shipped (v4.0)
+
+- [x] Placeholder cleanup -- fill all PLACEHOLDER values in README, LICENSE, CHANGELOG, marketplace.json
+- [x] Version alignment -- sync marketplace.json version with plugin.json (4.0.0)
+- [x] CHANGELOG completion -- add v3.0, v3.1, and v4.0 entries
+- [x] README rewrite -- comprehensive README for strangers: what it is, how to install, getting started, full command reference
+- [x] Skill consolidation -- 11 skills consolidated into 4 single-word commands for autocomplete discoverability
+- [x] Install flow validation -- test that clone → install → /coach:setup works end to end for a fresh user
 
 ### Future
 
@@ -71,7 +74,7 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 ## Context
 
 - This is a Claude Code plugin, meaning it runs inside Claude Code's CLI environment and uses the local filesystem for persistent storage
-- Plugin is at version 3.1.0 with 11 skills, 1 conversational agent, and 3,422 lines of markdown content
+- Plugin is at version 4.0.0 with 4 skills (consolidated from 11), 1 conversational agent
 - The user has three brands today: an agency brand, a personal brand (also fractional CTO positioning), and a product brand for freelance devs -- each with distinct voice, audience, and content strategy
 - The personal and fractional CTO brands may split in the future; the data model should accommodate this
 - The user already has a working content workflow -- they typically start from a hook or idea and build outward
@@ -100,16 +103,9 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 | Reflective calibration | Hook calibration is reflective not prescriptive -- Safe is not worse than Spicy | Good |
 | Bidirectional linking | Ideas link forward to drafts (promoted_to), drafts link back to ideas (source_idea) | Good |
 
-## Current Milestone: v3.0 -- Distribution Ready
+## Current Milestone: None (all milestones complete)
 
-**Goal:** Clean up, document, and validate the plugin so anyone can clone it from GitHub (`dprea/content-coach`), install it, and start coaching -- without asking the author for help.
-
-**Target features:**
-- All PLACEHOLDER values filled with real data
-- README rewritten for first-time users (not the author)
-- Comprehensive command reference with all 11 skills
-- Getting started walkthrough from clone to first coached post
-- End-to-end install flow tested and validated
+v4.0 Distribution Ready shipped 2026-03-02. The plugin is marketplace-ready with 4 discoverable skills, validated end-to-end install flow, and comprehensive documentation.
 
 ---
-*Last updated: 2026-02-27 after v3.0 milestone start*
+*Last updated: 2026-03-02 -- v4.0 milestone complete*

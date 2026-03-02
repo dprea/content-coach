@@ -8,8 +8,8 @@ Built the complete plugin skeleton -- brand profiles, content library, hook data
 ### v2.0 Coaching Experience (COMPLETE)
 Reworked the core experience from "AI generates drafts" to "AI coaches the author." The coach helps you think, organize, sharpen, and iterate -- but you write. New capabilities: ideas bank, saved drafts, engagement coaching, hook calibration, post + comment pairing, and conversational coaching.
 
-### v3.0 Distribution Ready (NEXT)
-Clean up, document, and validate the plugin so anyone can clone it from GitHub, install it, and start coaching -- without asking the author for help.
+### v4.0 Distribution Ready (COMPLETE)
+Cleaned up, documented, validated, and consolidated the plugin. Skills reduced from 11 to 4 single-word commands for autocomplete discoverability. Anyone can clone from GitHub, install, and start coaching without help.
 
 ---
 
@@ -52,11 +52,11 @@ See: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
-### v3.0 Distribution Ready (Phases 18-20)
+### v4.0 Distribution Ready (Phases 18-20) -- SHIPPED 2026-03-02
 
 - [x] **Phase 18: Metadata and Structure Cleanup** - Repo reorganization, placeholder removal, version sync, path audit
 - [x] **Phase 19: Documentation Rewrite** - README rewritten for strangers, coaching philosophy, skills table, CHANGELOG completion
-- [ ] **Phase 20: Validation** - End-to-end install flow testing from clean environment through working coaching session
+- [x] **Phase 20: Validation** - End-to-end install flow testing, skill consolidation (11→4), autocomplete prefix fix
 
 ## Phase Details
 
@@ -109,19 +109,19 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 20-01-PLAN.md -- Fix content path references for marketplace portability + plugin validation (VALD-01)
-- [ ] 20-02-PLAN.md -- End-to-end functional validation from clean environment (VALD-02, VALD-03, VALD-04, VALD-05)
+- [x] 20-01-PLAN.md -- Fix content path references for marketplace portability + plugin validation (VALD-01)
+- [x] 20-02-PLAN.md -- End-to-end functional validation from clean environment (VALD-02, VALD-03, VALD-04, VALD-05)
 
 ## Progress
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 18. Metadata and Structure Cleanup | v3.0 | 3/3 | ✓ Complete | 2026-02-27 |
-| 19. Documentation Rewrite | v3.0 | 2/2 | ✓ Complete | 2026-02-27 |
-| 20. Validation | v3.0 | 0/2 | In progress | - |
+| 18. Metadata and Structure Cleanup | v4.0 | 3/3 | ✓ Complete | 2026-02-27 |
+| 19. Documentation Rewrite | v4.0 | 2/2 | ✓ Complete | 2026-02-27 |
+| 20. Validation | v4.0 | 2/2 | ✓ Complete | 2026-03-02 |
 
 ---
 *Roadmap created: 2026-02-26*
 *v1.0 shipped: 2026-02-27*
 *v2.0 shipped: 2026-02-27*
-*v3.0 roadmap added: 2026-02-27*
+*v3.0→v4.0 shipped: 2026-03-02*
