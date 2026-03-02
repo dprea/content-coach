@@ -1,6 +1,10 @@
-# Coach, Content Coaching Plugin for Claude Code
+# COACH - The Multi-Brand Content Coaching Plugin for Claude Code
 
 A Claude Code plugin that coaches you through content creation for multiple brands. It knows your voice, your frameworks, and what works for your audience, so every session starts with full context. You write; the coach helps you write better.
+
+## The Problem
+
+AI writing tools have a fundamental flaw: they write for you. The output is generic, pattern-recognizable, and it erodes your authentic voice over time. If you manage multiple brands, it gets worse. Each brand has its own voice, audience, frameworks, and hard-won knowledge about what works, but every AI session starts from zero with no memory of who you are or how you write. Creators end up in a lose-lose: either abandon AI tools entirely or accept increasingly homogenized content that their audience can spot immediately. This plugin exists because the answer is not a better AI writer. It is an AI coach that knows your brands deeply and helps you write better without ever writing for you.
 
 ## What Makes This Different
 
