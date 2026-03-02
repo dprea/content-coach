@@ -117,7 +117,7 @@ Brand directories are isolated, no shared files between brands. This prevents vo
 
 - LinkedIn
 - Newsletter / email
-- Twitter / X
+- Twitter / X (coming soon)
 - Custom platforms (define in brand profile)
 
 ## Development
