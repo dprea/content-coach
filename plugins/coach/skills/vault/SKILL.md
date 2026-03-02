@@ -1,5 +1,5 @@
 ---
-name: vault
+name: coach:vault
 description: "Content library hub: add writing samples, best-performing posts, or proven hooks to a brand's collection. Use when the user wants to save content for voice calibration, quality benchmarking, or hook reference."
 argument-hint: "[brand]"
 allowed-tools: [Read, Write, Edit, Glob, Grep]

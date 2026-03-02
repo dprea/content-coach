@@ -1,5 +1,5 @@
 ---
-name: brands
+name: coach:brands
 description: "Brand management hub: list all brands with status, create new brands, or edit existing profiles. Use when the user wants to see brands, create a brand, or update voice, golden sentences, ICP, or platform preferences."
 argument-hint: "[brand-name]"
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]

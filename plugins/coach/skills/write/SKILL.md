@@ -1,5 +1,5 @@
 ---
-name: write
+name: coach:write
 description: "Guided writing loop: idea discovery, hook building, section-by-section writing, and coaching critique. Walks you through the full process or picks up where you left off. Drafts persist across sessions."
 argument-hint: "[brand] [platform]"
 allowed-tools: [Read, Write, Edit, Glob, Grep]

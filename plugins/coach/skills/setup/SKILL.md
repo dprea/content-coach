@@ -1,5 +1,5 @@
 ---
-name: setup
+name: coach:setup
 description: "Initialize the content directory structure for the coach plugin. Use when setting up the plugin in a new project or bootstrapping content directories."
 allowed-tools: [Read, Bash, Glob]
 ---
