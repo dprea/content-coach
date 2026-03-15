@@ -1,249 +1,227 @@
 # Project Research Summary
 
-**Project:** Milestone v3.0 — Distribution Ready (dprea/content-coach)
-**Domain:** Claude Code plugin public distribution via GitHub marketplace
-**Researched:** 2026-02-27
-**Confidence:** HIGH with one known testing gap (path resolution post-marketplace-install)
+**Project:** Redhook Content Coach — v5.0 Saved Posts
+**Domain:** Claude Code content coaching plugin — rename + draft lifecycle auto-transition
+**Researched:** 2026-03-05
+**Confidence:** HIGH
 
 ## Executive Summary
 
-The content-coach plugin (v3.1.0) is fully functional and feature-complete. Milestone 3 is not a build milestone — it is a distribution milestone. The goal is to make a working internal tool credible, installable, and understandable to strangers who have never seen the author's project directory. Research across four dimensions converges on the same three-phase structure: metadata and structure cleanup, documentation rewrite, end-to-end validation. The plugin requires no new code; it requires correctness in JSON files, accuracy in markdown, and a verified install path from GitHub to working coaching session.
+The v5.0 Saved Posts milestone is a well-bounded internal refactoring of an existing, fully understood system. It has two workstreams: (1) rename `samples/` to `saved-posts/` and "writing sample" to "saved post" across 10 files and 44 occurrences, and (2) add auto-transition logic that converts a finalized draft into a saved post, prompts the user to confirm, and removes the draft. No new technologies, libraries, or plugin components are needed. The plugin remains pure markdown + JSON with no build step. All changes are text edits to existing `.md` files.
 
-The single highest-risk item identified across all four research files is path resolution. Skills currently reference plugin-bundled content (coaching principles, hook templates, frameworks) using paths anchored to `.claude/plugins/coach/content/...`. When the plugin is installed via marketplace, it is copied to `~/.claude/plugins/cache/coach/` — not to `.claude/plugins/coach/`. If those paths break post-installation, the plugin's coaching guidance becomes inaccessible to new users. This cannot be fixed by documentation; it requires testing with `--plugin-dir` pointing to a non-default location, and a full end-to-end install from the GitHub URL before the repo goes public. Everything else in Milestone 3 is polish; path resolution is the one item that could make the plugin non-functional for strangers.
+The recommended approach is to execute the rename first as a pure refactor — verifiable by a single grep sweep — then add the auto-transition as a purely additive behavior block in two existing skill files. These workstreams must stay separate because the rename is a completeness problem (detectable by text search) while the auto-transition is a logic problem (requires behavioral tracing). The order is also a hard dependency: the auto-transition writes to `saved-posts/` and references "Saved Post Schema," and neither exists in the codebase until the rename is complete.
 
-The second category of risk is first-impression failures: placeholder text in README and LICENSE, a CHANGELOG that stops at v2.0.0 while the plugin reports v3.1.0, and a README written from the inside out (here's what exists) rather than the outside in (here's what you get). These are not difficult to fix, but they are the difference between a plugin that earns a second look and one that signals "not ready for you." The mchowning pattern — philosophy section first, usage example, then command reference — is the recommended README structure. The current README inverts this, leading with technical architecture before the user knows what the plugin is.
+The critical risks are not complexity but completeness and data safety. In a natural language instruction system, a missed rename reference causes silent coaching degradation rather than an error — Claude will look in a directory that no longer exists and find nothing. The auto-transition's create-then-delete data flow is the one operation that can permanently destroy user content: a saved post must be written and confirmed before the draft is removed. Both risks have clear, low-effort preventions: systematic grep verification for the rename, and an explicit verification gate (Glob + Read before delete) for the auto-transition.
+
+---
 
 ## Key Findings
 
 ### Recommended Stack
 
-See [STACK.md](.planning/research/STACK.md) for full detail.
+No technology additions. The complete change surface is 10 files, 44 rename occurrences, 2 new logic blocks, and 1 new frontmatter field. See STACK.md for exact line numbers and before/after text for every change.
 
-The distribution stack is the Claude Code plugin system itself: file conventions, JSON schemas, and CLI commands. No build tools, no package managers, no compilation. The plugin is pure markdown and JSON. The primary structural change is a file reorganization: move the plugin directory from `.claude/plugins/coach/` (a development path) to `plugins/coach/` at the repo root, and move the marketplace manifest from `.claude/plugins/.claude-plugin/marketplace.json` to `.claude-plugin/marketplace.json` at the repo root. The repo itself becomes the marketplace. After this reorganization, the two-command install flow works:
+**Files changed by tier:**
+- `plugins/coach/content/manifest.md`: Schema source of truth — rename + add `source_draft` to saved post schema and `saved_as` to draft schema
+- `plugins/coach/skills/vault/SKILL.md`: Highest occurrence count (15 refs) — rename text and paths throughout, no logic change
+- `plugins/coach/skills/write/SKILL.md`: Voice calibration path rename + NEW auto-transition logic at Step 7
+- `plugins/coach/skills/write/edit-coaching.md`: 1 rename + NEW auto-transition logic at Step 5
+- `plugins/coach/skills/brands/SKILL.md`: Rename glob patterns, table headers, bash commands
+- `plugins/coach/skills/setup/SKILL.md`: 1 rename + NEW migration logic for existing `samples/` directories
+- `plugins/coach/skills/write/critique-rubric.md`: 1 rename
+- `plugins/coach/agents/coach.md`: 1 rename
+- `README.md`: 5 renames including directory tree
+- `CHANGELOG.md`: 1 rename in v4.0.0 entry + new v5.0.0 entry (historical entries left intact)
 
-```
-/plugin marketplace add dprea/content-coach
-/plugin install coach@content-coach
-```
-
-**Core files and their current state:**
-- `marketplace.json` — version stuck at 2.0.0 (plugin.json says 3.1.0); missing `homepage`, `repository`, `category` fields; source path `./coach` will need to become `./plugins/coach` after reorganization
-- `plugin.json` — version correct at 3.1.0; missing `homepage` and `repository` fields
-- `settings.json` — correct as-is; `{"agent": "coach"}` activates the coaching agent as default behavior
-- `LICENSE` — has `[PLACEHOLDER: year]` and `[PLACEHOLDER: author name]`; needs `Copyright (c) 2026 Dustin Rea`
-- `CHANGELOG.md` — missing v3.0.0 and v3.1.0 entries; v1.0.0 entry has placeholder date
-- `README.md` — 3 PLACEHOLDER instances; install commands non-functional; generation language misrepresents coaching behavior
-- `.gitignore` — does not exist; user data, development artifacts, and OS files have no protection
-
-**Version precedence rule:** When `version` appears in both `marketplace.json` and `plugin.json`, `plugin.json` wins silently. Current state: marketplace.json says 2.0.0, plugin.json says 3.1.0. Installation is not broken, but the marketplace shows a stale version. Best practice for relative-path plugins: set version in `plugin.json` only, or keep both files manually synchronized. Either way, sync both to 3.1.0 now.
+**Version bump:** Both `plugins/coach/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` bump from 4.0.0 to 5.0.0. The directory rename is a breaking change for existing users — semantic versioning requires a major bump.
 
 ### Expected Features
 
-See [FEATURES.md](.planning/research/FEATURES.md) for full detail.
+**Must have (table stakes) — all 9 required for v5.0 to be coherent:**
+- TS-1: Directory rename (`samples/` to `saved-posts/`) — foundation, everything else depends on it
+- TS-2: Vault Workflow A relabeling — labels must match the concept everywhere the user sees them
+- TS-3: Schema update in manifest — single source of truth must match the implementation
+- TS-4: Voice calibration path update — functional break if missed; write skill finds nothing
+- TS-5: Auto-transition prompt — the headline new behavior; coach asks, user confirms
+- TS-6: Clean copy creation — strip section headers, coaching history, and draft-only fields; polluted saved posts corrupt voice calibration
+- TS-7: Draft removal after transition — prevents duplicate content; draft served its purpose
+- TS-8: Slug generation for auto-transitioned posts — must reuse same algorithm as vault (deduplication included)
+- TS-9: Idea backlink update — `promoted_to` on source idea must point at saved post, not the now-deleted draft
 
-For a distribution milestone, "features" are documentation requirements — what the README and supporting files must provide for a stranger to successfully install, understand, and use the plugin.
+**Should ship (low-cost polish):**
+- DF-1: `source_draft` field on saved posts — one field, zero behavior change, full traceability
+- DF-2: Confirmation preview before transition — natural pause point, prevents the "I wanted to change something" edge case
+- DF-5: Date override on transition — draft date is creation date; saved post date should be publication date
 
-**Must have (P0 — required before repo goes public):**
-- Working installation commands — replace all 3 PLACEHOLDER instances with `dprea/content-coach`
-- Accurate skills table — add missing `/coach:add-proven-hook`; update descriptions to reflect coaching (not generation) behavior for all 11 skills
-- One-liner value proposition — opening paragraph must lead with "what this is" before listing features
-- `plugin.json` completeness — add `homepage` and `repository` fields
-- `marketplace.json` version sync — align to 3.1.0
-- LICENSE file — replace placeholders with `Copyright (c) 2026 Dustin Rea`
-- Zero placeholders — no PLACEHOLDER, TODO, TBD, or XXX in any distribution file
+**Defer to v5.x:**
+- DF-3: Reaction post comment handling — edge case within an edge case
+- DF-4: Draft count messaging after transition — nice-to-have polish
+- DF-6: Bulk vault of existing final drafts — migration convenience for a plugin with few users
 
-**Should have (P1 — include in launch README):**
-- "What Makes This Different" section — explicitly state the coaching-not-generation philosophy; without this, the plugin is indistinguishable from AI content generators
-- Coaching agent documentation — the conversational coach is a primary feature currently absent from the README entirely
+**Anti-features (explicitly off the table):**
+- Silent auto-transition without user consent — removes author agency; the coach suggests, the author decides
+- Publishing integration (API calls to LinkedIn, newsletters) — out of scope per PROJECT.md
+- Analytics on saved posts — that is what `best-posts/` is for; keeping them distinct is intentional
+- Draft archival instead of deletion — creates stale files that no skill reads and no user visits
+- Status lifecycle on saved posts — saved posts are immutable records; they do not change state
+- Coaching history carried into saved posts — contaminates voice calibration with non-voice content
 
-**Defer (P2 — add after initial public release):**
-- Example session walkthrough — highest-value differentiator; requires running an actual session and editing it to ~30-40 lines; add within first week post-launch
-- Getting started guide — walk through the first 15 minutes: setup, new-brand, add-sample, first write session
-- Architecture quick reference — restructure existing content directory section for clarity
-
-**Future (v2+ or when feedback warrants):**
-- Screenshots or GIF of coaching session in terminal
-- Separate GETTING_STARTED.md when README length becomes unwieldy
-- Official Anthropic marketplace submission
-
-**Anti-features to avoid:**
-- Exhaustive SKILL.md documentation embedded in README — becomes 2,000+ lines; users bounce
-- Marketing language — the plugin's own anti-AI-ism guardrails flag "unlock," "revolutionize," "game-changer"; using them in the README is ironic
-- Meaningless badges — no CI/CD, no build pipeline; badges would signal cargo-culting, not quality
+See FEATURES.md for full edge case inventory per feature and the complete feature dependency tree.
 
 ### Architecture Approach
 
-See [ARCHITECTURE.md](.planning/research/ARCHITECTURE.md) for full detail.
+The architecture is favorable: all changes are string replacements in markdown files with no compiler, no imports, and no type system. The auto-transition adds approximately 25-30 lines of instruction to two existing skill files — it is not a new file, skill, or agent. Key patterns to preserve: schema-as-source-of-truth (update manifest first), glob-based content discovery (every path change is a glob string update), consistent slugification (reuse vault's existing algorithm), and explicit user confirmation before any destructive operation.
 
-The plugin uses a two-layer architecture that is already correctly designed but incorrectly positioned for distribution. The marketplace-as-repo pattern (verified against Anthropic's own demo marketplace) puts `.claude-plugin/marketplace.json` at the repo root and plugins in a `plugins/` subdirectory. This is a file reorganization, not an architectural change.
+**Components by role:**
+1. `manifest.md` — defines what "saved post" means; must be updated first conceptually
+2. `vault/SKILL.md` — manual path into `saved-posts/`; rename and label updates only, logic unchanged
+3. `write/SKILL.md` + `edit-coaching.md` — automated path into `saved-posts/`; rename plus new auto-transition logic
+4. `brands/SKILL.md` + `setup/SKILL.md` — directory creation and migration; rename plus new migration step
+5. `agents/coach.md` — routing table; 1 rename
 
-**Major components:**
+**Auto-transition data flow:**
+```
+Draft (status: final) -> check for saved_as field (idempotency guard)
+  -> extract frontmatter fields -> assemble clean body (Hook + Body + CTA, no H2 headers)
+  -> generate slug -> check duplicates in saved-posts/ -> write saved post file
+  -> update draft with saved_as field -> show confirmation to user
+  -> offer draft deletion (user decides)
+```
 
-1. **Marketplace layer** — `.claude-plugin/marketplace.json` at repo root; catalogs the coach plugin; `source` field must point to `./plugins/coach` after reorganization
-2. **Plugin directory** — `plugins/coach/`; contains all skills, agents, content, settings; copied wholesale to `~/.claude/plugins/cache/` on install
-3. **Skills** (11) — each a SKILL.md with optional supporting files; referenced via relative paths from the skill directory; the path resolution question is whether tool instructions (Glob, Read) in skill content resolve against the project working directory or the plugin's cache location
-4. **Plugin-bundled content** — `plugins/coach/content/`; hook templates, frameworks, playbooks, coaching principles; must be inside the plugin directory to survive the cache copy; currently referenced by hardcoded paths that will break after marketplace install
-5. **User content** — `content/` in the user's project (NOT in the plugin repo); created by `/coach:setup`; brand profiles, samples, drafts, ideas bank
+**Idempotency guard:** Before running auto-transition, check if draft frontmatter already has `saved_as` field. If present, skip. This prevents double-transition when a user reopens a finalized draft. Mirrors the existing `promoted_to` pattern on ideas.
 
-**Critical path resolution constraint:** Supporting files referenced in SKILL.md via relative markdown links are resolved relative to the skill's own directory (confirmed by official docs). Tool instructions (Glob, Read) in skill content are resolved relative to the user's project working directory. This means any skill that uses `Read` or `Glob` tool instructions to find plugin-bundled content at `.claude/plugins/coach/content/...` will break when installed via marketplace, because that path does not exist in the user's project directory.
+See ARCHITECTURE.md for the complete line-by-line change table (44 occurrences across 10 files) and the full data mapping from draft fields to saved post fields.
 
 ### Critical Pitfalls
 
-See [PITFALLS.md](.planning/research/PITFALLS.md) for full detail.
+1. **Draft deleted before saved post is verified** (P1, CRITICAL) — structure the SKILL.md instructions as a verification gate: write saved post, Glob to confirm it exists, Read to confirm frontmatter is intact, THEN offer draft deletion. Never delete first. The draft contains the only copy of coaching history.
 
-1. **Path resolution breaks after marketplace install** — Skills reference plugin-bundled content via `.claude/plugins/coach/content/...`. That path does not exist when the plugin lives at `~/.claude/plugins/cache/coach/`. Must audit all skill files for hardcoded plugin paths; convert to relative path references or restructure content into skill supporting files. Validate with `--plugin-dir` pointing to a non-default location before publishing. This is the only potential functional failure in Milestone 3; everything else is documentation.
+2. **Missed rename reference causes silent voice calibration failure** (P3, CRITICAL) — 44 occurrences across 10 files span file paths, natural language prose, menu options, evaluation criteria, and cross-skill suggestions. Use the grep inventory in PITFALLS.md as a definitive checklist. After all changes, `grep -ri "sample" plugins/ README.md CHANGELOG.md` must return zero current-tense hits.
 
-2. **Version drift between marketplace.json and plugin.json** — marketplace.json says 2.0.0, plugin.json says 3.1.0. `plugin.json` wins silently; update check behavior becomes unpredictable. Fix: sync both to 3.1.0, or remove version from marketplace.json entirely and let plugin.json be sole authority.
+3. **Existing user content in `samples/` directories becomes invisible** (P4, CRITICAL) — after the rename, the write skill looks for `saved-posts/` and finds nothing in the old `samples/` directory. Add migration logic to `setup/SKILL.md` Step 2.5: if `samples/` exists and `saved-posts/` does not, rename the directory. Document the migration in CHANGELOG.
 
-3. **PLACEHOLDER text ships to production** — 6 confirmed instances across README (3), LICENSE (2), CHANGELOG (1). Fix: global search before any public push; `grep -ri "placeholder" . --include="*.md" --include="LICENSE"` must return zero results.
+4. **Auto-transition creates saved post with wrong schema** (P5, CRITICAL) — the saved post body must be assembled (Hook + Body + CTA concatenated, H2 headers stripped, coaching history excluded) not copied. Draft-only frontmatter fields (`status`, `emotion`, `goal`, `source_idea`) must be excluded from the saved post frontmatter.
 
-4. **Untested install flow from fresh clone** — README documents a flow that has never been executed from a clean environment. Install commands contain placeholders. Directory structure may not survive the cache pipeline. Fix: end-to-end install test from a different machine or clean directory after all structural changes are complete.
+5. **Incomplete draft sections saved as published content** (P9, MODERATE) — check for placeholder text `[Author has not written this section yet]` before executing auto-transition. Warn the user; do not silently save placeholder text as a voice calibration reference.
 
-5. **README generation language sets wrong expectations** — README uses "generate hooks," "generate content ideas," "generating a replacement." Plugin was reworked in Milestone 2 to be coaching-first, not generation-first. Users who read "generate" expect a content generator; they get a coach who asks questions. Fix: audit every sentence for generation-vs-coaching alignment; `grep -i "generat" README.md` results must either reflect actual generation behavior or be replaced.
+See PITFALLS.md for the complete severity matrix (13 pitfalls) and the "Looks Done But Isn't" verification checklist.
+
+---
 
 ## Implications for Roadmap
 
-All four research files independently identify the same phase structure. The ordering is driven by hard dependencies: you cannot validate what has not been fixed, and you cannot document what has not been correctly structured.
+A two-phase structure is strongly recommended, mapping directly to the two workstreams identified across all four research files. The phases have a hard sequential dependency.
 
-### Phase 1: Metadata and Structure Cleanup
+### Phase 1: Rename
 
-**Rationale:** These items are prerequisites for everything that follows. The repo directory structure must match the Claude Code marketplace pattern before install commands can be tested or documented accurately. Placeholders must be resolved before the documentation phase can write around correct values. Version must be synced before validation can confirm correct behavior. This phase contains zero creative or editorial work — it is mechanical correctness.
+**Rationale:** The rename is a pure refactor — zero behavior change, verifiable by grep, no risk of data loss. It must come first because the auto-transition references `saved-posts/` and "Saved Post Schema," which do not exist in the codebase until the rename is complete. Completing the rename as a single atomic change enables clean verification before any new behavior is added. The migration logic for existing users belongs here because it is part of the rename's user-facing impact.
 
-**Delivers:** A repo that is structurally correct and could be installed by a stranger, even before documentation is polished. All distribution blockers removed.
+**Delivers:** Coherent, consistent terminology throughout the plugin. Every user-facing label, file path, and glob pattern uses "saved posts" and `saved-posts/`. Voice calibration continues to work because the path update is included. New brand creation lands in `saved-posts/`. Existing users who run `/coach:setup` have their `samples/` directory migrated automatically.
 
-**Addresses:** TS-1, TS-4, TS-5, TS-6, TS-7 from FEATURES.md table stakes
+**Addresses:** TS-1, TS-2, TS-3, TS-4 (foundational table stakes for everything else)
 
-**Avoids:** Pitfalls 1 (path resolution), 2 (version drift), 3 (placeholder text), 9 (dev artifacts in distribution)
+**Avoids:**
+- P3 (missed references): complete inventory exists; process in dependency order and verify with grep
+- P4 (user content migration): add migration step to setup/SKILL.md in this phase
+- P8 (status table mismatch): update brands SKILL.md glob and column header in the same edit
+- P10 (stale README): update all documentation references including directory tree
 
-**Specific work items:**
-- Reorganize repo: move marketplace.json to `.claude-plugin/marketplace.json`; move plugin to `plugins/coach/`; update marketplace source path from `./coach` to `./plugins/coach`
-- Update marketplace.json: version 3.1.0, add `homepage`, `repository`, `category` fields
-- Update plugin.json: add `homepage` and `repository` fields
-- Fix LICENSE: `Copyright (c) 2026 Dustin Rea`
-- Create `.gitignore`: exclude `content/`, `.planning/`, `.claude/`, `.DS_Store`
-- Audit all skill SKILL.md files for hardcoded `.claude/plugins/coach/content/` paths; convert to relative path references
-- Run `claude plugin validate .` to confirm structural correctness before proceeding
+**File order within phase (dependency-aware, schema-first):**
+1. `manifest.md` — schema source of truth, updated first
+2. `vault/SKILL.md` — highest occurrence count (15 refs)
+3. `brands/SKILL.md` — directory creation + status table
+4. `write/SKILL.md` — rename only, no behavior change yet
+5. `write/edit-coaching.md` — rename only
+6. `write/critique-rubric.md`
+7. `setup/SKILL.md` — rename + migration logic
+8. `agents/coach.md`
+9. `README.md`
+10. `CHANGELOG.md` — update v4.0.0 entry + add v5.0.0 entry; historical entries left intact
 
-**Research flag:** NONE needed. All fixes are verified against official docs; correct answers are known.
+**Verification gate:** After all Phase 1 edits, run `grep -ri "sample" plugins/ README.md CHANGELOG.md` and confirm zero current-tense hits remain.
 
----
+### Phase 2: Auto-Transition
 
-### Phase 2: Documentation Rewrite
+**Rationale:** The auto-transition is purely additive — it adds a conditional block to two existing files. It depends on Phase 1 being complete (writes to `saved-posts/`, references "Saved Post Schema"). Keeping it in a separate phase isolates any logic errors from the rename work and allows behavioral testing with a clean baseline.
 
-**Rationale:** Depends on Phase 1 because documentation must reference the correct GitHub URL, install commands, version number, and skill count. Writing documentation around incorrect metadata creates rework. This phase is entirely editorial: reframe the README from inside-out to outside-in, add the coaching philosophy and agent sections that are currently absent, align all language with the v2.0 coaching paradigm, and complete the CHANGELOG.
+**Delivers:** When a draft reaches `final` status (from either the write skill Step 7 or the edit-coaching Step 5), the coach assembles a clean saved post, writes it to `saved-posts/`, confirms the result to the user, and offers draft deletion. Ideas that sourced the draft get their `promoted_to` field updated to the saved post filename. The manual vault suggestion in write Step 7 and edit-coaching Step 5 is removed for `final` status (auto-transition handles it now).
 
-**Delivers:** A README a stranger can read in 3 minutes and leave feeling confident enough to install. All generation language replaced with coaching language where behavior is actually coaching. CHANGELOG complete through v3.1.0. Prerequisites section added.
+**Addresses:** TS-5, TS-6, TS-7, TS-8, TS-9, DF-1, DF-2, DF-5
 
-**Addresses:** DF-2 (What Makes This Different), DF-7 (Coaching Agent Docs), TS-2 (Accurate Skills Table), TS-3 (One-Liner Value Prop) from FEATURES.md
+**Avoids:**
+- P1 (draft deletion before verification): Glob + Read gate between Write and delete operations
+- P5 (wrong schema): explicit transformation rules in SKILL.md; strip headers, exclude coaching history, exclude draft-only fields
+- P7 (suggestion loop): remove manual `/coach:vault` suggestion from write Step 7 and edit-coaching Step 5 for `final` status
+- P9 (incomplete drafts): check for placeholder text before executing transition
 
-**Avoids:** Pitfalls 6 (CHANGELOG gaps), 7 (no user journey), 8 (generation language), 10 (no prerequisites), 11 (fragile counts)
-
-**Recommended README structure (per FEATURES.md research):**
-1. Title + one-liner value proposition
-2. "What Makes This Different" — 5-8 lines on coaching philosophy; the plugin asks questions, the author writes every word
-3. Quick Start — install commands plus first 5 commands (setup through first write session)
-4. Skills — complete 11-skill table with coaching-accurate descriptions
-5. Coaching Agent — 4-6 lines on conversational mode; currently absent from README entirely
-6. How It Works — storage model, voice calibration, dual-search (existing content, restructured)
-7. Supported Platforms
-8. License
-
-**Specific work items:**
-- Rewrite README opening with one-liner and philosophy section; no marketing language
-- Update skills table: add `/coach:add-proven-hook`, update descriptions for coaching accuracy, read all 11 SKILL.md `description` fields as canonical source
-- Add coaching agent section
-- Replace generation language in all places where behavior is actually coaching
-- Add prerequisites section with Claude Code version requirement
-- Complete CHANGELOG: add v3.0.0 and v3.1.0 entries, backfill v1.0.0 date
-- Verify framework and template counts against `ls` output; remove hard-coded numbers or verify them
-- Create minimal CONTRIBUTING.md (20-30 lines; basic testing instructions, file structure, PR guidance)
-
-**Research flag:** NONE for structure and content (well-established README patterns, sources documented). MEDIUM if adding example session walkthrough — requires running an actual session and editing it for clarity; editorial judgment required.
-
----
-
-### Phase 3: Validation
-
-**Rationale:** Must be last. Testing before Phase 1 is complete will fail on structural issues. Testing before Phase 2 is complete will find documentation inaccuracies that do not reflect the final state. Validation means: can a stranger follow the README from a fresh install on a clean environment and end up in a working coaching session?
-
-**Delivers:** Verified install flow from a clean environment. Confirmed that all skill content paths resolve correctly after marketplace install. A launch checklist with zero open items.
-
-**Avoids:** Pitfall 4 (name collision breaks Linux install — currently safe: `coach` != `content-coach`; confirm names have not changed), Pitfall 5 (untested install flow)
-
-**Specific work items:**
-- Run `claude plugin validate .` from repo root
-- Test with `--plugin-dir ./plugins/coach` from a project directory that is NOT the content-coach repo; verify all 11 skills load and plugin-bundled content paths resolve
-- Test the full marketplace flow from a clean environment: `marketplace add dprea/content-coach`, then `plugin install coach@content-coach`
-- Walk through README Quick Start verbatim; execute every command exactly as written
-- Verify all 11 skills are available and coaching agent activates
-- Confirm plugin name (`coach`) does not equal marketplace name (`content-coach`)
-- Document any issues found; loop back to Phase 1 or 2 as needed before declaring launch-ready
-
-**Research flag:** HIGH — path resolution behavior for marketplace-installed plugins referencing plugin-internal content via tool instructions can only be resolved by running the test, not by reading documentation. ARCHITECTURE.md Open Question 1 explicitly flags this as requiring validation.
-
----
+**Implementation points within phase:**
+1. `write/SKILL.md` Step 7 — primary trigger (write-to-final flow); add auto-transition block after status update
+2. `write/edit-coaching.md` Step 5 — secondary trigger (edit-to-final flow); add same auto-transition block
+3. Both locations: add Vault Workflow A clarification ("Workflow A is for posts published outside this system; posts written through `/coach:write` are saved automatically")
 
 ### Phase Ordering Rationale
 
-- **Phase 1 before Phase 2:** The README must reference the correct GitHub URL, install commands, version, and skill counts. Writing documentation around incorrect or placeholder values creates rework when those values are fixed.
-- **Phase 1 before Phase 3:** Install flow testing requires the correct directory structure. Testing before reorganization will produce structural failures that are not meaningful signals about content quality.
-- **Phase 2 before Phase 3:** Validation includes reading the README as a stranger would. A README with missing sections, generation language, or stale skill descriptions fails the stranger test even if the install flow is technically correct.
-- **The path resolution issue spans Phase 1 and Phase 3:** Identifying hardcoded paths and converting them belongs in Phase 1 (mechanical fix). Verifying that those conversions work correctly belongs in Phase 3 (testing). This is the only item that cannot be fully resolved in a single phase — it requires both fix and validation.
+- Phase 1 before Phase 2 is a hard dependency: auto-transition code references directory names and schema names that only exist after Phase 1 runs.
+- The two phases map to distinct failure modes: Phase 1 failures are missed text replacements (grep-detectable); Phase 2 failures are logic errors (require behavioral tracing).
+- Keeping the rename atomic means it can be verified completely and cleanly before any new logic is layered on top.
 
 ### Research Flags
 
-**Requires execution during Phase 3 (cannot be resolved by reading documentation):**
-- Path resolution for plugin-internal content via Glob/Read tool instructions in skill markdown — ARCHITECTURE.md explicitly flags as MEDIUM confidence and requires validation
-- Dual-search content pattern (skills searching both plugin-bundled and user-created content) — depends on path resolution behavior post-marketplace-install; may need restructuring if tool instructions cannot find plugin-internal files
-- Settings.json agent activation via marketplace install — HIGH confidence per docs but not yet tested end-to-end for this plugin
+**Standard patterns — no additional research needed:**
+- **Phase 1 (Rename):** Straightforward text replacement. The complete reference inventory is documented in PITFALLS.md (P3) and ARCHITECTURE.md. All correct values are known.
+- **Phase 2 (Auto-Transition):** Body assembly, slug generation, and slug deduplication all reuse patterns already present in vault/SKILL.md. Data flow and field mapping are fully documented in ARCHITECTURE.md. No external research needed.
 
-**Standard patterns (no research phase needed):**
-- Phase 1 (Metadata Cleanup): all correct values are documented in official Claude Code docs; the work is mechanical
-- Phase 2 (Documentation): README best practices are well-established; mchowning/claude-code-plugins is the validated structural model
-- Phase 3 (Validation): `claude plugin validate` and `--plugin-dir` testing are documented; execution is the only uncertainty
+Neither phase requires `/gsd:research-phase` — all patterns are internal to the existing codebase and fully documented in the research files.
+
+---
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack / Distribution Mechanics | HIGH | All findings verified against official Claude Code docs at code.claude.com; Anthropic's own marketplace.json used as schema reference |
-| Features / Documentation Requirements | HIGH | README best practices are mature and multiply-sourced; plugin manifest requirements confirmed against official schema |
-| Architecture — Directory Structure | HIGH | Marketplace-as-repo pattern verified against Anthropic's demo marketplace; migration path is fully specified |
-| Architecture — Path Resolution | MEDIUM | Official docs confirm relative path links from SKILL.md work; Glob/Read tool instruction behavior for plugin-internal files after marketplace install needs testing |
-| Pitfalls | HIGH | Pitfalls 1-3 and 9 confirmed by direct codebase audit; Pitfall 4 confirmed by GitHub issue #24389; Pitfall 5 is a logical consequence of undocumented install flow |
+| Stack | HIGH | Direct codebase analysis — every file and line number confirmed by grep and file reads |
+| Features | HIGH | Complete inventory from grep + schema analysis; edge cases derived from existing system behavior, not speculation |
+| Architecture | HIGH | Complete integration map from direct file reading; 44 occurrences catalogued by file and line; data flow fully specified |
+| Pitfalls | HIGH | All pitfalls from direct codebase audit; no speculative risks; all prevention strategies are low-effort |
 
-**Overall confidence:** HIGH with one known testing gap.
+**Overall confidence:** HIGH
 
 ### Gaps to Address
 
-- **Path resolution post-marketplace-install (ARCHITECTURE Open Question 1):** When a marketplace-installed skill instructs Claude to Glob or Read plugin-internal files, does the path resolve against the project working directory (where the file does not exist) or the plugin's cache location? Handle in Phase 1 by auditing and converting hardcoded paths to relative references; confirm during Phase 3 testing. If tool instructions cannot find plugin-internal files, the fallback is to restructure coaching content into skill supporting files within each skill directory.
+All gaps are minor design decisions, not missing research. They are resolved by choices already documented:
 
-- **Skill description accuracy before Phase 2:** The README skills table is incomplete (10 of 11 skills) and uses stale language from pre-Milestone 2. Before writing Phase 2 documentation, read all 11 SKILL.md `description` fields directly — do not rely on memory or the current README.
+- **Draft deletion vs. keeping:** Research recommends delete (with user consent), not archive. The `saved_as` field on the draft and `source_draft` on the saved post provide traceability without retaining stale files. Decision is documented; implement as specified in ARCHITECTURE.md.
 
-- **Minimum Claude Code version:** The plugin uses marketplace install, agent activation via settings.json, and other features introduced in Claude Code 1.x. The minimum supported version must be confirmed before the Prerequisites section can be written accurately.
+- **Date field behavior:** Draft `date` is creation date; saved post should use publication date. DF-5 recommends asking the user at transition time — one lightweight question, accept "yes" or a new date. This is a should-ship item.
+
+- **Vault Workflow A clarification text:** After auto-transition exists, Workflow A needs one intro sentence explaining it is for posts published outside the coaching system. One-line addition; address in Phase 2 when updating the vault suggestion.
+
+- **Version bump bookkeeping:** Both `plugin.json` and `marketplace.json` need updating from 4.0.0 to 5.0.0. The directory rename is a breaking change — major version bump is correct per semantic versioning.
+
+---
 
 ## Sources
 
-### Primary (HIGH confidence)
-- [Discover and install plugins — Claude Code Docs](https://code.claude.com/docs/en/discover-plugins) — install flow, marketplace commands, scopes, auto-updates
-- [Create and distribute a plugin marketplace — Claude Code Docs](https://code.claude.com/docs/en/plugin-marketplaces) — marketplace.json schema, version resolution, validation, GitHub hosting
-- [Plugins reference — Claude Code Docs](https://code.claude.com/docs/en/plugins-reference) — plugin.json schema, directory structure, caching behavior, path resolution
-- [Create plugins — Claude Code Docs](https://code.claude.com/docs/en/plugins) — plugin creation, --plugin-dir testing, settings.json behavior
-- [Anthropic demo marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json) — real-world marketplace-as-repo pattern reference
-- Direct codebase audit of README.md, LICENSE, CHANGELOG.md, marketplace.json, plugin.json
+### Primary (HIGH confidence — direct codebase analysis)
+- `plugins/coach/content/manifest.md` — schema definitions, directory structure, field specifications
+- `plugins/coach/skills/vault/SKILL.md` — vault workflow, slug algorithm, file write patterns
+- `plugins/coach/skills/write/SKILL.md` — draft lifecycle, voice calibration loading, Step 7 next-steps
+- `plugins/coach/skills/write/edit-coaching.md` — edit stage close, vault suggestion
+- `plugins/coach/skills/write/critique-rubric.md` — voice evaluation criterion
+- `plugins/coach/skills/brands/SKILL.md` — brand listing, directory creation, status table
+- `plugins/coach/skills/setup/SKILL.md` — setup flow, Step 2.5 upgrade pattern
+- `plugins/coach/agents/coach.md` — agent routing table
+- `README.md` — user-facing documentation
+- `CHANGELOG.md` — version history
+- `.planning/PROJECT.md` — out-of-scope decisions, milestone definition
+- Grep results for `sample|writing.?sample|samples/` across the full repository
 
-### Secondary (MEDIUM confidence)
-- [Make a README](https://www.makeareadme.com/) — essential sections, patterns, anti-patterns
-- [Command Line Interface Guidelines](https://clig.dev/) — "lead with examples," progressive disclosure, first-run experience
-- [mchowning/claude-code-plugins](https://github.com/mchowning/claude-code-plugins) — closest model for README structure: philosophy + workflow + command reference
-- [awesome-claude-code-plugins](https://github.com/ccplugins/awesome-claude-code-plugins) — documentation quality patterns from top-rated plugins
-- [awesome-readme](https://github.com/matiassingers/awesome-readme) — curated README examples, visual element patterns
-
-### Tertiary (LOW confidence — referenced for awareness, not relied on for decisions)
-- [Plugin.json name collision — GitHub Issue #24389](https://github.com/anthropics/claude-code/issues/24389) — Linux name collision bug; current naming (coach / content-coach) avoids it
-- [Official marketplace plugins fail validation — GitHub Issue #26555](https://github.com/anthropics/claude-code/issues/26555) — metadata field leakage from marketplace.json to cached plugin.json
+### Secondary (MEDIUM confidence — external domain reference)
+- [CMS state transitions — Veeva Vault](https://platform.veevavault.help/en/gr/2357/) — lifecycle state patterns, cancel/decline flows
+- [Content moderation states — Drupal](https://www.drupal.org/project/drupal/issues/1123696) — draft vs. published semantics
+- [Colorado CMS — Published vs Draft vs Archived](https://cms.colorado.gov/saving-as-published-vs-draft-vs-archived) — status transition terminology
 
 ---
-*Research completed: 2026-02-27*
-*Supersedes: Milestone 2 SUMMARY.md (2026-02-27)*
+*Research completed: 2026-03-05*
+*Supersedes: v3.0 SUMMARY.md (2026-02-27, distribution milestone)*
 *Ready for roadmap: yes*

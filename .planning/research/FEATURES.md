@@ -1,546 +1,406 @@
-# Feature Research: Public Distribution Documentation
+# Feature Landscape: v5.0 Saved Posts
 
-**Domain:** Claude Code plugin documentation and onboarding for public GitHub distribution
-**Researched:** 2026-02-27
-**Confidence:** HIGH (Claude Code plugin system is well-documented; README best practices are mature and well-sourced; open-source onboarding patterns are established)
+**Domain:** Content coaching plugin -- draft-to-published-post lifecycle and dual-purpose content archive
+**Researched:** 2026-03-05
+**Confidence:** HIGH (this is an internal refactoring of an existing, well-understood system with clear boundaries)
 
 ---
 
 ## Context
 
-The Coach plugin (v3.1.0) has 11 skills, 1 conversational coaching agent, and a sophisticated coaching-first content creation workflow. It is being prepared for public distribution via a GitHub-hosted plugin marketplace. The current README is 121 lines and has several documented gaps: placeholder URLs, stale skill descriptions, missing skills, no walkthrough of the coaching experience, and no visual elements.
+The coach plugin already has three content types per brand:
 
-This research answers: what documentation and onboarding features does a public Claude Code plugin need to be credible, installable, and understandable to a first-time user?
+1. **Writing samples** (`samples/`) -- verbatim posts used for voice calibration during coaching sessions
+2. **Best-performing posts** (`best-posts/`) -- top posts with "Why It Worked" annotations used as quality benchmarks
+3. **Saved drafts** (`drafts/`) -- WIP posts with lifecycle states (stub, in-progress, review, final) and coaching history
 
----
+The v5.0 milestone renames "writing samples" to "saved posts" and connects the draft lifecycle to the saved post archive. When a draft reaches `final`, the coach offers to save it as a published post -- creating a clean copy without coaching history. The saved posts directory then serves dual purpose: publishing record (what I posted, when, where) AND voice calibration reference (coach reads these for voice/style).
 
-## Table Stakes (Users Expect These)
-
-Features users assume exist. Missing these means the plugin feels amateur or untrustworthy, and potential users bounce before trying it.
-
-### TS-1: Working Installation Commands
-
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| Marketplace add command | `[PLACEHOLDER: OWNER/coach-plugin]` | Actual GitHub `owner/repo` path |
-| Plugin install command | `coach@content-coach` | Verified working command |
-| Version in marketplace.json | `2.0.0` (behind plugin.json `3.1.0`) | Matching current version |
-| Prerequisites stated | None listed | Claude Code version requirement (>=1.0.33), no other deps |
-
-**Why Expected:** The official Claude Code plugin docs show installation as a 2-command process. If either command is broken or contains a placeholder, the user's first experience is failure. Every well-regarded plugin README on awesome-claude-code-plugins leads with copy-pasteable install commands.
-
-**Complexity:** LOW -- This is fixing known values, not building anything.
-
-**Confidence:** HIGH -- Official plugin docs at code.claude.com/docs/en/plugins confirm the exact install flow.
+This is NOT a new content type. It is a rename plus a new transition path into an existing content type. The feature surface is small but the edge cases matter.
 
 ---
 
-### TS-2: Accurate Skills Table (Command Reference)
+## Table Stakes (Must Have for Saved Posts to Work)
 
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| Skill count | 10 listed | 11 (missing `/coach:add-proven-hook`) |
-| Descriptions | Stale -- use "generate" language | Reflect v2.0+ coaching paradigm |
-| Namespace | Shows `/coach:` prefix | Correct -- matches plugin name |
-| Arguments | Listed | Correct -- verified against SKILL.md frontmatter |
+Features the user expects to work correctly. Missing any of these makes the rename feel broken or incomplete.
 
-**Why Expected:** The command reference is the single most-consulted section of any CLI tool's README. Users scan the table to answer "what can this thing do?" If the table is inaccurate, the user either tries a nonexistent command or misunderstands what a command does. The Claude-Command-Suite plugin (148+ commands) succeeded specifically because its README provided a complete indexed reference, even though it lacked walkthroughs.
+### TS-1: Directory Rename -- `samples/` to `saved-posts/`
 
-**Complexity:** LOW -- Read each SKILL.md `description` field and transcribe accurately.
+| Aspect | Detail |
+|--------|--------|
+| What | Rename all `content/brands/{name}/samples/` directories to `content/brands/{name}/saved-posts/` |
+| Why Expected | The word "sample" implies external content pasted in. "Saved post" correctly describes both pasted historical posts AND auto-transitioned drafts. The directory name must match the concept. |
+| Complexity | LOW |
+| Dependencies | Every file that references `samples/` must be updated: vault SKILL.md (Workflow A paths, glob patterns, library count), write SKILL.md (voice calibration loading), agent coach.md (if referenced), content manifest.md (schema and directory table), setup SKILL.md (directory creation), brands SKILL.md (if referenced) |
+| Notes | User data directories are gitignored. Existing users must rename their own `samples/` directories manually or be told to do so. The plugin code changes; user migration is a documentation/messaging concern. |
 
-**What descriptions need to change:**
-- `/coach:write` -- currently implies generation; should convey section-by-section coaching
-- `/coach:hook` -- should mention calibration, browse, and build modes
-- `/coach:edit` -- should convey coaching-first critique, not rewriting
-- `/coach:idea` -- should mention ideas bank, brain dump, writer's block prompts
-- `/coach:add-proven-hook` -- missing entirely, needs to be added
+### TS-2: Vault Workflow A Relabeling -- "Writing Sample" to "Saved Post"
 
-**Confidence:** HIGH -- The SKILL.md files contain canonical descriptions.
+| Aspect | Detail |
+|--------|--------|
+| What | Update vault SKILL.md Workflow A: menu text, prompts, confirmation messages, and file paths all change from "writing sample" to "saved post" |
+| Why Expected | If the directory is `saved-posts/` but the vault UI still says "Writing Sample," the experience is incoherent. Labels must match the concept everywhere the user sees them. |
+| Complexity | LOW |
+| Dependencies | TS-1 (directory rename must happen first or simultaneously) |
+| Notes | The vault menu becomes: "1. Saved post -- a published post for your voice library" (was: "1. Writing sample -- a voice reference for calibration"). The actual workflow (paste text, collect metadata, save file) is identical -- only labels change. |
 
----
+### TS-3: Schema Update -- `saved-posts/` in Content Manifest
 
-### TS-3: One-Liner Value Proposition
+| Aspect | Detail |
+|--------|--------|
+| What | Update manifest.md "Writing Sample Schema" to "Saved Post Schema." Update the directory structure table to show `saved-posts/` instead of `samples/`. |
+| Why Expected | The manifest is the single source of truth for content schemas. If it still says "samples/" while the code says "saved-posts/", any skill reading the manifest for schema guidance will produce inconsistent behavior. |
+| Complexity | LOW |
+| Dependencies | TS-1 |
+| Notes | The schema itself (frontmatter fields: brand, platform, date, topic) does not change. Only the directory name and section heading change. |
 
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| Opening line | 50-word paragraph mixing features and philosophy | Single clear sentence: what this is and who it is for |
+### TS-4: Voice Calibration -- Read from `saved-posts/`
 
-**Why Expected:** GitHub renders the first paragraph of a README as the project description in search results and when shared. The Make a README guide emphasizes: "Choose a self-explaining name and open with what the project does." The awesome-claude-code list specifically notes that successful plugins lead with "clear value proposition in opening description (one-line summary)."
+| Aspect | Detail |
+|--------|--------|
+| What | Update write SKILL.md Step 2 Part A to Glob `content/brands/{name}/saved-posts/*.md` instead of `content/brands/{name}/samples/*.md` when loading voice reference files |
+| Why Expected | Voice calibration is the reason saved posts exist. If the write skill still looks in `samples/` after the rename, it will find nothing and report "No writing samples found" even when saved posts exist. This is a functional break, not a cosmetic issue. |
+| Complexity | LOW |
+| Dependencies | TS-1 |
+| Notes | The messaging should also update: "No saved posts found for {brand}. Coaching will be based on your profile's voice and golden sentences. Add saved posts with `/coach:vault {brand}` for better voice matching." |
 
-**Complexity:** LOW
+### TS-5: Auto-Transition Prompt -- Coach Asks to Save When Draft Reaches `final`
 
-**Recommendation:** Something like: "A Claude Code plugin that coaches you through content creation -- ideation, writing, editing, and hooks -- across multiple brands. It asks questions and sharpens your thinking instead of generating content for you."
+| Aspect | Detail |
+|--------|--------|
+| What | When the write skill updates a draft's status to `final` (Step 7), the coach asks: "Save as a published post? I'll create a clean copy in your saved posts library and remove this draft." If yes, execute the transition. If no, leave the draft as `final` in drafts/. |
+| Why Expected | This is the core new behavior. The current write skill says "Save as a writing sample: `/coach:vault {brand}`" at Step 7 -- a manual handoff that requires the user to run a separate command, re-paste their text, and re-enter metadata. Auto-transition eliminates that friction. The user already wrote the post, the metadata already exists in the draft frontmatter, and the coach has all the information needed to create the saved post file. |
+| Complexity | MEDIUM |
+| Dependencies | TS-1 (saved-posts directory), TS-3 (schema) |
+| Notes | The prompt must happen AFTER the draft is saved as `final`, not before. The draft must be in a stable state before the transition is offered. See edge cases in TS-7. |
 
-**Confidence:** HIGH
+### TS-6: Clean Copy Creation -- Draft Content Without Coaching History
 
----
+| Aspect | Detail |
+|--------|--------|
+| What | When auto-transitioning, the saved post file contains ONLY the clean post content (Hook + Body + CTA assembled as continuous text) with the saved post frontmatter (brand, platform, date, topic). No coaching history. No section headers (## Hook, ## Body, ## CTA). No draft metadata (status, emotion, goal, source_idea). |
+| Why Expected | Saved posts are voice calibration references. The coach reads them during future sessions to understand the author's style. Coaching history, status fields, and section scaffolding are noise that pollute voice calibration. The saved post should look exactly like what was published -- clean, continuous text, as if the author had pasted it via /coach:vault. |
+| Complexity | MEDIUM |
+| Dependencies | TS-5 (auto-transition prompt) |
+| Notes | The assembly logic: read the draft file, extract content from ## Hook, ## Body, and ## CTA sections (stripping the H2 headers themselves), join with appropriate whitespace, and save as the body of the new saved post file. The "Comment on Original" section (from reaction posts) should NOT be included -- it is not part of the published post. However, it could optionally be preserved as a note. See DF-3. |
 
-### TS-4: plugin.json Metadata Completeness
+### TS-7: Draft Removal After Transition
 
-| Field | Current State | Required State |
-|-------|--------------|----------------|
-| `name` | "coach" | Correct |
-| `version` | "3.1.0" | Correct |
-| `description` | Present | Correct |
-| `author.name` | "Dustin Rea" | Correct |
-| `license` | "MIT" | Correct |
-| `keywords` | Present (9 tags) | Correct |
-| `homepage` | Missing | Add -- link to README or docs |
-| `repository` | Missing | Add -- GitHub repo URL |
+| Aspect | Detail |
+|--------|--------|
+| What | After successfully creating the saved post file, delete the draft file from `drafts/`. |
+| Why Expected | If both files persist, the system has duplicate content: a draft at `final` status and a saved post with the same text. The draft served its purpose (coaching scaffold). Now that the content has graduated to the publishing record, the draft should be removed to avoid confusion and duplicate voice calibration reads. |
+| Complexity | LOW |
+| Dependencies | TS-6 (clean copy must exist before draft is removed) |
+| Notes | The operation order is critical: (1) create saved post, (2) verify saved post exists and is correct, (3) delete draft. Never delete first. If the saved post creation fails for any reason, the draft must remain intact. This is a "create then delete" pattern, not a "move" pattern. |
 
-**Why Expected:** The official plugin reference at code.claude.com/docs/en/plugins-reference documents `homepage` and `repository` as standard metadata fields. The marketplace UI shows these to users when browsing plugins. Missing them means users cannot find the source or documentation from within Claude Code's plugin manager.
+### TS-8: Slug Generation for Auto-Transitioned Posts
 
-**Complexity:** LOW -- Two fields added to plugin.json.
+| Aspect | Detail |
+|--------|--------|
+| What | When auto-transitioning, generate the saved post filename slug from the draft's `topic` frontmatter field, using the same slug rules as vault Workflow A (lowercase, hyphens, strip non-alphanumeric, truncate to 50 chars, deduplicate). |
+| Why Expected | The saved post needs a filename. The draft already has a topic. Using the same slug logic ensures consistency between manually vaulted posts and auto-transitioned posts. |
+| Complexity | LOW |
+| Dependencies | TS-5 |
+| Notes | The draft slug and the saved post slug will often be identical or very similar (both derived from the topic). This is fine -- they live in different directories. However, if a saved post with the same slug already exists (unlikely but possible if the user previously vaulted a post on the same topic), the deduplication suffix (-2, -3) must apply. |
 
-**Confidence:** HIGH -- Confirmed in official plugin manifest schema.
+### TS-9: Idea Backlink Preservation
 
----
-
-### TS-5: marketplace.json Version Sync
-
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| Marketplace version | `2.0.0` | Must match plugin.json `3.1.0` or be removed |
-| Marketplace name | `content-coach` | Fine as marketplace identifier |
-| Plugin source | `./coach` (relative path) | Works for git-based marketplace hosting |
-
-**Why Expected:** The official marketplace docs explicitly warn: "The plugin's plugin.json must declare a different version at each pinned ref or commit. If two refs or commits have the same manifest version, Claude Code treats them as identical and skips the update." A version mismatch between marketplace.json and plugin.json causes confusion about which is authoritative. The official docs also note: "The plugin manifest always wins silently, which can cause the marketplace version to be ignored."
-
-**Complexity:** LOW
-
-**Recommendation:** Remove `version` from marketplace.json plugin entry (let plugin.json be the single source of truth), or keep it synced. The official docs recommend: "For relative-path plugins, set the version in the marketplace entry."
-
-**Confidence:** HIGH -- Directly from official Claude Code marketplace documentation.
-
----
-
-### TS-6: LICENSE File Present
-
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| LICENSE file | Referenced in README | Must exist at repo root |
-| License type | MIT (stated in plugin.json and README) | Consistent |
-
-**Why Expected:** Every public GitHub repo needs a LICENSE file. The README links to it. If the file doesn't exist, the link is broken on first impression. Make a README lists this as an essential section.
-
-**Complexity:** LOW -- Standard MIT license text file.
-
-**Confidence:** HIGH
-
----
-
-### TS-7: No Broken Links or Placeholders
-
-| Aspect | Current State | Required State |
-|--------|--------------|----------------|
-| Placeholder count | 2 (`[PLACEHOLDER: OWNER/coach-plugin]`) | 0 |
-| Internal links | LICENSE link untested | All links verified |
-| External links | None | N/A |
-
-**Why Expected:** Placeholders signal "this isn't ready for you." They are the documentation equivalent of a 404 page. Even one placeholder in a README tells a prospective user the author didn't finish their work.
-
-**Complexity:** LOW
-
-**Confidence:** HIGH
+| Aspect | Detail |
+|--------|--------|
+| What | When a draft is removed after auto-transition, any idea file that has `promoted_to: {draft-filename}` still points at a file that no longer exists. The link becomes stale. |
+| Why Expected | The ideas bank uses bidirectional linking: ideas link forward to drafts via `promoted_to`, and drafts link back to ideas via `source_idea`. If the draft is deleted, the forward link from the idea is broken. |
+| Complexity | LOW |
+| Dependencies | TS-7 (draft removal) |
+| Notes | Two reasonable approaches: (A) Update the idea's `promoted_to` field to point at the saved post file instead. This preserves the chain: idea -> saved post. (B) Leave the stale link. The idea is already `promoted-to-draft` status; the author can see their idea became a post by checking their saved posts library. Recommend approach (A) -- updating the backlink is a single Edit call and maintains data integrity. Also update the idea status from `promoted-to-draft` to something like `published` or leave as-is (since "promoted-to-draft" already means "this idea became content"). Recommend leaving status as `promoted-to-draft` since adding a new status value has ripple effects. Just update the `promoted_to` field to the new saved post filename. |
 
 ---
 
-## Differentiators (What Makes Documentation Stand Out)
+## Differentiators (Nice to Have, Adds Value)
 
-Features that separate a credible plugin README from a great one. These are not required for launch, but they dramatically improve adoption and reduce support burden.
+Features that are not required for the core rename and auto-transition to work, but add polish and address the dual-purpose nature of saved posts.
 
-### DF-1: Example Session Walkthrough
+### DF-1: Source Tracking -- `source` Field on Saved Posts
 
-**Value Proposition:** Show, don't tell. The biggest gap in the current README is that a reader cannot understand what the coaching experience FEELS like. The README describes features ("hook-first writing," "voice calibration") but never shows the back-and-forth interaction.
+| Aspect | Detail |
+|--------|--------|
+| What | Add an optional `source` field to the saved post schema. Values: `vault` (manually added via /coach:vault), `draft` (auto-transitioned from a coached draft). |
+| Value | Distinguishes posts the author pasted in from external sources vs. posts that went through the full coaching pipeline. Enables future features like "show me all my coached posts" or "what percentage of my saved posts were coached vs. imported?" |
+| Complexity | LOW |
+| Dependencies | TS-3 (schema update) |
+| Notes | For manually vaulted posts, set `source: vault`. For auto-transitioned posts, set `source: draft`. Existing saved posts without a `source` field are implicitly `vault` (backward compatible). This is a pure metadata addition -- no behavior changes. |
 
-**What it looks like:**
+### DF-2: Confirmation Summary Before Transition
 
-A "What a Session Looks Like" section with a condensed transcript showing 6-8 turns of a typical `/coach:write` session. Not the full session -- an edited highlight reel that shows:
-1. The coach asking about intent ("What emotion do you want this post to evoke?")
-2. The author writing a hook and getting calibration feedback ("This hook reads as Level 3 controversy, driven by curiosity...")
-3. The coach providing a phrase-level suggestion (not a rewrite)
-4. The author accepting and moving to the body
+| Aspect | Detail |
+|--------|--------|
+| What | Before executing the auto-transition, show the user a preview: the saved post frontmatter that will be written, the first few lines of the clean post content, and the file path where it will be saved. Ask for explicit confirmation. |
+| Value | Prevents surprise. The user sees exactly what will be archived and can catch errors (wrong date, wrong platform) before the draft is removed. Aligns with the coaching philosophy: the coach presents, the author decides. |
+| Complexity | LOW |
+| Dependencies | TS-5, TS-6 |
+| Notes | Keep the preview brief -- frontmatter + first ~3 lines of post content + file path. Do not show the entire post (they just wrote it; they know what it says). |
 
-**Why this matters:** The mchowning/claude-code-plugins README succeeded specifically because it included a practical "Workflow Example" section showing step-by-step usage. The CLI Interface Guidelines (clig.dev) emphasize: "Lead with examples. Users tend to use examples over other forms of documentation, so show them first." For a coaching plugin, the example IS the product -- users need to see the conversational dynamic to understand why this is different from "just use ChatGPT."
+### DF-3: Reaction Post Comment Handling
 
-**Complexity:** MEDIUM -- Requires running an actual session, editing it down to ~30-40 lines that tell a clear story, and formatting it as a code block or collapsible section.
+| Aspect | Detail |
+|--------|--------|
+| What | When auto-transitioning a reaction post draft (one that has a "## Comment on Original" section), offer to save the comment text alongside the post in the saved post file, or discard it. |
+| Value | Reaction posts include both a standalone post and a comment on the original. The standalone post is the published content; the comment is supplementary context. Some users may want the comment preserved as a note; others will not care. |
+| Complexity | LOW |
+| Dependencies | TS-6 |
+| Notes | If preserved, format as a brief note at the end of the saved post body, separated by a horizontal rule. Something like: `---` followed by `*Comment on {author}'s post: {comment text}*`. If discarded, just save the standalone post content. Default to discarding (simpler), but ask if a "Comment on Original" section is detected. |
 
-**Confidence:** HIGH -- Pattern validated across multiple sources: awesome-readme examples, CLI guidelines, and successful Claude Code plugin READMEs.
+### DF-4: Draft Count Update After Transition
 
----
+| Aspect | Detail |
+|--------|--------|
+| What | After auto-transition, the write skill's next-steps message should reflect the updated counts: "Saved to your library ({N} saved posts for {brand}). No active drafts remaining." or "Saved to your library. You still have {N} drafts in progress." |
+| Value | Closure. The user knows the transition completed and has a sense of their current state. |
+| Complexity | LOW |
+| Dependencies | TS-5, TS-7 |
+| Notes | This is a messaging enhancement, not a feature. Count saved posts via Glob after saving; count remaining drafts via Glob after deletion. |
 
-### DF-2: "What Makes This Different" Section
+### DF-5: Date Override on Transition
 
-**Value Proposition:** Explicitly address the question every user asks: "Why wouldn't I just use ChatGPT / Jasper / copy.ai?" The coaching-first philosophy is the plugin's core differentiator, but the current README never articulates it directly.
+| Aspect | Detail |
+|--------|--------|
+| What | When auto-transitioning, the saved post's `date` field defaults to the draft's `date` from frontmatter. But the coach asks: "Published today ({today's date}), or a different date?" since the draft date reflects when writing started, not necessarily when the post was published. |
+| Value | The saved post's date should reflect the publication date for the publishing record purpose, not the draft creation date. A post started two weeks ago but published today should be dated today. |
+| Complexity | LOW |
+| Dependencies | TS-5 |
+| Notes | Keep it lightweight. Present the date with a simple question, accept "yes" or a new date. Do not make this a blocking form field. If the user says nothing or confirms, use today's date. This matches the vault Workflow A behavior where the user provides the publication date. |
 
-**What it looks like:**
+### DF-6: Bulk Vault of Existing `final` Drafts
 
-A brief section (5-8 lines) that states the philosophy:
-- This plugin asks questions; it does not generate drafts
-- The author writes every word; the coach evaluates and suggests
-- Hook calibration tells you WHAT your hook does, not what it should be
-- Voice calibration improves over time as you add samples and best posts
-- Anti-AI-ism guardrails flag phrases that read as AI-generated
-
-**Why this matters:** The best plugin READMEs in the awesome-claude-code list include "clear value proposition." For a tool in a crowded category (AI writing), the value proposition IS the differentiation. Without this section, the README reads like another AI content generator with a CLI interface.
-
-**Complexity:** LOW -- This is copywriting, not engineering.
-
-**Confidence:** HIGH
-
----
-
-### DF-3: Getting Started Walkthrough (Beyond Quick Start)
-
-**Value Proposition:** Bridge the gap between "I installed it" and "I'm getting value from it." The current Quick Start ends at `/coach:write my-brand linkedin` -- which drops the user into a multi-step coaching flow with no preparation.
-
-**What it looks like:**
-
-A "Getting Started" guide that walks through the first 15 minutes:
-
-1. **Set up your content directory** (`/coach:setup`) -- what gets created and why
-2. **Create your first brand** (`/coach:new-brand`) -- what to put in the brand profile, why golden sentences matter
-3. **Add a writing sample** (`/coach:add-sample`) -- why the coach needs your real writing to calibrate voice
-4. **Start a coaching session** (`/coach:write`) -- what to expect (questions, not a draft)
-5. **Explore ideas** (`/coach:idea`) -- how the ideas bank works
-
-This is the "tutorial" layer that Make a README describes: the README as "a combo of a tutorial, a sales pitch, and onboarding guide -- all in one."
-
-**Complexity:** MEDIUM -- Requires walking through the actual flow and writing clear, concise instructions at each step.
-
-**Recommendation:** This could be in the README (as an expandable/collapsible section) or as a separate GETTING_STARTED.md linked from the README. Given README length concerns, a linked guide is cleaner.
-
-**Confidence:** HIGH -- Every well-documented CLI tool (Heroku CLI, AWS CLI, oclif) includes a getting-started guide beyond basic installation.
+| Aspect | Detail |
+|--------|--------|
+| What | A one-time utility flow: if the user has existing drafts with `final` status from before v5.0, the vault skill could offer to transition them to saved posts in bulk. |
+| Value | Addresses the migration gap. Users who have been using the coach pre-v5.0 may have accumulated final drafts that were never vaulted. Rather than manually running /coach:vault for each, a batch option processes them all. |
+| Complexity | MEDIUM |
+| Dependencies | TS-5, TS-6, TS-7 |
+| Notes | This is a migration convenience, not a core feature. It could be a one-time prompt during the first session after the v5.0 update: "I found {N} final drafts that haven't been saved to your library. Want to save them now?" Process each one using the same auto-transition logic. Defer this if the user has zero final drafts (likely, since the plugin is new). |
 
 ---
 
-### DF-4: Visual Elements (Screenshot or GIF)
+## Anti-Features (Things to Deliberately NOT Build)
 
-**Value Proposition:** A single screenshot or GIF of the coaching interaction in a terminal shows more than 500 words of description. GitHub renders images inline in READMEs. The awesome-readme curation specifically calls out "visuals help users quickly understand what your project looks like and how it works."
+Patterns that seem helpful but would violate the coaching philosophy, add unnecessary complexity, or create maintenance burden.
 
-**What it looks like:**
+### AF-1: Automatic Transition Without Asking
 
-Option A: A terminal screenshot showing 3-4 turns of a coaching session (hook calibration feedback is visually distinctive)
-Option B: A short GIF (~5-10 seconds) showing the flow from command invocation to first coaching response
-Option C: An ASCII/text-based "session preview" in a code block (least effort, still effective)
+| What to Avoid | Automatically creating a saved post the moment a draft reaches `final` without asking the user. |
+| Why It Seems Good | "Less friction! The user doesn't have to confirm." |
+| Why It Hurts | The coaching philosophy is that the author makes all decisions. The coach suggests, the author decides. Auto-transitioning without consent removes agency. Some drafts marked `final` may not be intended for publishing (practice exercises, test posts, abandoned ideas). The user must explicitly say "yes, save this." |
+| What to Do Instead | TS-5: the coach asks, the user confirms, then the transition happens. One question, one answer. Minimal friction but full control. |
 
-**Why this matters:** The Rebilly/redoc README (cited as a top example in awesome-readme) includes GIF animations of key features. The Claude Code Plugins README on the awesome list notes that the best-regarded plugins have "polished UI." For a terminal-based tool, a terminal screenshot IS the UI.
+### AF-2: Publishing Integration (Post to LinkedIn/Newsletter)
 
-**Complexity:** LOW (screenshot) to MEDIUM (GIF). GitHub caps GIFs at 10MB.
+| What to Avoid | Adding actual publishing capability -- posting to LinkedIn API, sending newsletters, etc. |
+| Why It Seems Good | "The user just finished a post; why not publish it right now?" |
+| Why It Hurts | Publishing is explicitly out of scope (see PROJECT.md: "Post scheduling -- handled by existing scheduler tool"). Adding API integrations introduces credentials, OAuth flows, rate limits, error handling, and platform-specific formatting that fundamentally change the plugin's complexity. The plugin is a coaching tool, not a scheduling tool. |
+| What to Do Instead | The saved post is the handoff point. The user copies the clean text from the saved post and publishes it through their existing workflow (Buffer, LinkedIn directly, newsletter tool, etc.). |
 
-**Recommendation:** Start with a static screenshot of the most visually impressive moment (hook calibration feedback with controversy gauge). Add a GIF later if adoption warrants it.
+### AF-3: Analytics or Performance Tracking on Saved Posts
 
-**Confidence:** HIGH -- Well-established pattern.
+| What to Avoid | Adding fields like `impressions`, `engagement_rate`, `comments_count` to the saved post schema, or prompting the user to enter metrics after publishing. |
+| Why It Seems Good | "Track which posts performed well over time! Build a performance dashboard!" |
+| Why It Hurts | Analytics ingestion is explicitly out of scope (PROJECT.md: "Analytics/metrics ingestion -- user identifies 'best performing' posts manually"). The best-performing posts archive already handles this: when a post performs well, the user saves it to `best-posts/` with a metrics_note and "Why It Worked" annotation. Adding metrics to saved posts duplicates the purpose of best-posts and creates confusion about which archive to check for performance data. |
+| What to Do Instead | Saved posts are the complete publishing record. Best-performing posts are the curated highlight reel with annotations. Keep them distinct. When a saved post later proves to be a top performer, the user promotes it to best-posts with /coach:vault Workflow B. |
 
----
+### AF-4: Draft Archival Instead of Deletion
 
-### DF-5: Architecture Quick Reference
+| What to Avoid | Moving the draft to an `archive/` directory instead of deleting it after auto-transition. |
+| Why It Seems Good | "Never lose data! Keep the coaching history forever!" |
+| Why It Hurts | The coaching history served its purpose during the writing process. After the post is published, the coaching history has no consumer -- nothing reads it, no skill references it, and the user will never look at it again. Archiving creates an ever-growing `archive/` directory of stale files that the user will feel guilty about not organizing but will never use. Worse, any skill that searches for drafts (write SKILL.md Step 2 Part B) now needs to understand which directory is "active" and which is "archived." |
+| What to Do Instead | TS-7: delete the draft after successful saved post creation. If the user wants to preserve coaching history, they can choose not to auto-transition and keep the draft at `final` status indefinitely. The choice is theirs. |
 
-**Value Proposition:** Help users understand the storage model at a glance. The current README has a "Content Directory" section, but it mixes plugin-bundled content with user content. A clear visual separation helps users understand what they own vs. what the plugin provides.
+### AF-5: Status Field on Saved Posts (draft, published, archived)
 
-**What it looks like:**
+| What to Avoid | Adding a `status` field to the saved post schema with values like `draft`, `published`, `archived`. |
+| Why It Seems Good | "Track the lifecycle of saved posts!" |
+| Why It Hurts | Saved posts are already published by definition -- they represent content that has been posted or is ready to be posted. Adding a status lifecycle to saved posts duplicates the draft lifecycle and creates a confusing layered state machine (drafts have 4 states, then saved posts have 3 more states). The simplicity of saved posts is their strength: they are static records of published content. They do not change state. |
+| What to Do Instead | A saved post is a saved post. If the user wants to track draft progress, that is what `drafts/` is for. Saved posts are the destination, not another pipeline. |
 
-A concise diagram or table:
+### AF-6: Coaching History Transfer to Saved Posts
 
-```
-Plugin code (auto-updated):
-  .claude/plugins/coach/
-  +-- skills/          # 11 coaching skills
-  +-- agents/          # conversational coach
-  +-- content/         # hook templates, frameworks, playbooks, coaching guides
+| What to Avoid | Carrying the coaching history from the draft into the saved post as a collapsed or hidden section. |
+| Why It Seems Good | "Preserve the creative process! Users might want to see how a post evolved." |
+| Why It Hurts | Coaching history pollutes voice calibration. The coach reads 2-3 saved posts during write sessions (Step 2 Part A) to calibrate voice. If those files contain coaching metadata ("Hook coaching: controversy gauge at level 2"), the coach's voice calibration is contaminated with coaching artifacts rather than pure author voice. The whole point of TS-6 (clean copy) is to strip this noise. |
+| What to Do Instead | TS-6: the saved post is clean text only. If the user genuinely wants to review how a post was coached, they can choose not to auto-transition and keep the draft. Or they can read the coaching history before confirming the transition. |
 
-Your content (yours forever):
-  content/
-  +-- brands/          # brand profiles, samples, best posts, hooks, drafts, ideas
-  +-- hooks/templates/ # your custom hook templates (override plugin defaults)
-  +-- frameworks/      # your custom frameworks (override plugin defaults)
-```
+### AF-7: Versioning or Edit History on Saved Posts
 
-**Why this matters:** The separation of "plugin code" from "user data" is a genuine architectural strength of this plugin. Making it visually obvious reassures users that their content is safe from plugin updates. This is a trust-building documentation pattern.
-
-**Complexity:** LOW -- The information already exists in the README; this is restructuring it for clarity.
-
-**Confidence:** HIGH
-
----
-
-### DF-6: Skill Reference Cards (Expandable)
-
-**Value Proposition:** For users who want to understand what a skill does before running it, provide a brief (3-5 line) description of each skill's coaching flow. Not a full manual -- a reference card that answers "what will happen when I run this?"
-
-**What it looks like:**
-
-For each of the 11 skills, a brief expandable section or a linked reference:
-
-```
-/coach:write [brand] [platform]
-  Section-by-section writing coach. You write the hook, body, and CTA.
-  The coach evaluates each section with calibration feedback and
-  phrase-level suggestions. Drafts auto-save and resume across sessions.
-```
-
-**Why this matters:** The Claude-Command-Suite README's primary strength was its comprehensive command index. Its primary weakness was that each command was only a one-liner with no indication of what happens after invocation. A 3-5 line reference card bridges "what is this?" and "the full SKILL.md documentation."
-
-**Complexity:** MEDIUM -- 11 skills, each needing a carefully written 3-5 line summary.
-
-**Recommendation:** Could be implemented as expandable `<details>` blocks in the README, or as a separate COMMANDS.md reference linked from the main README.
-
-**Confidence:** HIGH
-
----
-
-### DF-7: Coaching Agent Documentation
-
-**Value Proposition:** The conversational coaching agent (`/agents coach`) is arguably the plugin's most distinctive feature -- a purpose-built agent that defaults to asking questions, never generates unsolicited content, and bridges to structured skills when the author is ready. The current README does not mention it at all.
-
-**What it looks like:**
-
-A brief section explaining:
-- The coach agent is available alongside skills for unstructured creative conversations
-- It asks questions to draw out ideas, never generates content
-- It recognizes when an idea is forming and offers to save it to the ideas bank
-- It suggests the right skill when the author is ready to act
-
-**Complexity:** LOW -- 4-6 lines of description.
-
-**Confidence:** HIGH
-
----
-
-## Anti-Features (Documentation Patterns to Avoid)
-
-Patterns that seem helpful but actively hurt the README's effectiveness.
-
-### AF-1: Exhaustive Skill Documentation in the README
-
-**What to avoid:** Embedding the full SKILL.md content for all 11 skills in the README.
-
-**Why it seems good:** "Comprehensive documentation!" Users can see everything without navigating files.
-
-**Why it hurts:** The README becomes 2,000+ lines. Users bounce. The CLI Guidelines warn: "Signal-to-noise ratio is crucial. The more irrelevant output you produce, the longer it'll take the user to figure out what they did wrong." GitHub README rendering degrades with very long files. And the SKILL.md files are the canonical source -- duplicating them in the README creates a maintenance burden where changes must be made in two places.
-
-**What to do instead:** Skills table with 1-line descriptions (TS-2), optional reference cards (DF-6), and link to the `skills/` directory for full documentation. Let users who want depth navigate to the source.
-
----
-
-### AF-2: Marketing Language and Buzzwords
-
-**What to avoid:** "Revolutionize your content workflow!" "Unlock your authentic voice!" "Game-changing AI coaching!"
-
-**Why it seems good:** Marketing copy in other contexts drives engagement.
-
-**Why it hurts:** Developer README audiences are allergic to marketing language. The awesome-claude-code analysis specifically noted that the best-regarded plugins use "practical functionality with transparent documentation rather than elaborate marketing language." Furthermore, the plugin itself has anti-AI-ism guardrails that flag words like "game-changer," "unlock," "leverage," and "revolutionize" -- using them in the README would be ironic.
-
-**What to do instead:** State what the plugin does in plain language. Let the example session (DF-1) sell the experience.
-
----
-
-### AF-3: Badges Without Substance
-
-**What to avoid:** Loading the README header with badges (build status, code coverage, etc.) that are not meaningful for a Claude Code plugin.
-
-**Why it seems good:** Badges signal project quality on GitHub.
-
-**Why it hurts:** Claude Code plugins are markdown-based -- there is no build pipeline, no test coverage, no CI/CD. Fake or meaningless badges (like a static "build passing" badge) signal cargo-culting rather than quality. The awesome-readme guide notes badges should "convey project metadata" -- if there is no metadata to convey, skip them.
-
-**What to do instead:** If badges are used, limit to meaningful ones: license badge, Claude Code version compatibility, and version number. Skip build/test/coverage badges unless there is actual CI.
-
----
-
-### AF-4: Separate Wiki or Docs Site for a v1 Launch
-
-**What to avoid:** Building a full documentation website (Mintlify, GitBook, Docusaurus) before the plugin has any users.
-
-**Why it seems good:** "Professional documentation!"
-
-**Why it hurts:** Documentation sites need maintenance. For a plugin with 0-100 users, a well-written README + optional GETTING_STARTED.md is sufficient. The Make a README guide notes: "too long is better than too short" for a README, and separate docs sites are warranted only when the README becomes unmanageable. At 11 skills, the README is not unmanageable.
-
-**What to do instead:** Invest in README quality. Add a docs site when user questions reveal that the README is insufficient (a signal, not a guess).
-
----
-
-### AF-5: Auto-Generated Documentation
-
-**What to avoid:** Using a README generator tool to produce the documentation.
-
-**Why it seems good:** Fast, covers all sections, consistent formatting.
-
-**Why it hurts:** The plugin's entire philosophy is anti-AI-slop. Auto-generated documentation reads as generic and contradicts the brand. The README for a coaching plugin that fights AI-generated content should itself be carefully authored, opinionated, and voice-consistent.
-
-**What to do instead:** Write the README by hand. Use the plugin's own voice principles: specific over abstract, no AI-tell phrases, write for one reader.
+| What to Avoid | Tracking revisions to saved posts (version 1, version 2, etc.) or maintaining edit history. |
+| Why It Seems Good | "What if the user edits a saved post later?" |
+| Why It Hurts | Saved posts are snapshots. They capture what was published at a point in time. If the user significantly revises a post and republishes it, that is a new saved post. Version tracking adds complexity (diffing, merge conflicts, version selection for voice calibration) without clear value. The filesystem already provides version history via git if the user wants it. |
+| What to Do Instead | Each saved post is immutable after creation. If the user edits a post and republishes, they save the new version as a new saved post. |
 
 ---
 
 ## Feature Dependencies
 
 ```
-[TS-7: No Placeholders]
-    +--requires--> [GitHub repo URL decided]
-    +--blocks--> [TS-1: Working Install Commands]
-    +--blocks--> [TS-4: plugin.json Completeness]
+TS-1: Directory Rename (samples/ -> saved-posts/)
+  |
+  +-- TS-2: Vault Workflow A Relabeling (depends on TS-1)
+  +-- TS-3: Schema Update in Manifest (depends on TS-1)
+  +-- TS-4: Voice Calibration Path Update (depends on TS-1)
+  |
+  +-- TS-5: Auto-Transition Prompt (depends on TS-1, TS-3)
+       |
+       +-- TS-6: Clean Copy Creation (depends on TS-5)
+       |    |
+       |    +-- TS-7: Draft Removal (depends on TS-6)
+       |    |    |
+       |    |    +-- TS-9: Idea Backlink Update (depends on TS-7)
+       |    |
+       |    +-- DF-3: Reaction Post Comment Handling (depends on TS-6)
+       |
+       +-- TS-8: Slug Generation (depends on TS-5)
+       +-- DF-1: Source Tracking (depends on TS-3)
+       +-- DF-2: Confirmation Preview (depends on TS-5, TS-6)
+       +-- DF-5: Date Override (depends on TS-5)
 
-[TS-1: Working Install Commands]
-    +--requires--> [TS-5: marketplace.json Version Sync]
-    +--requires--> [TS-7: No Placeholders]
-
-[TS-2: Accurate Skills Table]
-    +--independent (can be done first)
-
-[TS-3: One-Liner Value Prop]
-    +--independent (can be done first)
-
-[DF-1: Example Session]
-    +--requires--> [TS-2: Accurate Skills Table] (skills must be correctly described before demonstrating)
-    +--enhanced-by--> [DF-2: What Makes This Different] (philosophy context helps reader interpret the example)
-
-[DF-3: Getting Started Guide]
-    +--requires--> [TS-1: Working Install Commands] (guide starts with installation)
-    +--requires--> [TS-2: Accurate Skills Table] (guide references specific skills)
-
-[DF-4: Visual Elements]
-    +--requires--> [TS-2: Accurate Skills Table] (screenshot should show current behavior)
-    +--enhanced-by--> [DF-1: Example Session] (screenshot could illustrate the example)
-
-[DF-6: Skill Reference Cards]
-    +--requires--> [TS-2: Accurate Skills Table]
-    +--enhanced-by--> [DF-7: Coaching Agent Docs]
-
-[TS-6: LICENSE File]
-    +--independent (can be done first)
+Independent of auto-transition:
+  DF-4: Draft Count Update (depends on TS-5, TS-7)
+  DF-6: Bulk Vault of Existing Finals (depends on TS-5, TS-6, TS-7)
 ```
 
-### Dependency Notes
+### Dependency Summary
 
-- **TS-7 blocks TS-1 and TS-4:** The GitHub repo URL must be decided before install commands and metadata can be finalized.
-- **TS-2 is a foundation:** Almost everything else references the skills table for accuracy.
-- **DF-1 is the highest-value differentiator** but depends on accurate skill descriptions to avoid showing outdated behavior.
-- **DF-3 depends on TS-1:** A getting-started guide that starts with broken install commands is worse than no guide.
+The rename (TS-1) is the foundation -- everything depends on it. The auto-transition chain (TS-5 through TS-9) is a linear dependency: prompt -> create clean copy -> remove draft -> update backlinks. The differentiators are independent enhancements that attach to specific points in the chain.
 
 ---
 
-## MVP Definition
+## Edge Cases for Auto-Transition
 
-### Launch With (v1 -- Minimum for Public Distribution)
+These edge cases must be handled explicitly in the implementation.
 
-These are required before making the repo public.
+### EC-1: User Declines to Save
 
-- [ ] **TS-1: Working installation commands** -- Without this, nobody can install the plugin
-- [ ] **TS-2: Accurate skills table** -- Without this, nobody knows what the plugin does
-- [ ] **TS-3: One-liner value proposition** -- Without this, nobody knows what the plugin IS
-- [ ] **TS-4: plugin.json completeness** -- `homepage` and `repository` fields for discoverability
-- [ ] **TS-5: marketplace.json version sync** -- Prevents update confusion
-- [ ] **TS-6: LICENSE file** -- Legal requirement for open source
-- [ ] **TS-7: No placeholders** -- Professionalism baseline
-- [ ] **DF-2: "What Makes This Different" section** -- Without this, the plugin is indistinguishable from AI content generators
-- [ ] **DF-7: Coaching agent documentation** -- The agent is a primary feature; omitting it hides the plugin's most distinctive capability
+**Trigger:** Coach asks "Save as a published post?" and user says no.
+**Behavior:** Draft stays at `final` status in `drafts/`. No saved post created. No draft deleted. The next-steps message changes to the current behavior: "Save as a saved post later: `/coach:vault {brand}`" and "Write another post: `/coach:write {brand}`".
+**Notes:** Do not nag. Do not re-ask next session. The user made a choice. If they resume this draft later (it's at `final`), the coach should re-offer the transition since the user may have changed their mind, but only once per session.
 
-### Add After Validation (v1.x)
+### EC-2: Reaction Post with Comment Section
 
-Features to add once the plugin is public and getting initial users.
+**Trigger:** A draft with a "## Comment on Original" section reaches `final` and the user confirms auto-transition.
+**Behavior:** The standalone post content (Hook + Body + CTA) becomes the saved post. The comment section is either discarded (default) or preserved as a note (if DF-3 is implemented). The coach should mention: "I'll save the standalone post. The comment on {author}'s post won't be included in the saved version." If DF-3 is built, add: "Want me to include the comment as a note?"
+**Notes:** The reaction comment is ephemeral context -- it was written for a specific moment on someone else's post. It is not part of the author's publishable content and should not pollute voice calibration.
 
-- [ ] **DF-1: Example session walkthrough** -- Highest-value differentiator, but requires editorial effort to do well
-- [ ] **DF-3: Getting started guide** -- Important for reducing "installed but confused" drop-off
-- [ ] **DF-5: Architecture quick reference** -- Restructure existing content for clarity
-- [ ] **DF-6: Skill reference cards** -- Add as users ask "what does X do?"
+### EC-3: Draft with Missing Sections
 
-### Future Consideration (v2+)
+**Trigger:** A draft is marked `final` but one or more sections still contain the placeholder text "[Author has not written this section yet]".
+**Behavior:** This should not happen in normal flow (the write skill coaches through all sections before reaching `final`). But if it does: the coach should warn before offering auto-transition. "This draft has unwritten sections. Are you sure you want to save it as a published post?" If the user confirms, save what exists (excluding placeholder sections). If placeholder text would result in an empty body, do not offer auto-transition -- just leave it as a final draft.
+**Notes:** Defensive handling. Do not block the transition, but do flag the anomaly.
 
-Features to add when user base and feedback warrant them.
+### EC-4: Saved Post Already Exists with Same Slug
 
-- [ ] **DF-4: Visual elements (screenshot/GIF)** -- High impact but requires the coaching flow to be stable
-- [ ] **Separate GETTING_STARTED.md** -- When README length becomes unwieldy
-- [ ] **Video walkthrough** -- When the user base is large enough to justify production effort
-- [ ] **Submission to official Anthropic marketplace** -- When quality standards are met
+**Trigger:** The auto-generated slug from the draft topic matches an existing file in `saved-posts/`.
+**Behavior:** Apply the standard deduplication: append `-2` (or `-3`, etc.) to the slug. This is the same behavior as vault Workflow A step A3. No user interaction needed for deduplication -- just tell the user the final filename.
+**Notes:** This could happen if the user previously vaulted a post on the same topic, or if they have two drafts with similar topics.
 
----
+### EC-5: Draft Created from an Idea (Has source_idea)
 
-## Feature Prioritization Matrix
+**Trigger:** A draft with `source_idea: {filename}` reaches `final` and the user confirms auto-transition.
+**Behavior:** After creating the saved post and removing the draft, update the source idea's `promoted_to` field to point at the saved post file instead of the now-deleted draft file. This preserves the traceability chain: idea -> saved post.
+**Notes:** See TS-9 for full detail. The idea's status remains `promoted-to-draft` (renaming this status to `promoted-to-post` would be a schema change with ripple effects -- defer unless it causes confusion).
 
-| Feature | User Value | Implementation Cost | Priority |
-|---------|------------|---------------------|----------|
-| TS-1: Working install commands | CRITICAL | LOW | P0 |
-| TS-2: Accurate skills table | CRITICAL | LOW | P0 |
-| TS-3: One-liner value proposition | HIGH | LOW | P0 |
-| TS-4: plugin.json completeness | MEDIUM | LOW | P0 |
-| TS-5: marketplace.json version sync | MEDIUM | LOW | P0 |
-| TS-6: LICENSE file | HIGH | LOW | P0 |
-| TS-7: No placeholders | CRITICAL | LOW | P0 |
-| DF-2: What Makes This Different | HIGH | LOW | P1 |
-| DF-7: Coaching agent docs | HIGH | LOW | P1 |
-| DF-1: Example session walkthrough | HIGH | MEDIUM | P2 |
-| DF-3: Getting started guide | HIGH | MEDIUM | P2 |
-| DF-5: Architecture quick reference | MEDIUM | LOW | P2 |
-| DF-6: Skill reference cards | MEDIUM | MEDIUM | P2 |
-| DF-4: Visual elements | MEDIUM | MEDIUM | P3 |
+### EC-6: User Wants to Edit After Saying "Final"
 
-**Priority key:**
-- P0: Must fix before making repo public (all are LOW cost -- just do them)
-- P1: Should include in the launch README (coaching philosophy is the product)
-- P2: Add in the first week after launch
-- P3: Add when feedback indicates need
+**Trigger:** User says the draft is final, coach offers auto-transition, but then the user says "actually, I want to change something."
+**Behavior:** If the auto-transition has not yet executed (the user is still in the confirmation prompt), simply return to the edit flow. Change the draft status back to `in-progress` or `review`. If the auto-transition has already executed (saved post created, draft deleted), this is more complex -- but unlikely since the confirmation step (DF-2) happens before execution. If it somehow happens: the user would need to create a new draft or edit the saved post file directly.
+**Notes:** The confirmation preview (DF-2) serves as a natural pause point where the user can bail out. This edge case is further reason to include DF-2.
+
+### EC-7: File System Error During Transition
+
+**Trigger:** The saved post file creation succeeds but the draft deletion fails (permission error, filesystem issue).
+**Behavior:** Warn the user: "Saved post created at {path}, but I couldn't remove the draft file at {path}. You may want to delete it manually to avoid duplicates." Do not retry. Do not crash. The important thing (saved post creation) succeeded; the cleanup (draft deletion) is secondary.
+**Notes:** The "create then delete" order (TS-7) ensures the important operation happens first. A stale draft is annoying; a lost post is unacceptable.
 
 ---
 
-## Competitor Feature Analysis (Documentation Patterns)
+## MVP Recommendation
 
-| Documentation Feature | Claude-Command-Suite | mchowning/claude-code-plugins | Trail of Bits Security Skills | Coach Plugin (Current) | Coach Plugin (Target) |
-|----------------------|---------------------|------------------------------|-------------------------------|----------------------|---------------------|
-| Install commands | Copy-pasteable | Copy-pasteable | Copy-pasteable | Broken (placeholder) | Copy-pasteable |
-| Command reference | Exhaustive (148+ commands) | Comprehensive | Comprehensive | Incomplete (10/11) | Complete (11/11) |
-| Example walkthrough | None | Yes (workflow example) | None | None | Yes (session transcript) |
-| Value proposition | Implicit | Clear opening | Clear opening | Buried | One-liner + philosophy section |
-| Visual elements | None | None | None | None | Screenshot (planned) |
-| Architecture docs | File structure shown | Design philosophy section | None | Content directory tree | Restructured with plugin/user separation |
-| Getting started guide | Quick start only | Step-by-step | Quick start only | Quick start only | Separate guide (planned) |
-| Philosophy/approach | None | Usage philosophy section | None | Partial (How It Works) | Dedicated section |
+For the v5.0 milestone, prioritize:
 
-**Key insight from competitor analysis:** The mchowning/claude-code-plugins README is the closest model -- it includes a philosophy section, workflow examples, and graduated complexity from quick start to detailed usage. The Claude-Command-Suite is the anti-model -- exhaustive indexing but no practical guidance. The Coach plugin should follow the mchowning pattern: philosophy + examples + reference, not just reference.
+### Must Ship (Table Stakes)
+
+1. **TS-1: Directory rename** -- Foundation for everything else
+2. **TS-2: Vault Workflow A relabeling** -- Coherent user experience
+3. **TS-3: Schema update** -- Manifest accuracy
+4. **TS-4: Voice calibration path update** -- Prevents functional break
+5. **TS-5: Auto-transition prompt** -- The headline feature
+6. **TS-6: Clean copy creation** -- Makes the transition meaningful
+7. **TS-7: Draft removal** -- Prevents duplicate content
+8. **TS-8: Slug generation** -- Files need names
+9. **TS-9: Idea backlink update** -- Data integrity
+
+### Should Ship (Low-Cost Polish)
+
+10. **DF-1: Source tracking** -- One field, zero behavior change, enables future queries
+11. **DF-2: Confirmation preview** -- Natural pause point, prevents edge case EC-6
+12. **DF-5: Date override** -- One question, meaningful for publishing record accuracy
+
+### Defer
+
+13. **DF-3: Reaction post comment handling** -- Edge case within an edge case (reaction posts are a minority of drafts; reaction posts that reach `final` are even rarer). Ship the simple behavior (discard comment) and add the option later if users ask.
+14. **DF-4: Draft count update** -- Nice messaging but not critical. Can be added later.
+15. **DF-6: Bulk vault of finals** -- Migration convenience for a plugin with few users. Not worth building unless the user has accumulated a backlog of final drafts.
 
 ---
 
-## Specific README Structure Recommendation
+## Files That Must Change
 
-Based on all research, the recommended README structure for launch:
+A complete inventory of files that reference `samples/` or "writing sample," confirmed by grep across all plugin files.
 
-```
-1. Title + One-liner (TS-3)
-2. What Makes This Different (DF-2) -- 5-8 lines, coaching philosophy
-3. Quick Start (TS-1) -- install + first commands, 5 steps
-4. Skills (TS-2) -- complete table, 11 commands with accurate descriptions
-5. Coaching Agent (DF-7) -- brief description of conversational mode
-6. How It Works (existing, refined)
-   - Storage Model (DF-5 restructured)
-   - Voice Calibration (existing, verified accurate)
-   - Dual-Search (existing)
-7. Content Directory (existing)
-8. Supported Platforms (existing)
-9. License (TS-6)
-```
+| File | What Changes | References |
+|------|-------------|------------|
+| `plugins/coach/skills/vault/SKILL.md` | Workflow A title, menu text, prompts, Glob paths (`samples/` -> `saved-posts/`), file write paths, confirmation messages, description frontmatter | ~12 |
+| `plugins/coach/skills/write/SKILL.md` | Step 2 Part A voice calibration Glob path, "No writing samples found" message, "writing samples" in voice rules, Step 7 next-steps: replace manual vault suggestion with auto-transition prompt and flow | ~5 |
+| `plugins/coach/content/manifest.md` | Directory structure table, "Writing Sample Schema" heading and description, path references, "Adding a New Brand" section step 3 | ~4 |
+| `plugins/coach/agents/coach.md` | Vault skill bridging suggestion: "writing samples, best-performing posts, or proven hooks" | 1 |
+| `plugins/coach/skills/brands/SKILL.md` | Brand listing content counts: `samples/*.md` Glob path, `.gitkeep` touch path in brand creation, "Add writing samples" next-step text | 3 |
+| `plugins/coach/skills/write/edit-coaching.md` | Step 5 close: "Save as a writing sample: `/coach:vault {brand}`" | 1 |
+| `plugins/coach/skills/write/critique-rubric.md` | "Compare sentence length patterns against writing samples" | 1 |
+| `plugins/coach/skills/setup/SKILL.md` | Next-steps: "Add writing samples: `/coach:vault [brand]`" | 1 |
+| `README.md` | Any mention of "writing samples" in feature descriptions or content directory tree | Check needed |
 
-Target length: 150-200 lines. Current is 121 lines with gaps. Adding DF-2, DF-7, and fixing TS-1/TS-2 will expand it modestly. The goal is a README that can be read in 3 minutes and leaves the user confident enough to install.
+**Total confirmed references:** ~28 across 8 plugin files, plus README.
+
+---
+
+## Confidence Assessment
+
+| Area | Confidence | Reason |
+|------|------------|--------|
+| Directory rename scope | HIGH | Grep for `samples/` and "writing sample" across all plugin files gives a complete, confirmed change list |
+| Schema change | HIGH | Adding one optional field (source) and renaming the directory -- no structural changes |
+| Auto-transition logic | HIGH | The draft schema, saved post schema, and file operations (Read, Write, Edit, Glob) are all well-understood from existing vault and write skill implementations |
+| Edge cases | HIGH | All edge cases derive from existing system behavior (reaction posts, idea linking, slug deduplication) -- no novel territory |
+| Anti-features | HIGH | Clear alignment with PROJECT.md out-of-scope decisions (no publishing, no analytics, no generation) |
 
 ---
 
 ## Sources
 
-### Claude Code Plugin System
-- [Create plugins -- Claude Code Docs](https://code.claude.com/docs/en/plugins) -- Official plugin creation guide, plugin.json schema, directory structure [HIGH confidence]
-- [Create and distribute a plugin marketplace -- Claude Code Docs](https://code.claude.com/docs/en/plugin-marketplaces) -- Marketplace requirements, version resolution, distribution patterns [HIGH confidence]
-- [Discover and install plugins -- Claude Code Docs](https://code.claude.com/docs/en/discover-plugins) -- User-facing install experience, plugin manager UI [HIGH confidence]
-- [anthropics/claude-code plugins README](https://github.com/anthropics/claude-code/blob/main/plugins/README.md) -- Official example plugins and conventions [HIGH confidence]
+### Primary (system files -- definitive)
+- `plugins/coach/skills/vault/SKILL.md` -- current vault workflow, schema compliance, file save patterns
+- `plugins/coach/skills/write/SKILL.md` -- current draft lifecycle, voice calibration loading, Step 7 next-steps
+- `plugins/coach/content/manifest.md` -- content schemas, directory structure, field definitions
+- `plugins/coach/agents/coach.md` -- agent behavior, skill bridging suggestions
+- `plugins/coach/skills/brands/SKILL.md` -- brand listing, content counts, brand creation
+- `plugins/coach/skills/setup/SKILL.md` -- setup flow, next-steps messaging
+- `plugins/coach/skills/write/edit-coaching.md` -- edit stage close, vault suggestion
+- `plugins/coach/skills/write/critique-rubric.md` -- voice evaluation criteria
+- `.planning/PROJECT.md` -- out-of-scope decisions, key decisions, milestone definition
 
-### Claude Code Plugin Ecosystem
-- [awesome-claude-code-plugins](https://github.com/ccplugins/awesome-claude-code-plugins) -- Curated plugin list, category taxonomy, documentation patterns [MEDIUM confidence]
-- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) -- Plugin categories, quality signals, documentation conventions [MEDIUM confidence]
-- [Claude-Command-Suite](https://github.com/qdhenry/Claude-Command-Suite) -- Example of exhaustive command indexing (148+ commands) [MEDIUM confidence]
-- [mchowning/claude-code-plugins](https://github.com/mchowning/claude-code-plugins) -- Example of philosophy + workflow + reference documentation pattern [MEDIUM confidence]
-
-### README Best Practices
-- [Make a README](https://www.makeareadme.com/) -- Essential sections, patterns, anti-patterns [HIGH confidence]
-- [awesome-readme](https://github.com/matiassingers/awesome-readme) -- Curated README examples, visual element patterns [MEDIUM confidence]
-- [Command Line Interface Guidelines](https://clig.dev/) -- Help text, progressive disclosure, first-run experience, "lead with examples" [HIGH confidence]
-- [GitHub community discussion on README best practices](https://github.com/orgs/community/discussions/164366) -- GIF usage, screenshot patterns, onboarding as README function [MEDIUM confidence]
+### Secondary (domain patterns)
+- [CMS state transitions and edge cases -- Veeva Vault](https://platform.veevavault.help/en/gr/2357/) -- lifecycle state patterns, cancel/decline flows
+- [Content moderation states -- Drupal](https://www.drupal.org/project/drupal/issues/1123696) -- draft vs published semantics, saving behavior
+- [Colorado CMS -- Published vs Draft vs Archived](https://cms.colorado.gov/saving-as-published-vs-draft-vs-archived) -- status transition terminology
 
 ---
-*Feature research for: Public Distribution Documentation*
-*Researched: 2026-02-27*
+*Feature research for: v5.0 Saved Posts*
+*Researched: 2026-03-05*
+*Supersedes: v3.0 FEATURES.md (2026-02-27, distribution documentation features)*

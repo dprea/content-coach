@@ -1,552 +1,486 @@
-# Architecture Research: Milestone 3 -- Distribution Ready
+# Architecture: Saved Posts Rename and Draft Auto-Transition
 
-**Domain:** Claude Code plugin distribution via GitHub marketplace
-**Researched:** 2026-02-27
-**Confidence:** HIGH (verified against official Claude Code documentation)
-**Builds on:** Milestone 2 architecture (coaching experience, shipped 2026-02-27)
+**Domain:** Claude Code content coaching plugin -- samples-to-saved-posts rename and draft auto-transition
+**Researched:** 2026-03-05
+**Confidence:** HIGH (all findings from direct codebase analysis)
 
 ## Executive Summary
 
-The core architectural question for Milestone 3 is: **How should the `dprea/content-coach` repo be structured so that a stranger can install the plugin with two commands?** The answer, verified against official Claude Code documentation, involves restructuring the current repo from its development layout into a proper marketplace repository with the plugin nested inside.
+The `samples/` to `saved-posts/` rename touches 10 files across 6 plugin components, totaling 44 individual text occurrences to change. The draft auto-transition (final draft becomes saved post automatically) requires new logic in write/SKILL.md Step 7 and edit-coaching.md Step 5, plus one new frontmatter field (`saved_as`) in the draft schema. No new files need to be created. No new skills, agents, or directories need to be added to the plugin structure.
 
-Claude Code's plugin distribution model works in two layers:
+The architecture is favorable for this change: all "samples" references are string literals in markdown files with no compiled code, no imports, and no type systems. The primary risk is completeness -- missing one reference creates an inconsistency that confuses Claude at runtime, since Claude reads ALL skill files and will see conflicting terminology.
 
-1. **Marketplace** -- a repository with `.claude-plugin/marketplace.json` at root that catalogs available plugins
-2. **Plugin** -- a directory with `.claude-plugin/plugin.json` that contains skills, agents, hooks, and content
+**Recommended build order:** Rename first (pure refactor, verifiable with grep), then add auto-transition (additive behavior change).
 
-The current repo structure conflates these two layers. The marketplace.json exists at `.claude/plugins/.claude-plugin/marketplace.json` (a path that only makes sense during development, inside a `.claude/` directory) and the plugin lives at `.claude/plugins/coach/`. For distribution, the repo itself must BE the marketplace, with the plugin inside it.
+---
 
-The critical insight: **plugins are copied to `~/.claude/plugins/cache` upon installation**. This means the plugin cannot reference files outside its own directory. User data (`content/` directory) is created by `/coach:setup` in the user's project -- it is never part of the plugin repo.
+## Complete Integration Map
 
-## Current Structure vs Required Structure
+Every file that references "samples", "writing sample", or the `samples/` directory path, organized by component.
 
-### Current Layout (Development)
+### 1. Content Schema -- manifest.md
 
-```
-dprea/content-coach/            <-- repo root
-  .claude/
-    settings.json               <-- empty
-    plugins/
-      .claude-plugin/
-        marketplace.json        <-- marketplace manifest (wrong location for distro)
-      coach/                    <-- the actual plugin
-        .claude-plugin/
-          plugin.json           <-- plugin manifest
-        agents/
-          coach.md
-        content/
-          manifest.md
-          coaching/*.md
-          hooks/templates/*.md
-          frameworks/**/*.md
-        settings.json
-        skills/
-          setup/SKILL.md
-          write/SKILL.md + guides
-          edit/SKILL.md + rubric
-          hook/SKILL.md
-          idea/SKILL.md
-          new-brand/SKILL.md
-          edit-brand/SKILL.md
-          list-brands/SKILL.md
-          add-sample/SKILL.md
-          add-best-post/SKILL.md
-          add-proven-hook/SKILL.md
-  .planning/                    <-- development planning (not distributed)
-  content/                      <-- user data from development (not distributed)
-  README.md
-  LICENSE
-  CHANGELOG.md
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/content/manifest.md`
+**References:** 8 occurrences
+**Role in architecture:** Single source of truth for all content schemas. Skills reference this for validation. The rename must update this file first conceptually because it defines what a "saved post" is.
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 15 | `samples/` in directory table path column | Rename to `saved-posts/` |
+| 16 | `content/brands/{name}/samples/` with description "Writing samples for voice learning" | Rename path to `saved-posts/`, update description to "Saved posts for voice learning" |
+| 47 | `## Writing Sample Schema` section heading | Rename to `## Saved Post Schema` |
+| 49 | `content/brands/{name}/samples/{slug}.md` in file path spec | Rename to `saved-posts/` |
+| 61 | "Existing samples without it remain valid" | Change "samples" to "saved posts" |
+| 225 | `samples/` in "Adding a New Brand" step 3 | Rename to `saved-posts/` |
+
+**Nature of change:** Pure text replacement. Schema field names (`brand`, `platform`, `date`, `topic`, `funnel_stage`) are identical between the current Writing Sample Schema and the new Saved Post Schema. The schema structure is unchanged -- only the directory name and section heading change.
+
+**New addition for auto-transition:** The Extended Draft Schema section (lines 186-219) needs a new optional frontmatter field:
+
+```yaml
+saved_as: string     # Filename of the saved post created by auto-transition (forward link)
 ```
 
-### Required Layout (Distribution)
+This follows the existing `promoted_to` pattern from the Idea Schema (line 168) which tracks idea-to-draft lineage.
+
+### 2. Vault Skill -- vault/SKILL.md
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/vault/SKILL.md`
+**References:** 15 occurrences (highest density of any file)
+**Role in architecture:** Contains Workflow A (Writing Sample), the primary path for manually adding voice-reference content. The rename affects labels, paths, user-facing messages, and the workflow heading.
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 3 | `description: "...add writing samples..."` | Change to "saved posts" |
+| 10 | "Add writing samples, best-performing posts..." | Change to "saved posts" |
+| 27 | `content/brands/{name}/samples/*.md` (Glob pattern) | Change to `saved-posts/` |
+| 35 | `{N} writing samples` (library summary display) | Change to `{N} saved posts` |
+| 38 | `1. Writing sample -- a voice reference for calibration` (menu item) | Change to `1. Saved post -- a voice reference for calibration` |
+| 43 | `"I want to add a sample"` (intent detection example) | Change to `"I want to save a post"` |
+| 47 | `## Workflow A: Writing Sample` (section heading) | Change to `## Workflow A: Saved Post` |
+| 51 | `"Paste the full text of the writing sample below"` (user prompt) | Change to `"Paste the full text of the post below"` |
+| 53 | `The purpose of writing samples is to capture...` (critical instruction) | Change to "saved posts" |
+| 72 | `content/brands/{name}/samples/{slug}.md` (duplicate check Glob) | Change to `saved-posts/` |
+| 77 | `content/brands/{name}/samples/{slug}.md` (Write tool path) | Change to `saved-posts/` |
+| 90 | `The frontmatter follows the Writing Sample Schema` (schema reference) | Change to "Saved Post Schema" |
+| 122 | `differentiator from regular writing samples` (Workflow B context) | Change to "saved posts" |
+| 310 | `"Writing sample, best-performing post, or proven hook"` (continuation prompt) | Change to "Saved post, best-performing post, or proven hook" |
+
+**Nature of change:** Text replacement throughout. Workflow A logic is completely unchanged -- collect content, collect metadata, generate slug, write file, confirm. Only the labels, descriptions, and file paths change.
+
+### 3. Write Skill -- write/SKILL.md
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/write/SKILL.md`
+**References:** 6 occurrences
+**Role in architecture:** The core writing loop. Contains Step 7 (save draft and coaching history) where the auto-transition logic will be added. Also loads saved posts for voice reference in Step 2.
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 84 | `Writing samples:` (context loading label) | Change to `Saved posts:` |
+| 85 | `content/brands/{name}/samples/*.md` (Glob pattern) | Change to `saved-posts/` |
+| 86 | `Read 2-3 of the most recent writing samples` | Change to "saved posts" |
+| 87 | `"No writing samples found for {brand}..."` (fallback message with vault suggestion) | Change to "No saved posts found" and update vault suggestion |
+| 307 | `brand's golden sentences and samples` (voice check criterion) | Change to "saved posts" |
+| 422 | `"Save as a writing sample: /coach:vault {brand}"` (Step 7 next steps) | **Replace with auto-transition logic** (see below) |
+| 488 | `Mirror writing samples. Compare style against loaded samples.` (voice rule) | Change to "saved posts" |
+
+**Critical change at line 422 (Step 7):** This is where auto-transition logic is added. Currently suggests the user manually run `/coach:vault`. The new behavior: when status reaches `final`, automatically create a saved post from the draft content.
+
+### 4. Write Sub-Files
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/write/edit-coaching.md`
+**References:** 1 occurrence
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 181 | `"Save as a writing sample: /coach:vault {brand}"` | **Replace with auto-transition logic** (edit-coaching.md Step 5 can independently set status to `final`) |
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/write/critique-rubric.md`
+**References:** 1 occurrence
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 53 | `Compare sentence length patterns against writing samples if loaded` | Change to "saved posts" |
+
+**Files with zero references (no changes needed):**
+- `plugins/coach/skills/write/idea-coaching.md`
+- `plugins/coach/skills/write/hook-coaching.md`
+- `plugins/coach/skills/write/linkedin-guide.md`
+- `plugins/coach/skills/write/newsletter-guide.md`
+
+### 5. Brands Skill -- brands/SKILL.md
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/brands/SKILL.md`
+**References:** 5 occurrences
+**Role in architecture:** Creates brand directory structure (including `samples/` -> `saved-posts/`) and displays brand status tables with sample counts.
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 43 | `Samples: content/brands/{name}/samples/*.md` (Glob for count) | Change to `saved-posts/` and update label |
+| 54 | `Samples` column header in brand table | Change to `Saved Posts` |
+| 108 | `mkdir -p content/brands/{name}/samples` (bash command) | Change to `saved-posts` |
+| 117 | `touch content/brands/{name}/samples/.gitkeep` (bash command) | Change to `saved-posts` |
+| 221 | `"Add writing samples: /coach:vault {brand}"` (next steps suggestion) | Change to "Add saved posts" |
+
+### 6. Setup Skill -- setup/SKILL.md
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/skills/setup/SKILL.md`
+**References:** 1 occurrence
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 83 | `Add writing samples: /coach:vault [brand]` (next steps) | Change to "Add saved posts" |
+
+### 7. Agent -- agents/coach.md
+
+**File:** `/Users/drea/repos/redhook/content/plugins/coach/agents/coach.md`
+**References:** 1 occurrence
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 100 | `writing samples, best-performing posts, or proven hooks` (skill routing table description) | Change to "saved posts" |
+
+### 8. README.md
+
+**File:** `/Users/drea/repos/redhook/content/README.md`
+**References:** 5 occurrences
+
+| Line | Current Text | Change Required |
+|------|-------------|-----------------|
+| 47 | `add writing samples, best-performing posts` (vault skill description) | Change to "saved posts" |
+| 67 | `Your brands, samples, hooks, drafts` (storage model table) | Change to "saved posts" |
+| 76 | `Writing samples for voice calibration` (content list) | Change to "Saved posts for voice calibration" |
+| 93 | `Add writing samples and best-performing posts` (voice calibration explanation) | Change to "saved posts" |
+| 105 | `samples/` in directory tree diagram | Change to `saved-posts/` |
+
+### 9. CHANGELOG.md
+
+**File:** `/Users/drea/repos/redhook/content/CHANGELOG.md`
+**References:** 3 occurrences, but only 1 should change
+
+| Line | Current Text | Action |
+|------|-------------|--------|
+| 15 | `add writing samples` in v4.0.0 description | Update to "saved posts" |
+| 34 | `skills/add-sample/` in v4.0.0 Removed section | **DO NOT CHANGE** -- historical record of what was removed |
+| 95 | `Content library skills: /coach:add-sample` in v1.0.0 | **DO NOT CHANGE** -- historical record |
+
+CHANGELOG entries for past versions are historical records. Only update the v4.0.0 description and add a new version entry for this change.
+
+### 10. Files With Zero References (No Changes Needed)
+
+- `plugins/coach/.claude-plugin/plugin.json` -- no sample references
+- `plugins/coach/settings.json` -- no sample references
+- `plugins/coach/content/coaching/coaching-principles.md`
+- `plugins/coach/content/coaching/engagement-checklist.md`
+- `plugins/coach/content/coaching/hook-calibration.md`
+- All files in `plugins/coach/content/hooks/templates/`
+- All files in `plugins/coach/content/frameworks/`
+
+---
+
+## Summary: All Files Requiring Changes
+
+| # | File | Occurrences | Change Type |
+|---|------|------------|-------------|
+| 1 | `plugins/coach/content/manifest.md` | 8 + 1 new field | Rename text + paths + add `saved_as` to draft schema |
+| 2 | `plugins/coach/skills/vault/SKILL.md` | 15 | Rename text + paths |
+| 3 | `plugins/coach/skills/write/SKILL.md` | 6 | Rename text + paths + NEW auto-transition logic at Step 7 |
+| 4 | `plugins/coach/skills/write/edit-coaching.md` | 1 | Rename + NEW auto-transition logic at Step 5 |
+| 5 | `plugins/coach/skills/write/critique-rubric.md` | 1 | Rename text |
+| 6 | `plugins/coach/skills/brands/SKILL.md` | 5 | Rename text + paths + bash commands |
+| 7 | `plugins/coach/skills/setup/SKILL.md` | 1 | Rename text |
+| 8 | `plugins/coach/agents/coach.md` | 1 | Rename text |
+| 9 | `README.md` | 5 | Rename text + directory tree |
+| 10 | `CHANGELOG.md` | 1 (+ new entry) | Update v4.0.0 + add new version entry |
+
+**Total: 10 files, 44 rename occurrences, 1 new schema field, 2 new logic blocks.**
+
+---
+
+## Auto-Transition Architecture
+
+### What It Is
+
+When a draft reaches `final` status, the system automatically creates a saved post from the draft content, confirms the action to the user, and offers draft cleanup.
+
+### Where It Lives
+
+This is NOT a new file. It is new logic added to two existing locations:
+
+1. **write/SKILL.md Step 7** (around lines 391-424) -- primary trigger, covers the write-to-final flow
+2. **edit-coaching.md Step 5** (around lines 164-185) -- secondary trigger, covers the edit-to-final flow
+
+### Why Not a Separate Skill or File
+
+The auto-transition is triggered at specific moments in existing flows (status becomes `final`). The logic is simple: read draft content, write a new file in `saved-posts/` using the Saved Post Schema, confirm, offer cleanup. This is approximately 20-30 lines of markdown instruction per location. Creating a separate shared file would add indirection for minimal benefit.
+
+### Data Flow: Draft Final to Saved Post
 
 ```
-dprea/content-coach/            <-- repo root = marketplace root
-  .claude-plugin/
-    marketplace.json            <-- marketplace manifest at repo root
-  plugins/
-    coach/                      <-- the plugin directory
-      .claude-plugin/
-        plugin.json             <-- plugin manifest
-      agents/
-        coach.md
-      content/
-        manifest.md
-        coaching/*.md
-        hooks/templates/*.md
-        frameworks/**/*.md
-      settings.json
-      skills/
-        setup/SKILL.md
-        write/SKILL.md + guides
-        edit/SKILL.md + rubric
-        hook/SKILL.md
-        idea/SKILL.md
-        new-brand/SKILL.md
-        edit-brand/SKILL.md
-        list-brands/SKILL.md
-        add-sample/SKILL.md
-        add-best-post/SKILL.md
-        add-proven-hook/SKILL.md
-  README.md
-  LICENSE
-  CHANGELOG.md
-  .gitignore
+TRIGGER: status changes to "final" (in write Step 7 or edit Step 5)
+  |
+  v
+CHECK: Does draft frontmatter already have "saved_as" field?
+  |
+  YES --> Skip auto-transition (already done). Proceed to next steps.
+  |
+  NO
+  |
+  v
+EXTRACT from draft frontmatter:
+  - brand
+  - platform
+  - date (use draft creation date, not transition date)
+  - topic
+  - funnel_stage (if present)
+  |
+  v
+ASSEMBLE post body from draft sections:
+  - Read ## Hook section content
+  - Read ## Body section content
+  - Read ## CTA section content
+  - Concatenate with blank line separators
+  - Exclude ## Coaching History entirely
+  - Strip the H2 headings themselves
+  |
+  v
+GENERATE slug from topic:
+  - Same algorithm used everywhere: lowercase, hyphens, strip, truncate 50 chars, word boundary
+  |
+  v
+CHECK duplicates:
+  - Glob: content/brands/{name}/saved-posts/{slug}.md
+  - If exists: append -2, -3 etc.
+  |
+  v
+WRITE saved post file:
+  content/brands/{name}/saved-posts/{slug}.md
+  with Saved Post Schema frontmatter + assembled body
+  |
+  v
+UPDATE draft frontmatter:
+  - Add saved_as: {slug}.md
+  |
+  v
+CONFIRM to user:
+  - "Your final draft has been saved as a saved post at {path}."
+  - Show file path, frontmatter summary, word count
+  |
+  v
+ASK: "Want to keep the draft file for reference, or remove it?"
+  - Keep: leave draft as-is (status: final, saved_as: {slug}.md)
+  - Remove: delete draft file
+  |
+  v
+PROCEED to remaining next steps
 ```
 
-**Key differences:**
-1. `marketplace.json` moves to `.claude-plugin/marketplace.json` at repo root (not inside `.claude/plugins/`)
-2. Plugin moves from `.claude/plugins/coach/` to `plugins/coach/`
-3. `.planning/` is excluded via `.gitignore`
-4. User data (`content/` at root) is excluded via `.gitignore`
-5. No `.claude/` directory in the distributed repo
+### Data Mapping: Draft to Saved Post
 
-## Installation Flow (Verified)
+| Draft Field | Saved Post Field | Mapping |
+|-------------|-----------------|---------|
+| `brand` | `brand` | Direct copy |
+| `platform` | `platform` | Direct copy |
+| `date` | `date` | Direct copy (use draft date, not transition date) |
+| `topic` | `topic` | Direct copy |
+| `funnel_stage` | `funnel_stage` | Direct copy if present, omit if absent |
+| Hook + Body + CTA sections | Post body | Assemble without H2 headings, blank line separated |
+| `emotion` | (excluded) | Session metadata, not in Saved Post Schema |
+| `goal` | (excluded) | Session metadata, not in Saved Post Schema |
+| `source_idea` | (excluded) | Internal lineage, not in Saved Post Schema |
+| `status` | (excluded) | Draft lifecycle field, not in Saved Post Schema |
+| Coaching History | (excluded) | Internal coaching notes, not part of saved content |
 
-Source: [Claude Code Discover Plugins docs](https://code.claude.com/docs/en/discover-plugins), [Plugin Marketplaces docs](https://code.claude.com/docs/en/plugin-marketplaces)
+### Body Assembly Detail
 
-### Step 1: User adds the marketplace
+The draft stores content in three H2 sections:
 
-```
-/plugin marketplace add dprea/content-coach
-```
+```markdown
+## Hook
 
-This clones the repo and reads `.claude-plugin/marketplace.json` to discover available plugins. The marketplace is now registered locally.
+{hook text}
 
-### Step 2: User installs the plugin
+## Body
 
-```
-/plugin install coach@content-coach
-```
+{body text}
 
-Claude Code:
-1. Reads the marketplace entry for "coach"
-2. Resolves `source: "./plugins/coach"` relative to marketplace root
-3. **Copies** the `plugins/coach/` directory into `~/.claude/plugins/cache/`
-4. Registers the plugin in the user's settings (scope-dependent)
+## CTA
 
-### Step 3: User initializes their project
+{cta text}
 
-```
-/coach:setup
-```
-
-This runs the setup skill which creates `content/brands/`, `content/hooks/templates/`, and `content/frameworks/` in the user's **current project directory** -- not inside the plugin cache.
-
-### Step 4: User creates a brand and starts writing
-
-```
-/coach:new-brand my-brand
-/coach:write my-brand linkedin
+## Coaching History
+...
 ```
 
-### Alternative: Direct testing with --plugin-dir
-
-For development or quick testing without marketplace registration:
-
-```bash
-git clone https://github.com/dprea/content-coach.git
-claude --plugin-dir ./content-coach/plugins/coach
-```
-
-This loads the plugin directly without caching, useful for development.
-
-## Plugin Manifest Configuration
-
-### marketplace.json (at repo root)
-
-Source: [Anthropic's official marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json)
-
-```json
-{
-  "name": "content-coach",
-  "description": "Content coaching plugin marketplace for multi-brand writing workflows",
-  "owner": {
-    "name": "Dustin Rea",
-    "email": "dustin@redhook.agency"
-  },
-  "plugins": [
-    {
-      "name": "coach",
-      "source": "./plugins/coach",
-      "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts.",
-      "version": "3.1.0",
-      "category": "productivity",
-      "author": {
-        "name": "Dustin Rea"
-      },
-      "homepage": "https://github.com/dprea/content-coach",
-      "repository": "https://github.com/dprea/content-coach",
-      "license": "MIT",
-      "keywords": [
-        "content",
-        "writing",
-        "coaching",
-        "brand",
-        "hooks",
-        "linkedin",
-        "newsletter",
-        "voice",
-        "multi-brand"
-      ]
-    }
-  ]
-}
-```
-
-**Important notes on versioning:** Per official docs, avoid setting version in both `marketplace.json` and `plugin.json`. For relative-path plugins (which this is), set the version in the marketplace entry. The plugin.json version takes priority if both are set, which can cause confusion.
-
-**Recommendation:** Keep `version` in `plugin.json` and omit it from `marketplace.json`, OR keep it in `marketplace.json` and remove it from `plugin.json`. Pick one place. Since `plugin.json` is the canonical identity of the plugin, keep it there.
-
-### plugin.json (inside plugin directory)
-
-Current `plugin.json` is already well-structured:
-
-```json
-{
-  "name": "coach",
-  "version": "3.1.0",
-  "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts. Install once, bring your own brands.",
-  "author": {
-    "name": "Dustin Rea"
-  },
-  "license": "MIT",
-  "keywords": [
-    "content", "writing", "coaching", "brand", "hooks",
-    "linkedin", "newsletter", "voice", "multi-brand"
-  ]
-}
-```
-
-**Additions needed:**
-- `homepage` field pointing to GitHub repo
-- `repository` field pointing to GitHub repo
-
-```json
-{
-  "name": "coach",
-  "version": "3.1.0",
-  "description": "Content coaching plugin for multi-brand writing. Coaches authors through ideation, writing, editing, and hook crafting with engagement evaluation, anti-AI-ism guardrails, and persistent ideas bank and drafts. Install once, bring your own brands.",
-  "author": {
-    "name": "Dustin Rea"
-  },
-  "homepage": "https://github.com/dprea/content-coach",
-  "repository": "https://github.com/dprea/content-coach",
-  "license": "MIT",
-  "keywords": [
-    "content", "writing", "coaching", "brand", "hooks",
-    "linkedin", "newsletter", "voice", "multi-brand"
-  ]
-}
-```
-
-### settings.json (inside plugin directory)
-
-Current setting:
-```json
-{
-  "agent": "coach"
-}
-```
-
-This is correct per official docs. It activates the `coach` agent (from `agents/coach.md`) as the default behavior when the plugin is enabled. This means when users simply talk to Claude in a project with the plugin enabled, they get the coaching agent's conversational behavior.
-
-## Plugin Caching and Path Resolution
-
-Source: [Plugins Reference - Caching](https://code.claude.com/docs/en/plugins-reference#plugin-caching-and-file-resolution)
-
-**Critical architectural constraint:** When users install a plugin via marketplace, Claude Code copies the plugin directory to `~/.claude/plugins/cache/`. This means:
-
-1. The plugin **cannot reference files outside its own directory** after installation
-2. Paths like `../shared-utils` will not work
-3. The `content/` user data directory is NOT part of the plugin -- it lives in the user's project
-4. All skill paths that reference `content/brands/*/profile.md` work because they resolve relative to the user's project working directory, not the plugin installation path
-
-**This is already correct in the current implementation.** Skills reference user data via paths like `content/brands/*/profile.md` (relative to project root) and plugin-bundled content via paths like `.claude/plugins/coach/content/hooks/templates/*.md`.
-
-**Wait -- problem identified.** After installation via marketplace, the plugin lives at `~/.claude/plugins/cache/coach/` (or similar), NOT at `.claude/plugins/coach/`. This means any skill that references `.claude/plugins/coach/content/...` will BREAK because that path does not exist in the user's project.
-
-### Path Problem Analysis
-
-Let me trace through the skills to find all references to plugin-internal paths.
-
-Skills that reference plugin-bundled content use paths like:
-- `.claude/plugins/coach/content/hooks/templates/*.md`
-- `.claude/plugins/coach/content/frameworks/formulas/*.md`
-- `.claude/plugins/coach/content/frameworks/playbooks/*.md`
-- `.claude/plugins/coach/content/coaching/coaching-principles.md`
-- `.claude/plugins/coach/content/coaching/engagement-checklist.md`
-- `.claude/plugins/coach/content/coaching/hook-calibration.md`
-- `.claude/plugins/coach/content/manifest.md`
-
-**These paths assume the plugin is at `.claude/plugins/coach/` in the project directory.** When installed via marketplace to the cache, these paths will not resolve.
-
-### Solution: Use Relative Paths Within the Plugin
-
-Claude Code resolves skill file references (like `[reference.md](reference.md)`) relative to the skill's own directory. The `${CLAUDE_PLUGIN_ROOT}` environment variable is available for hooks, MCP servers, and scripts -- but NOT directly in skill markdown content.
-
-**However**, skills can use the Read tool with Glob patterns. The question is: how does a marketplace-installed plugin reference its own bundled content?
-
-**Answer from official docs on skills:** "Reference supporting files from `SKILL.md` so Claude knows what each file contains and when to load it." Supporting files are referenced via relative paths from the skill directory.
-
-**Architecture decision required:** Plugin-bundled content (`content/` directory inside the plugin) needs to be accessible from skills. Two approaches:
-
-**Approach A: Move bundled content into skill directories as supporting files**
-
-Each skill that needs hook templates gets a symlink or copy. This is fragile and duplicative.
-
-**Approach B: Keep content directory, reference via relative paths from skills**
-
-From `skills/write/SKILL.md`, reference `../../content/hooks/templates/` using relative paths. Claude Code resolves these within the plugin's installed directory.
-
-**Approach C: Use Glob/Read tool patterns that work regardless of installation location**
-
-Skills currently instruct Claude to "use Glob to find `content/hooks/templates/*.md`" in the user's project. For plugin-bundled content, the skill needs to also search within its own plugin directory.
-
-**The actual mechanism:** When Claude processes a skill from a plugin, it knows the plugin's installation path. Tool calls like `Glob` and `Read` work with absolute paths. The skill instructions can tell Claude to "Read the file at `../../content/coaching/coaching-principles.md` relative to this skill" -- but this depends on how Claude resolves the path.
-
-**More likely correct approach:** The skill markdown can reference supporting files using relative paths (as documented), and Claude will read them from the plugin's actual installation location. This means the `content/` directory inside the plugin is accessible as long as the skill knows the relative path to it.
-
-### Recommended Path Strategy
-
-1. **Plugin-bundled content**: Skills reference these via relative markdown links. From `skills/write/SKILL.md`: `See [../../content/hooks/templates/](../../content/hooks/templates/)`. Claude reads these from wherever the plugin is installed.
-
-2. **User data**: Skills reference these via absolute-ish project paths: `content/brands/*/profile.md`. These resolve in the user's working directory.
-
-3. **Explicit instructions in skills**: Each skill should explicitly instruct Claude:
-   - "Read plugin-bundled templates from the `content/` directory within this plugin"
-   - "Read user content from `content/` in the project root"
-
-**Confidence: MEDIUM.** The exact path resolution behavior for marketplace-installed plugins referencing their own internal files via skill instructions needs validation. The official docs confirm that supporting files referenced from `SKILL.md` work via relative paths, but large directory trees referenced via Glob/Read in skill instructions may behave differently.
-
-**Testing required:** Install the plugin via `--plugin-dir` and verify that all content paths resolve correctly. Then test via actual marketplace installation.
-
-## .gitignore Recommendations
-
-The distribution repo should exclude:
-
-```gitignore
-# User data -- created by /coach:setup in user's project, not part of plugin
-content/
-
-# Development planning files
-.planning/
-
-# OS files
-.DS_Store
-*.swp
-*~
-
-# Development-only Claude settings
-.claude/settings.json
-.claude/settings.local.json
-
-# Old development plugin path (if any files linger)
-.claude/plugins/
-```
-
-**What to include in the repo:**
-- `plugins/coach/` -- the entire plugin with all skills, agents, content, settings
-- `.claude-plugin/marketplace.json` -- the marketplace manifest
-- `README.md`, `LICENSE`, `CHANGELOG.md` -- standard repo files
-
-**What NOT to include:**
-- `content/` at project root (user data from development)
-- `.planning/` (development planning)
-- `.claude/` directory (development settings and old plugin path)
-- Any user-specific brand profiles, samples, ideas, drafts
-
-## Migration Plan: Current to Distribution Structure
-
-### Files that move:
-
-| Current Location | New Location |
-|-----------------|-------------|
-| `.claude/plugins/.claude-plugin/marketplace.json` | `.claude-plugin/marketplace.json` |
-| `.claude/plugins/coach/` (entire directory) | `plugins/coach/` |
-
-### Files that stay at root:
-
-| File | Action |
-|------|--------|
-| `README.md` | Rewrite for distribution audience |
-| `LICENSE` | Keep as-is |
-| `CHANGELOG.md` | Update with current entries |
-
-### Files to exclude via .gitignore:
-
-| File/Dir | Reason |
-|----------|--------|
-| `content/` | User data from development |
-| `.planning/` | Development planning |
-| `.claude/` | Development settings |
-| `.DS_Store` | OS artifact |
-
-### Files to delete from repo:
-
-| File/Dir | Reason |
-|----------|--------|
-| `.claude/settings.json` | Empty, development-only |
-| `.claude/plugins/` | Moved to `plugins/` |
-
-## Architecture Patterns to Follow
-
-### Pattern 1: Marketplace-as-Repo
-
-Source: [Anthropic's claude-code repo](https://github.com/anthropics/claude-code), [Plugin Marketplaces docs](https://code.claude.com/docs/en/plugin-marketplaces)
-
-The repo IS the marketplace. The `.claude-plugin/marketplace.json` sits at repo root. Plugins live in a `plugins/` subdirectory. This is the pattern used by Anthropic's own demo marketplace.
+The saved post body should be the assembled post as the reader would see it:
 
 ```
-repo-root/
-  .claude-plugin/
-    marketplace.json          <-- lists plugins
-  plugins/
-    plugin-a/                 <-- each plugin is self-contained
-      .claude-plugin/
-        plugin.json
-      skills/
-      agents/
-      ...
-    plugin-b/
-      ...
-  README.md
+{hook text}
+
+{body text}
+
+{cta text}
 ```
 
-**Why this pattern:** It allows the marketplace to grow to multiple plugins later. Even with a single plugin, the pattern is clean and matches community expectations.
+Strip the `## Hook`, `## Body`, `## CTA` headings. Concatenate with blank line separators. Exclude `## Coaching History` entirely.
 
-### Pattern 2: Plugin Content Separation
+---
 
-Plugin-bundled content (templates, frameworks, playbooks) lives INSIDE the plugin directory. User content (brands, samples, ideas, drafts) lives in the user's project directory. This separation is already implemented correctly.
+## Architectural Patterns to Preserve
 
-```
-Plugin directory (distributed):
-  content/                    <-- read-only reference material
-    coaching/
-    hooks/templates/
-    frameworks/
+### Pattern 1: Schema is Source of Truth
 
-User's project (created by /coach:setup):
-  content/                    <-- user's writable data
-    brands/
-    hooks/templates/          <-- user overrides
-    frameworks/               <-- user extensions
-```
+All content schemas are defined in `manifest.md`. Skills reference manifest for validation. The rename must update manifest FIRST conceptually -- it defines what "saved post" means.
 
-### Pattern 3: Version in One Place
+### Pattern 2: Glob-Based Content Discovery
 
-Per official docs: "When possible, avoid setting the version in both places."
+Skills never hardcode file lists. They use Glob patterns like `content/brands/{name}/samples/*.md` to discover content dynamically. The rename changes the glob pattern string, not the discovery mechanism. All glob patterns using `samples/` become `saved-posts/`.
 
-**Recommendation:** Keep `version` in `plugin.json` only. Remove from `marketplace.json` plugin entry. The plugin manifest is the single source of truth for version.
+### Pattern 3: Consistent Slugification
+
+Every skill that creates files uses the same slug algorithm: lowercase, hyphens for spaces, strip non-alphanumeric, truncate at 50 chars on word boundary, deduplicate with -2/-3. The auto-transition reuses this exact algorithm. No new slug logic needed.
+
+### Pattern 4: Progressive Save
+
+The write skill saves after each section (hook, body, CTA). The auto-transition happens at the END of Step 7, after all saves are complete. This preserves the progressive save pattern -- the transition is a post-completion action, not a mid-flow interruption.
+
+### Pattern 5: User Content Is Never Overwritten Silently
+
+The system checks for duplicates before writing (Glob for existing slug). The auto-transition must also check for slug collisions in `saved-posts/`.
+
+### Pattern 6: Forward Links for Content Lineage
+
+Ideas use `promoted_to` to link to the draft they became. Drafts should use `saved_as` to link to the saved post they became. This creates a traceable lineage: idea -> draft -> saved post.
+
+### Pattern 7: Explicit User Confirmation
+
+The coaching philosophy is user-in-control. The auto-transition MUST include explicit confirmation output (file path, frontmatter, word count) matching vault's Workflow A5 confirmation pattern. The user should see what was created and decide on draft cleanup.
+
+---
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Plugin Assumes Its Own Installation Path
+### Anti-Pattern 1: Partial Rename
 
-**What:** Skills hardcode `.claude/plugins/coach/content/...` as the path to plugin-bundled content.
+**What:** Renaming some references but missing others.
+**Why bad:** Claude reads ALL skill files. If `vault/SKILL.md` says "saved posts" but `write/SKILL.md` still says "writing samples," Claude will be confused about terminology and may present inconsistent language to the user.
+**Prevention:** Use the integration map above as a checklist. After all changes, grep the entire plugin directory for "sample" (case-insensitive) and confirm only CHANGELOG historical entries remain.
 
-**Why bad:** When installed via marketplace, the plugin is at `~/.claude/plugins/cache/coach/`, not `.claude/plugins/coach/`. The hardcoded path breaks.
+### Anti-Pattern 2: Silent Auto-Transition
 
-**Instead:** Skills should reference plugin-internal files via relative paths from the skill file, or instruct Claude to find them relative to the plugin root. Supporting files referenced in SKILL.md use relative path resolution.
+**What:** Creating the saved post without telling the user what happened.
+**Why bad:** The coaching philosophy centers the user in every decision. Content appearing in their directory without clear explanation erodes trust.
+**Prevention:** The auto-transition MUST show: file path where saved, frontmatter written, word count. Then ask about draft cleanup. Match the confirmation pattern from vault Workflow A5.
 
-### Anti-Pattern 2: User Data in Plugin Repo
+### Anti-Pattern 3: Duplicating Full Vault Logic in Write
 
-**What:** Including example brands, sample user data, or development content in the distributed plugin.
+**What:** Copy-pasting vault Workflow A's entire flow (collect content, collect metadata, generate slug, etc.) into write Step 7.
+**Why bad:** Creates two places to maintain saved post creation logic. If the schema changes, both must be updated.
+**Prevention:** The auto-transition is SIMPLER than vault Workflow A because it skips steps that the write flow already completed: content is in the draft, metadata is in the frontmatter, no user input needed. The auto-transition is roughly 20-30 lines of instruction: extract, slug, check duplicates, write, confirm, offer cleanup.
 
-**Why bad:** Gets copied to the plugin cache. Creates confusion about what's "real" content vs examples. Gets overwritten on plugin updates.
+### Anti-Pattern 4: Changing CHANGELOG History
 
-**Instead:** User data is always created by `/coach:setup` and `/coach:new-brand` in the user's project. Examples belong in README documentation, not in the plugin directory.
+**What:** Updating past version entries in CHANGELOG to say "saved posts" instead of "writing samples."
+**Why bad:** CHANGELOG is a historical record. v1.0.0 really did have `/coach:add-sample`. Changing history makes the changelog unreliable.
+**Prevention:** Only update the v4.0.0 description and add a new version entry. Leave v1.0.0, v2.0.0, v3.0.0, v3.1.0 entries exactly as-is.
 
-### Anti-Pattern 3: Version Duplication
+### Anti-Pattern 5: Auto-Transition Without Idempotency Guard
 
-**What:** Setting version in both `marketplace.json` plugin entry and `plugin.json`.
+**What:** Running the auto-transition every time the user opens a `final` draft, creating duplicate saved posts.
+**Why bad:** If the user resumes a `final` draft for further editing (edit-coaching.md supports this), the auto-transition would fire again.
+**Prevention:** Add `saved_as` field to draft frontmatter after transition. Check for this field before running auto-transition. If present, skip.
 
-**Why bad:** `plugin.json` version silently takes priority. Marketplace shows one version, plugin reports another.
+---
 
-**Instead:** Set version in `plugin.json` only.
+## Build Order Recommendation
 
-## Scoping and Installation Considerations
+**Rename first, then add auto-transition.**
 
-### Scope Options
+### Rationale
 
-| Scope | Settings File | Use Case |
-|-------|--------------|----------|
-| `user` (default) | `~/.claude/settings.json` | Personal install, works across all projects |
-| `project` | `.claude/settings.json` | Team install, committed to version control |
-| `local` | `.claude/settings.local.json` | Project-specific, gitignored |
+1. **The rename is a pure refactor with zero behavior change.** Every occurrence is a string replacement. This can be verified with a single grep command. If something breaks, the cause is obvious (missed a reference).
 
-**Recommendation for README:** Guide users to install at `user` scope (default). This makes the plugin available in any project where they want to coach content.
+2. **The auto-transition depends on the rename being complete.** The new logic writes to `saved-posts/` and references the "Saved Post Schema." If the auto-transition is added first, it would reference a directory and schema name that don't exist yet in the rest of the codebase.
 
-### Team Configuration
+3. **Atomic verification.** After the rename, grep for "sample" across all plugin files and verify zero non-CHANGELOG hits. This clean checkpoint confirms completeness before adding new behavior.
 
-Teams can auto-install the marketplace by adding to their project's `.claude/settings.json`:
+4. **The auto-transition is purely additive.** It adds new lines to write/SKILL.md Step 7 and edit-coaching.md Step 5. It does not modify existing behavior -- it extends it with a conditional block that only fires when status becomes `final`.
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "content-coach": {
-      "source": {
-        "source": "github",
-        "repo": "dprea/content-coach"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "coach@content-coach": true
-  }
-}
-```
+### Suggested Phase Breakdown
 
-## Open Questions Requiring Validation
+**Phase 1: Rename (all 10 files, 44 occurrences)**
 
-### 1. Path Resolution for Plugin-Internal Content (MEDIUM confidence)
+File order (dependency-aware):
+1. `manifest.md` -- update schema name, paths, add `saved_as` to draft schema
+2. `vault/SKILL.md` -- highest occurrence count, update all 15 references
+3. `brands/SKILL.md` -- update glob patterns, table headers, bash commands
+4. `write/SKILL.md` -- update paths, labels, voice rules (but NOT Step 7 behavior yet)
+5. `write/edit-coaching.md` -- update 1 reference (but NOT Step 5 behavior yet)
+6. `write/critique-rubric.md` -- update 1 reference
+7. `setup/SKILL.md` -- update 1 reference
+8. `agents/coach.md` -- update 1 reference
+9. `README.md` -- update 5 references including directory tree
+10. `CHANGELOG.md` -- update v4.0.0 entry, add new version entry
 
-**Question:** When a marketplace-installed skill instructs Claude to "Read `.claude/plugins/coach/content/coaching/coaching-principles.md`", does Claude resolve this relative to the project working directory (where the file does NOT exist) or relative to the plugin's cache location?
+Verification: `grep -ri "sample" plugins/coach/ README.md` -- confirm only CHANGELOG historical entries remain.
 
-**Hypothesis:** Claude resolves tool calls (Read, Glob) against the project working directory. Plugin-internal files are only accessible via relative path references in SKILL.md markdown, not via tool instructions in skill content.
+**Phase 2: Auto-transition (write/SKILL.md Step 7 + edit-coaching.md Step 5)**
 
-**Impact:** If this hypothesis is correct, all skills that instruct Claude to Glob or Read plugin-bundled content need their paths updated. This is the single biggest risk in the migration.
+1. Add auto-transition conditional block to write/SKILL.md Step 7 (after status update, before next steps)
+2. Update Step 7's "suggest next steps" block (remove manual vault suggestion for `final` status, since auto-transition handles it)
+3. Add auto-transition conditional block to edit-coaching.md Step 5 (when status is set to `final`)
+4. Update edit-coaching.md Step 5's next steps (remove "Save as a saved post" suggestion when auto-transition fires)
 
-**Validation approach:** Test with `--plugin-dir` pointing to `plugins/coach/` from a different project directory. Check if Glob/Read instructions find the plugin-bundled content.
+Verification: Trace the complete flow from draft creation through final status to saved post creation. Verify idempotency guard (saved_as field prevents double transition).
 
-**Possible fix if paths break:** Move coaching reference content into skill supporting files (e.g., `skills/write/coaching-principles.md` alongside `skills/write/SKILL.md`). This guarantees accessibility via relative paths but creates duplication.
+---
 
-### 2. Plugin Content Directory Naming Collision
+## Edge Cases
 
-**Question:** The plugin has a `content/` directory (bundled templates) and the user's project also has a `content/` directory (user data). Skills currently search both. After marketplace installation, do skills still find the plugin's `content/` directory?
+### Edge Case 1: Draft Has Empty Sections at Final
 
-**Related to question 1.** If plugin-internal files are only accessible via relative path resolution from SKILL.md, then the dual-search pattern (Glob both plugin content and user content) may need rethinking.
+A draft at `final` status should always have content (the write skill fills sections progressively). But if a section still contains the placeholder text, the auto-transition should detect this and warn.
 
-### 3. Settings.json Agent Activation
+**Detection:** Check if any section contains `[Author has not written this section yet]`.
+**Behavior:** Skip auto-transition, warn: "Draft has empty sections -- skipping auto-save to saved posts. Complete all sections first."
 
-**Question:** The plugin's `settings.json` sets `"agent": "coach"`, which activates the coaching agent as default behavior. Does this work correctly when the plugin is marketplace-installed, or does it only work with `--plugin-dir`?
+### Edge Case 2: Slug Collision With Existing Saved Post
 
-**Hypothesis:** This works for marketplace-installed plugins per official docs: "Setting `agent` activates one of the plugin's custom agents as the main thread."
+The draft topic might produce a slug that already exists in `saved-posts/`. Handled by the standard deduplication pattern: append `-2`, `-3`, etc.
 
-**Confidence:** HIGH based on documentation.
+### Edge Case 3: Draft Already Transitioned
 
-## Confidence Assessment
+If the user runs `/coach:write` on a draft that is already `final` and has already been transitioned, the auto-transition must not create a duplicate.
 
-| Area | Confidence | Reason |
-|------|-----------|--------|
-| Repo structure (marketplace pattern) | HIGH | Verified against Anthropic's own repos and official docs |
-| marketplace.json format | HIGH | Schema and examples from official docs |
-| plugin.json format | HIGH | Current format is correct, minor additions needed |
-| Installation commands | HIGH | Documented in official discover-plugins page |
-| Plugin caching behavior | HIGH | Explicitly documented in plugins-reference |
-| .gitignore requirements | HIGH | Straightforward: exclude user data and dev files |
-| Path resolution for plugin content | MEDIUM | Documented for supporting files, uncertain for tool instructions |
-| settings.json agent activation | HIGH | Explicitly documented feature |
-| Dual-search content pattern | MEDIUM | Works in development, needs validation post-install |
+**Detection:** Check if draft frontmatter has `saved_as` field. If present, skip auto-transition.
+**Follows precedent:** The ideas bank uses `promoted_to` for the same pattern.
+
+### Edge Case 4: Edit Stage Sets Final Independently
+
+The edit-coaching.md Step 5 can set status to `final` independently from write Step 7. The auto-transition logic must be present in both locations.
+
+### Edge Case 5: User Existing Installations
+
+If users already have `samples/` directories with content, the rename creates a breaking change. Their existing glob patterns will fail to find content in the old directory.
+
+**Mitigation option A:** Add migration logic to setup/SKILL.md (similar to Step 2.5's existing upgrade pattern for ideas/drafts directories) that renames `samples/` to `saved-posts/` for each existing brand.
+**Mitigation option B:** Treat as a major version bump (v5.0.0) with migration instructions in CHANGELOG.
+**Recommendation:** Both. Add the migration step AND bump the version. The setup skill already has an upgrade path pattern.
+
+---
 
 ## Sources
 
-- [Claude Code Plugins - Create Plugins](https://code.claude.com/docs/en/plugins) - Official plugin creation guide
-- [Claude Code Plugins Reference](https://code.claude.com/docs/en/plugins-reference) - Complete technical specifications
-- [Claude Code Discover Plugins](https://code.claude.com/docs/en/discover-plugins) - Installation and marketplace usage
-- [Claude Code Plugin Marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) - Marketplace creation and distribution
-- [Claude Code Skills](https://code.claude.com/docs/en/slash-commands) - Skills system documentation
-- [Anthropic claude-code marketplace.json](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json) - Official example marketplace
-- [Anthropic claude-code plugins directory](https://github.com/anthropics/claude-code/tree/main/plugins) - Official example plugins
-- [Claude Code Plugin Template](https://github.com/ivan-magda/claude-code-plugin-template) - Community template repo
+All findings from direct codebase analysis of the following files:
+
+- `/Users/drea/repos/redhook/content/plugins/coach/content/manifest.md` -- schema definitions, directory structure
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/vault/SKILL.md` -- vault skill with Workflow A (writing sample flow)
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/write/SKILL.md` -- write skill with Steps 2 and 7
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/write/edit-coaching.md` -- edit coaching with Step 5
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/write/critique-rubric.md` -- evaluation rubric
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/brands/SKILL.md` -- brand management, directory creation
+- `/Users/drea/repos/redhook/content/plugins/coach/skills/setup/SKILL.md` -- setup with upgrade pattern
+- `/Users/drea/repos/redhook/content/plugins/coach/agents/coach.md` -- agent routing table
+- `/Users/drea/repos/redhook/content/README.md` -- user-facing documentation
+- `/Users/drea/repos/redhook/content/CHANGELOG.md` -- version history
+- Grep results for `sample|writing.?sample|samples/` across the full repository

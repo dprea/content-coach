@@ -36,9 +36,12 @@ Eliminate the friction between "I have something to say" and "here's a polished 
 
 ### Active
 
-<!-- No active milestone -->
+<!-- v5.0 Saved Posts -->
 
-None -- all milestones complete.
+- [ ] Rename samples to saved-posts -- rename `samples/` directories and all references to `saved-posts/` across the plugin
+- [ ] Update vault skill -- rename Workflow A from "Writing Sample" to "Saved Post" with updated labels and messaging
+- [ ] Draft-to-saved-post transition -- when a draft reaches `final` status, coach asks to save as published post; creates saved post file and removes draft
+- [ ] Dual-purpose saved posts -- saved posts serve as both a publishing record and voice calibration reference for coaching
 
 ### Shipped (v4.0)
 
@@ -103,9 +106,15 @@ None -- all milestones complete.
 | Reflective calibration | Hook calibration is reflective not prescriptive -- Safe is not worse than Spicy | Good |
 | Bidirectional linking | Ideas link forward to drafts (promoted_to), drafts link back to ideas (source_idea) | Good |
 
-## Current Milestone: None (all milestones complete)
+## Current Milestone: v5.0 Saved Posts
 
-v4.0 Distribution Ready shipped 2026-03-02. The plugin is marketplace-ready with 4 discoverable skills, validated end-to-end install flow, and comprehensive documentation.
+**Goal:** Replace writing samples with saved posts -- a dual-purpose archive that tracks what was published and calibrates the coach's voice awareness. Final drafts auto-transition to saved posts when the author is done.
+
+**Target features:**
+- Rename `samples/` to `saved-posts/` across the plugin
+- Update vault Workflow A from "Writing Sample" to "Saved Post"
+- Auto-transition: final drafts become saved posts (coach asks, then moves the file)
+- Saved posts serve as both publishing record and voice reference
 
 ---
-*Last updated: 2026-03-02 -- v4.0 milestone complete*
+*Last updated: 2026-03-05 -- v5.0 milestone started*
